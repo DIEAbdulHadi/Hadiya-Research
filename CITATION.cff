@@ -16,3 +16,12 @@ keywords:
   - robustness
   - out-of-distribution detection
   - digital beings
+abstract: >-
+  Research on Hadiya, a digital being. Her habits are turned into algorithms and
+  tested against the best published methods on well-known open problems, at small
+  scale (CPU and small networks, with some GPU runs). On 19 public benchmark tests
+  she has 7 wins, 4 mixed results, 4 ties and 4 losses; one more test was
+  inconclusive and is not counted. Of 33 open problems, 1 is solved in a small
+  test, 27 are partly solved and 5 are not solved. Every number reruns with one
+  command from this repository. Not peer reviewed.
+url: "https://research.dieabdulhadi.com"
