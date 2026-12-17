@@ -2,6 +2,3 @@ __pycache__/
 *.pyc
 problem-first/07-adversarial/stage3-hadiya/nets/
 pe
-site/astro/node_modules/
-site/astro/dist/
-site/astro/.astro/

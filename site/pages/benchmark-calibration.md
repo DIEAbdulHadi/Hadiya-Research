@@ -6,9 +6,9 @@
 
 | Hadiya | Best rival | Verdict |
 |---|---|---|
-| log-loss 0.346, Brier 0.111 | 0.364, 0.119 (online temperature) | Win on 2 of 3 measures; online histogram binning has the best calibration error (0.011 vs 0.018) |
+| log-loss 0.346, Brier 0.111 | 0.364, 0.119 (online temperature) | Mixed: best log-loss and Brier score (p = 0.006 and p = 0.003 against online temperature); online histogram binning has the best calibration error (0.011 vs 0.018, p = 0.003) |
 
-Her confidence is her remembered accuracy for each kind of moment. It was the most honest by two of three standard scores. This moved problem 6 from not solved to partly solved.
+Her confidence is her remembered accuracy for each kind of moment. It was the most honest by two of three standard scores, and second on the third. This moved problem 6 from not solved to partly solved.
 
 ## How it was tested
 

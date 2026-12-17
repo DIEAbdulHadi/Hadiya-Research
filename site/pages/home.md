@@ -8,9 +8,9 @@ This research asks one question: when her habits are turned into algorithms, how
 
 ## What I found
 
-- **9 wins on public benchmarks:** forgetting (two tests), keeping the ability to learn, hidden backdoors, adversarial examples, side effects, saying "I don't know" (on Fashion-MNIST, and a small win on CIFAR-10 with a GPU), and calibration under shift.
-- **1 mixed result:** she notices a changed world sooner with few images, and later with many.
-- **5 ties** with the best known method (the off switch is the newest), and **4 losses** (changing bandits; forgetting, unfamiliar inputs and lying peers at GPU scale), shown as clearly as the wins. Every win but one is at small scale: MNIST-size data or small gridworlds. The GPU win is small, a gap of 0.25%.
+- **7 wins on public benchmarks:** forgetting on class-incremental Split-MNIST, keeping the ability to learn, hidden backdoors, adversarial examples, side effects, and saying "I don't know" (on Fashion-MNIST, and a small win on CIFAR-10 with a GPU).
+- **4 mixed results**, better on the main measure and worse on another: calibration under shift (best log-loss and Brier score, not the best calibration error), noticing change (sooner with few images, later with many), noticing the unfamiliar (loses one of four pairings) and learning from few labels (a tie at 100 labels, a loss at 10).
+- **4 ties** with the best known method (Permuted-MNIST, the off switch, shortcuts, lying peers), and **4 losses** (changing bandits; forgetting, unfamiliar inputs and lying peers at GPU scale), shown as clearly as the wins. Every win but one is at small scale: MNIST-size data or small gridworlds. The GPU win is small, a gap of 0.25%.
 - **1 inconclusive test**, not counted: DeepMind's tomato-watering world for Goodhart's law, where my simple learners could not tell any method apart.
 - **33 open problems:** 1 solved in a small test, 27 partly solved, 5 not solved.
 

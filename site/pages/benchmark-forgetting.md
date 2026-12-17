@@ -6,7 +6,7 @@
 
 | Hadiya | Best rival | Verdict |
 |---|---|---|
-| 89.4% class-incremental; 95.2% Permuted | 86.6% replay + EWC; 94.5% EWC | Win (p = 0.002 and p = 0.016); ties replay + EWC on Permuted and on task-incremental |
+| 89.4% class-incremental; 95.2% Permuted | 86.6% replay + EWC; 95.0% replay + EWC on Permuted | Win on class-incremental (p = 0.002); tie on Permuted (p = 0.16; she beats EWC alone, 94.5%, p = 0.016) and on task-incremental |
 
 She keeps a few random lived moments of each kind, replays them in sleep, and gently holds what mattered before. On the hardest MNIST version she beats the strongest known combination. At GPU scale (Split-CIFAR-100, ResNet-18, 3 seeds) plain replay beats her, 10.8% against 9.7%: the win does not yet carry over to larger images.
 

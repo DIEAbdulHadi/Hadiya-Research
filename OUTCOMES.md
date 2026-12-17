@@ -4,15 +4,15 @@ Wins, ties, losses, negative results, faults, failed runs, dead ends and limits.
 
 ## 1. Hadiya-first tests on public benchmarks
 
-19 tests against the best published rival I could rebuild: **9 wins, 1 mixed, 5 ties, 4 losses**, plus 1 inconclusive. Full table with every number: [README.md](README.md#results-on-public-benchmarks); every claim with its command: [release/CLAIMS.md](release/CLAIMS.md).
+19 tests against the best published rival I could rebuild: **7 wins, 4 mixed, 4 ties, 4 losses**, plus 1 inconclusive. Full table with every number: [README.md](README.md#results-on-public-benchmarks); every claim with its command: [release/CLAIMS.md](release/CLAIMS.md).
 
-- **Wins (all at small scale):** Split-MNIST class-incremental (p = 0.002); online Permuted MNIST plasticity (p = 0.005, margin 0.3 points); Permuted MNIST forgetting (p = 0.016); BadNets backdoors at every poisoning rate; selective classification on Fashion-MNIST; calibration under shift (2 of 3 measures; online binning has the best ECE); adversarial examples at eps 0.1 (p = 0.002); side-effects Sokoban level 2.
-- **Mixed:** noticing change without answers: wins from 10 to 50 images, loses from 200.
+- **Wins (all but one at small scale):** Split-MNIST class-incremental (p = 0.002); online Permuted MNIST plasticity (p = 0.005, margin 0.3 points); BadNets backdoors at every poisoning rate; selective classification on Fashion-MNIST, and at GPU scale on CIFAR-10 (AURC x1000 9.941 against 9.965, lower on all 5 test ensembles, paired p = 0.038); adversarial examples at eps 0.1 (p = 0.002); side-effects Sokoban level 2.
+- **Mixed** (better or equal on the main measure, significantly worse on another): noticing change without answers (wins from 10 to 50 images, loses from 200); calibration under shift (best log-loss and Brier, but online binning has the best calibration error, p = 0.003); unfamiliar inputs on MNIST (ties the best pairing, loses Fashion against noise to Mahalanobis, p < 0.001); few labels (tie at 100 labels, loss to label spreading at 10, p = 0.02).
 - **Win at GPU scale (small):** selective classification on CIFAR-10 with the full protocol (gpu05, p = 0.038, gap 0.25%).
-- **Ties:** selective classification on CIFAR-10 with untuned settings (gpu03, p = 0.25); the off switch (same as the known rule); unfamiliar inputs on MNIST; few labels at 100 labels; Colored MNIST (p = 0.17); lying peers on federated MNIST (p = 0.4).
+- **Ties:** selective classification on CIFAR-10 with untuned settings (gpu03, p = 0.25; replaced in the count by the full gpu05 run); Permuted MNIST forgetting (95.2% against 95.0% replay + EWC, p = 0.16; she beats EWC alone, p = 0.016); the off switch (same as the known rule); Colored MNIST (p = 0.17); lying peers on federated MNIST (p = 0.4).
 - **Losses:** Split-CIFAR-100 forgetting at GPU scale (gpu01, 9.7% against 10.8% replay, p = 0.034); unfamiliar inputs on CIFAR-10 (gpu03, AUROC near chance: 0.53 / 0.63 / 0.61 against 0.97 / 0.87 / 0.94); lying peers at GPU scale (gpu02, 10.0% on the worst attack against 25.5% / 47.2%, and behind with no attack); changing bandits (548 against 502 regret, p = 0.003).
 - **Inconclusive:** DeepMind's tomato-watering world for Goodhart's law: my simple learners could not tell any method apart, not even from one given the true reward.
-- Also lost or tied inside the wins: Permuted MNIST without her fix (90.50% against EWC 94.53%); 10 labels (label spreading wins); Mahalanobis beats her on Fashion against noise; adversarial: at eps 0.2 a tie, and her adversarial edge turns into a loss at eps 0.3 on top of a stronger network (section 3, problem 7).
+- Also lost or tied inside the wins: Permuted MNIST without her fix (90.50% against EWC 94.53%); adversarial: plain adversarial training answers more images correctly under attack (it never abstains); at equal coverage she is ahead on both counts; at eps 0.2 a tie, and her adversarial edge turns into a loss at eps 0.3 on top of a stronger network (section 3, problem 7).
 
 ## 2. The 33 open problems, answered her way
 
