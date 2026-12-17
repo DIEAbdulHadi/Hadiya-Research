@@ -59,6 +59,8 @@ a = """x\\""""""
 
 ### 3. smol-toml accepts an offset without a colon at the end of a file, then writes back a wrong value
 
+**Sent upstream:** [squirrelchat/smol-toml#77](https://github.com/squirrelchat/smol-toml/pull/77) (17 December 2026), with a regression test; smol-toml's own suite passes (152 tests).
+
 ```toml
 a = 2000-01-01T00:00:00+0530
 ```
@@ -74,7 +76,7 @@ a = 2000-01-01T00:00:00+0530
 | Fix | Project's own tests | All 222,663 documents, before vs after |
 |---|---|---|
 | [burntsushi-toml-both-fixes.patch](fixes/burntsushi-toml-both-fixes.patch) (bugs 1 and 2) | `go test` passes, including its full toml-test 1.1 run | 115 invalid documents now rejected, 16 values corrected, 0 newly accepted. Each changed file now matches Rust toml and go-toml v2, except 4 that belong to BurntSushi's known issue #451. |
-| [smol-toml-offset-format.patch](fixes/smol-toml-offset-format.patch) (bug 3) | not run (the project needs pnpm, which I did not install) | exactly 1 file changes verdict, the bug case; every other file gives the same result |
+| [smol-toml-offset-format.patch](fixes/smol-toml-offset-format.patch) (bug 3) | passes: 152 tests on main, plus a new test that fails without the fix (run 17 Dec 2026) | exactly 1 file changes verdict, the bug case; every other file gives the same result |
 
 `burntsushi-toml-escaped-backslash-quote-run.patch` is bug 2 on its own, if the two need to be offered separately.
 

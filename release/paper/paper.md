@@ -324,7 +324,7 @@ Everything else is credited to prior work.
 
 ## 7. Limitations
 
-- Everything ran on a 4-core CPU with small networks; GPU-scale versions are planned (`release/GPU-PLAN.md`).
+- Most tests ran on a 4-core CPU with small networks. Four were repeated at GPU scale on a Colab T4: three lost and one was a small win, all reported with the rest (`release/GPU-PLAN.md`).
 - The systems problems use synthetic worlds.
 - Many baselines were reimplemented, not taken from their authors' code; each was checked against its published number where one exists.
 
