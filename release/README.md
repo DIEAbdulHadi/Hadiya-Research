@@ -14,7 +14,7 @@ I took on 33 well-known open problems. These include forgetting, poisoned data, 
 
 - **I claim** only what the tables show. Each table gives the mean over several seeds, a 95% confidence interval and a paired significance test against every baseline. Ties and losses are reported in the same tables as wins. See `PROOF.md`.
 - **I do not claim** that most of these ideas are new. A literature search found that most of the mechanisms were published before, and each result cites who had them first (`../NOVELTY.md`). What is mine is the combination in one being, the head-to-head tests, and a few narrow parts marked as new.
-- **Scale:** everything here ran on a 4-core CPU. GPU-scale versions are planned in `GPU-PLAN.md`, with ready Colab notebooks in `gpu/`.
+- **Scale:** most tests ran on a 4-core CPU. Four were repeated at GPU scale on a Colab T4 (three lost, one small win); the plan and the Colab notebooks are in `GPU-PLAN.md` and `gpu/`.
 
 ## Results on public benchmarks
 

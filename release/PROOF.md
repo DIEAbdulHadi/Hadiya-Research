@@ -28,7 +28,7 @@ Answers are Yes, No, Partial or Not applicable. Each comes with the reason.
 5. **Open access to code and data.** *Yes, once the repo is made public.* The datasets are public, and `benchmarks/get_data.sh` downloads them and checks their checksums.
 6. **Experimental details.** Are splits, settings and how they were chosen given? *Yes*, in each benchmark's docstring and results file.
 7. **Statistical significance.** Are error bars and tests reported? *Yes.* I report the mean, standard deviation and 95% interval over at least 5 seeds, plus paired tests against each baseline.
-8. **Compute resources.** *Yes.* Everything ran on a 4-core CPU (no GPU), with run times given in each paper. GPU-scale versions are planned in `GPU-PLAN.md`.
+8. **Compute resources.** *Yes.* Most tests ran on a 4-core CPU, with run times given in each paper. Four were repeated at GPU scale on a Colab T4 (three lost, one small win), as planned in `GPU-PLAN.md`.
 9. **Code of ethics.** *Yes.* No human subjects and no private data are involved.
 10. **Broader impacts.** *Partial.* The poisoning and backdoor studies describe attacks that are already published; I add no new attack. The paper discusses this.
 11. **Safeguards.** *Not applicable.* No high-risk model or dataset is released.

@@ -44,6 +44,8 @@ All seven writers produce valid RFC 4180. The difference is a row of one empty f
 
 ### d3-dsv: new, fixed (`fixes/d3-dsv-keep-one-empty-field-rows.patch`)
 
+**Sent upstream:** [d3/d3-dsv#119](https://github.com/d3/d3-dsv/pull/119) (17 December 2026).
+
 `csvFormatRows([["a"], [""]])` gives `"a\n"`, and `csvParseRows` of that gives `[["a"]]`: the row is gone. The same happens through `csvFormat` with objects: `csvParse(csvFormat([{a: 1, b: 2, c: 3}], ["d"]))` returns no rows at all, because the one record has no `d`. d3-dsv's own test suite expects exactly that output (`"d\n"`), so the bug is written into three existing tests (CSV, TSV and custom delimiter).
 
 The patch quotes a row whose only field is empty, in all three formatters (`formatRows`/`formatRow`, `format` and `formatBody` share one helper). It changes those three expectations to `"d\n\"\""` and adds 2 tests.
