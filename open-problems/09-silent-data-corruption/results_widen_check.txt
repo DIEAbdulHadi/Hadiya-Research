@@ -1,0 +1,2 @@
+budget 2%: best {'k': 2, 'gamma': 2, 'H0': 100000000.0}; harm 2690 vs suspicion only 2624: x1.027 (se 0.021)
+budget 4%: best {'k': 2, 'gamma': 3, 'H0': 100000000.0}; harm 1307 vs suspicion only 1318: x0.990 (se 0.026)

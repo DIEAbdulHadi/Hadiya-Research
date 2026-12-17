@@ -1,0 +1,9 @@
+012 part 2: system integrated information (phi) with PyPhi 2.0.0rc4
+circuit                                          state IIT 4.0 phi IIT 3.0 phi   seconds
+feed-forward chain                  (0, 1, 0, 1, 1, 0)      0.0000      0.0000     82.3
+two separate loops                  (1, 1, 0, 0, 1, 0)      0.0000      0.0000     24.9
+one ring                            (0, 1, 0, 1, 1, 0)      0.0000      1.0000    193.2
+hub and spokes                      (0, 1, 0, 0, 1, 1)      0.0000     26.7188    343.9
+dense recurrent (XOR of 3)          (1, 0, 0, 0, 0, 0)      0.0000     20.2500    259.3
+dense recurrent (majority of 3)     (0, 1, 1, 0, 1, 1)      0.0000      2.0229   1141.7
+self-loops only (6 memories)        (1, 0, 1, 1, 0, 0)      0.0000      0.0000      7.3

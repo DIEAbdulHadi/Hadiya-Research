@@ -1,0 +1,17 @@
+files 20000 | crashes 0 | accept/reject disagreements 4714 | value disagreements 1130
+Most common accept sets (which parsers accepted):
+978 go-goccy
+513 c-libyaml, go-goccy, js-yaml(eemeli), py-pyyaml, py-ruamel, rust-saphyr
+439 c-libyaml, go-goccy, go-yaml.v3, js-yaml(eemeli), rust-saphyr
+355 c-libyaml, go-goccy, go-yaml.v3, py-pyyaml, py-ruamel
+330 c-libyaml, go-yaml.v3, js-yaml(eemeli), py-pyyaml, py-ruamel, rust-saphyr
+217 go-goccy, go-yaml.v3, js-yaml(eemeli), py-ruamel, rust-saphyr
+163 go-goccy, js-yaml(eemeli), rust-saphyr
+138 go-goccy, rust-saphyr
+127 c-libyaml, go-goccy, go-yaml.v3, py-pyyaml, py-ruamel, rust-saphyr
+100 go-goccy, js-yaml(eemeli), py-pyyaml
+94 go-goccy, go-yaml.v3, py-ruamel
+79 c-libyaml, go-yaml.v3, py-pyyaml
+79 go-goccy, js-yaml(eemeli)
+75 go-goccy, js-yaml(eemeli), py-ruamel, rust-saphyr
+75 go-goccy, js-yaml(eemeli), py-pyyaml, py-ruamel, rust-saphyr

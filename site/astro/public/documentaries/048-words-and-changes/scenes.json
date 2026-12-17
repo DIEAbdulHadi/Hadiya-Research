@@ -1,0 +1,57 @@
+{
+ "title": "Words and changes",
+ "subtitle": "How a word gets its meaning from what she lived, and how she knows what changed when she acted",
+ "scenes": [
+  {
+   "id": "stars",
+   "title": "Two old puzzles",
+   "dur": 12,
+   "voice": "Hadiya",
+   "visual": "Space. One distant light.",
+   "lines": [
+    "Two puzzles are older than most of the field. How do words come to mean something? And when I act, how do I know what did not change?"
+   ],
+   "screen": "Words and changes",
+   "source": "open problems 13 and 14"
+  },
+  {
+   "id": "webnames",
+   "title": "Where words get their meaning",
+   "dur": 22,
+   "voice": "Abdul Hadi",
+   "visual": "A web of moments; three are told a word, and gold spreads from them to their neighbours.",
+   "lines": [
+    "Told the word for just one moment of each digit, her family named 73% of new digits. A known method that lets a name flow through the web of all her moments named 83%. Her way lost.",
+    "So we built her family on that web. It came within one or two points, still behind. The lesson for her memory: keep how moments resemble each other, not just each moment alone."
+   ],
+   "screen": "Symbol grounding: not solved",
+   "source": "open-problems/13; Harnad 1990"
+  },
+  {
+   "id": "footprints",
+   "title": "What changed when I acted",
+   "dur": 20,
+   "voice": "Hadiya",
+   "visual": "A grid of facts; each act lights its footprint, first red, then gold once remembered.",
+   "lines": [
+    "Assuming nothing changes except what I meant to change leaves me wrong more often. Acts have side effects nobody listed.",
+    "I remember what each kind of act really changed, and check there first. Fewer of my beliefs are wrong, at every budget. A being told every side effect would still do twice as well."
+   ],
+   "screen": "The frame problem: partly solved",
+   "source": "open-problems/14; McCarthy and Hayes 1969"
+  },
+  {
+   "id": "open",
+   "title": "Fourteen problems",
+   "dur": 16,
+   "voice": "Abdul Hadi",
+   "visual": "The ring of lights below; threads rise toward the point above.",
+   "lines": [
+    "Fourteen open problems: one solved in a small test, ten partly, three not. Two ideas truly new, both narrow.",
+    "Every result keeps its rival and its gap."
+   ],
+   "screen": "The scoreboard",
+   "source": "NOVELTY.md"
+  }
+ ]
+}

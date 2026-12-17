@@ -1,0 +1,11 @@
+scenario,method,seed,value,settings
+split_task,hadiya2,0,0.9947969893679034,"{""sleep"": 200, ""anchor"": 1000}"
+split_task,hadiya2,1,0.9958837636868971,"{""sleep"": 200, ""anchor"": 1000}"
+split_task,hadiya2,2,0.9949004847610192,"{""sleep"": 200, ""anchor"": 1000}"
+split_task,hadiya2,3,0.9934068046852719,"{""sleep"": 200, ""anchor"": 1000}"
+split_task,hadiya2,4,0.9950738769644192,"{""sleep"": 200, ""anchor"": 1000}"
+split_task,er_ewc,0,0.9949581825221534,"{""anchor"": 10}"
+split_task,er_ewc,1,0.994667457500689,"{""anchor"": 10}"
+split_task,er_ewc,2,0.995134682800578,"{""anchor"": 10}"
+split_task,er_ewc,3,0.9942733800444945,"{""anchor"": 10}"
+split_task,er_ewc,4,0.9954035992711183,"{""anchor"": 10}"

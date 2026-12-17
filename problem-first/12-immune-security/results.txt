@@ -1,0 +1,98 @@
+== NSL-KDD, version 2 (negative selection with detectors over the whole space; the version in immune_nslkdd.py) ==
+seed 0 {'knn': 0.8311, 'lof': 0.5326, 'isolation_forest': 0.5758, 'ocsvm': 0.6428, 'pca': 0.3325, 'autoencoder': 0.542, 'negative_selection': 0.6322, 'memory_only': 0.8039, 'layered_memory_plus_innate': 0.7732, 'layered_memory_plus_negative_selection': 0.7732} {'innate': 'negative_selection', 'combine': 'max'}
+seed 1 {'knn': 0.8258, 'lof': 0.4655, 'isolation_forest': 0.563, 'ocsvm': 0.6391, 'pca': 0.3141, 'autoencoder': 0.5187, 'negative_selection': 0.6096, 'memory_only': 0.8414, 'layered_memory_plus_innate': 0.766, 'layered_memory_plus_negative_selection': 0.7919} {'innate': 'pca', 'combine': 'max'}
+seed 2 {'knn': 0.8184, 'lof': 0.4192, 'isolation_forest': 0.5706, 'ocsvm': 0.6356, 'pca': 0.4047, 'autoencoder': 0.5876, 'negative_selection': 0.5233, 'memory_only': 0.8396, 'layered_memory_plus_innate': 0.7851, 'layered_memory_plus_negative_selection': 0.7851} {'innate': 'negative_selection', 'combine': 'max'}
+seed 3 {'knn': 0.8205, 'lof': 0.5215, 'isolation_forest': 0.583, 'ocsvm': 0.6277, 'pca': 0.3082, 'autoencoder': 0.6164, 'negative_selection': 0.5865, 'memory_only': 0.8547, 'layered_memory_plus_innate': 0.8918, 'layered_memory_plus_negative_selection': 0.7791} {'innate': 'knn', 'combine': 'max'}
+seed 4 {'knn': 0.8179, 'lof': 0.4616, 'isolation_forest': 0.5406, 'ocsvm': 0.6397, 'pca': 0.3262, 'autoencoder': 0.6129, 'negative_selection': 0.5274, 'memory_only': 0.8484, 'layered_memory_plus_innate': 0.8993, 'layered_memory_plus_negative_selection': 0.5815} {'innate': 'knn', 'combine': 'mean'}
+seed 5 {'knn': 0.8118, 'lof': 0.5063, 'isolation_forest': 0.5609, 'ocsvm': 0.6401, 'pca': 0.2922, 'autoencoder': 0.5375, 'negative_selection': 0.6204, 'memory_only': 0.8281, 'layered_memory_plus_innate': 0.7658, 'layered_memory_plus_negative_selection': 0.8367} {'innate': 'autoencoder', 'combine': 'max'}
+seed 6 {'knn': 0.8103, 'lof': 0.3331, 'isolation_forest': 0.5808, 'ocsvm': 0.6459, 'pca': 0.3267, 'autoencoder': 0.6569, 'negative_selection': 0.5293, 'memory_only': 0.8327, 'layered_memory_plus_innate': 0.769, 'layered_memory_plus_negative_selection': 0.7741} {'innate': 'lof', 'combine': 'max'}
+seed 7 {'knn': 0.8262, 'lof': 0.4794, 'isolation_forest': 0.5656, 'ocsvm': 0.6461, 'pca': 0.3295, 'autoencoder': 0.6561, 'negative_selection': 0.4608, 'memory_only': 0.8145, 'layered_memory_plus_innate': 0.8751, 'layered_memory_plus_negative_selection': 0.5542} {'innate': 'knn', 'combine': 'mean'}
+seed 8 {'knn': 0.8537, 'lof': 0.4174, 'isolation_forest': 0.5448, 'ocsvm': 0.6405, 'pca': 0.3136, 'autoencoder': 0.7082, 'negative_selection': 0.5034, 'memory_only': 0.8771, 'layered_memory_plus_innate': 0.8286, 'layered_memory_plus_negative_selection': 0.8286} {'innate': 'negative_selection', 'combine': 'max'}
+seed 9 {'knn': 0.8072, 'lof': 0.4523, 'isolation_forest': 0.5845, 'ocsvm': 0.6419, 'pca': 0.3311, 'autoencoder': 0.5526, 'negative_selection': 0.6391, 'memory_only': 0.8061, 'layered_memory_plus_innate': 0.8482, 'layered_memory_plus_negative_selection': 0.7959} {'innate': 'knn', 'combine': 'max'}
+knn                                      detect 0.8223±0.0127 known 0.8408 new 0.7776 false-alarm(test) 0.0843 AUROC 0.9506
+lof                                      detect 0.4589±0.0559 known 0.5508 new 0.2363 false-alarm(test) 0.0883 AUROC 0.8702
+isolation_forest                         detect 0.5670±0.0145 known 0.6158 new 0.4486 false-alarm(test) 0.0143 AUROC 0.9481
+ocsvm                                    detect 0.6399±0.0051 known 0.7110 new 0.4678 false-alarm(test) 0.0672 AUROC 0.8817
+pca                                      detect 0.3279±0.0283 known 0.3041 new 0.3854 false-alarm(test) 0.0078 AUROC 0.9614
+autoencoder                              detect 0.5989±0.0590 known 0.6221 new 0.5427 false-alarm(test) 0.0117 AUROC 0.9629
+negative_selection                       detect 0.5632±0.0588 known 0.5883 new 0.5025 false-alarm(test) 0.0344 AUROC 0.7080
+memory_only                              detect 0.8347±0.0216 known 0.8532 new 0.7897 false-alarm(test) 0.0748 AUROC 0.9648
+layered_memory_plus_innate               detect 0.8202±0.0522 known 0.8636 new 0.7151 false-alarm(test) 0.0702 AUROC 0.9586
+layered_memory_plus_negative_selection   detect 0.7500±0.0935 known 0.7873 new 0.6598 false-alarm(test) 0.0481 AUROC 0.9188
+layered_memory_plus_innate_minus_memory_only:all_attacks -0.0145 [-0.0173, -0.0118] 4
+layered_memory_plus_innate_minus_memory_only:new_types -0.0745 [-0.08, -0.0691] None
+layered_memory_plus_innate_minus_memory_only:known_types 0.0103 [0.0073, 0.0134] None
+layered_memory_plus_innate_minus_memory_only:normal_false_alarms -0.0046 [-0.006, -0.0032] None
+layered_memory_plus_negative_selection_minus_memory_only:all_attacks -0.0846 [-0.0873, -0.0818] 1
+layered_memory_plus_negative_selection_minus_memory_only:new_types -0.1299 [-0.1367, -0.1231] None
+layered_memory_plus_negative_selection_minus_memory_only:known_types -0.0659 [-0.0689, -0.0631] None
+layered_memory_plus_negative_selection_minus_memory_only:normal_false_alarms -0.0267 [-0.029, -0.0245] None
+negative_selection_minus_knn:all_attacks -0.2591 [-0.2653, -0.2532] 0
+negative_selection_minus_knn:new_types -0.2751 [-0.2871, -0.2645] None
+negative_selection_minus_knn:known_types -0.2525 [-0.259, -0.2459] None
+negative_selection_minus_knn:normal_false_alarms -0.0499 [-0.0542, -0.0456] None
+layered_memory_plus_innate_minus_knn:all_attacks -0.0021 [-0.0075, 0.0032] 4
+layered_memory_plus_innate_minus_knn:new_types -0.0624 [-0.0688, -0.0564] None
+layered_memory_plus_innate_minus_knn:known_types 0.0228 [0.0154, 0.0305] None
+layered_memory_plus_innate_minus_knn:normal_false_alarms -0.0141 [-0.017, -0.0113] None
+memory_only_minus_knn:all_attacks 0.0124 [0.0051, 0.0196] 7
+memory_only_minus_knn:new_types 0.0121 [0.0063, 0.018] None
+memory_only_minus_knn:known_types 0.0125 [0.0032, 0.022] None
+memory_only_minus_knn:normal_false_alarms -0.0095 [-0.0129, -0.0062] None
+
+== NSL-KDD, version 1 (negative selection detectors only near self; superseded, kept as a failed version) ==
+seed 0 {'knn': 0.8311, 'lof': 0.5326, 'isolation_forest': 0.5758, 'ocsvm': 0.6428, 'pca': 0.3325, 'autoencoder': 0.542, 'negative_selection': 0.0824, 'memory_only': 0.8039, 'layered_memory_plus_innate': 0.8719, 'layered_memory_plus_negative_selection': 0.8033} {'innate': 'knn', 'combine': 'max'}
+seed 1 {'knn': 0.8258, 'lof': 0.4655, 'isolation_forest': 0.563, 'ocsvm': 0.6391, 'pca': 0.3141, 'autoencoder': 0.5187, 'negative_selection': 0.081, 'memory_only': 0.8414, 'layered_memory_plus_innate': 0.766, 'layered_memory_plus_negative_selection': 0.7864} {'innate': 'pca', 'combine': 'max'}
+seed 2 {'knn': 0.8184, 'lof': 0.4192, 'isolation_forest': 0.5706, 'ocsvm': 0.6356, 'pca': 0.4047, 'autoencoder': 0.5876, 'negative_selection': 0.0267, 'memory_only': 0.8396, 'layered_memory_plus_innate': 0.8612, 'layered_memory_plus_negative_selection': 0.0538} {'innate': 'knn', 'combine': 'mean'}
+seed 3 {'knn': 0.8205, 'lof': 0.5215, 'isolation_forest': 0.583, 'ocsvm': 0.6277, 'pca': 0.3082, 'autoencoder': 0.6164, 'negative_selection': 0.0276, 'memory_only': 0.8547, 'layered_memory_plus_innate': 0.8918, 'layered_memory_plus_negative_selection': 0.7856} {'innate': 'knn', 'combine': 'max'}
+seed 4 {'knn': 0.8179, 'lof': 0.4616, 'isolation_forest': 0.5406, 'ocsvm': 0.6397, 'pca': 0.3262, 'autoencoder': 0.6129, 'negative_selection': 0.063, 'memory_only': 0.8484, 'layered_memory_plus_innate': 0.8993, 'layered_memory_plus_negative_selection': 0.0864} {'innate': 'knn', 'combine': 'mean'}
+seed 5 {'knn': 0.8118, 'lof': 0.5063, 'isolation_forest': 0.5609, 'ocsvm': 0.6401, 'pca': 0.2922, 'autoencoder': 0.5375, 'negative_selection': 0.0751, 'memory_only': 0.8281, 'layered_memory_plus_innate': 0.7658, 'layered_memory_plus_negative_selection': 0.7817} {'innate': 'autoencoder', 'combine': 'max'}
+seed 6 {'knn': 0.8103, 'lof': 0.3331, 'isolation_forest': 0.5808, 'ocsvm': 0.6459, 'pca': 0.3267, 'autoencoder': 0.6569, 'negative_selection': 0.0614, 'memory_only': 0.8327, 'layered_memory_plus_innate': 0.769, 'layered_memory_plus_negative_selection': 0.7944} {'innate': 'lof', 'combine': 'max'}
+seed 7 {'knn': 0.8262, 'lof': 0.4794, 'isolation_forest': 0.5656, 'ocsvm': 0.6461, 'pca': 0.3295, 'autoencoder': 0.6561, 'negative_selection': 0.0801, 'memory_only': 0.8145, 'layered_memory_plus_innate': 0.8751, 'layered_memory_plus_negative_selection': 0.0957} {'innate': 'knn', 'combine': 'mean'}
+seed 8 {'knn': 0.8537, 'lof': 0.4174, 'isolation_forest': 0.5448, 'ocsvm': 0.6405, 'pca': 0.3136, 'autoencoder': 0.7082, 'negative_selection': 0.0499, 'memory_only': 0.8771, 'layered_memory_plus_innate': 0.9038, 'layered_memory_plus_negative_selection': 0.8011} {'innate': 'knn', 'combine': 'max'}
+seed 9 {'knn': 0.8072, 'lof': 0.4523, 'isolation_forest': 0.5845, 'ocsvm': 0.6419, 'pca': 0.3311, 'autoencoder': 0.5526, 'negative_selection': 0.1552, 'memory_only': 0.8061, 'layered_memory_plus_innate': 0.8482, 'layered_memory_plus_negative_selection': 0.8441} {'innate': 'knn', 'combine': 'max'}
+knn                                      detect 0.8223±0.0127 known 0.8408 new 0.7776 false-alarm(test) 0.0843 AUROC 0.9506
+lof                                      detect 0.4589±0.0559 known 0.5508 new 0.2363 false-alarm(test) 0.0883 AUROC 0.8702
+isolation_forest                         detect 0.5670±0.0145 known 0.6158 new 0.4486 false-alarm(test) 0.0143 AUROC 0.9481
+ocsvm                                    detect 0.6399±0.0051 known 0.7110 new 0.4678 false-alarm(test) 0.0672 AUROC 0.8817
+pca                                      detect 0.3279±0.0283 known 0.3041 new 0.3854 false-alarm(test) 0.0078 AUROC 0.9614
+autoencoder                              detect 0.5989±0.0590 known 0.6221 new 0.5427 false-alarm(test) 0.0117 AUROC 0.9629
+negative_selection                       detect 0.0703±0.0345 known 0.0700 new 0.0709 false-alarm(test) 0.0235 AUROC 0.1622
+memory_only                              detect 0.8347±0.0216 known 0.8532 new 0.7897 false-alarm(test) 0.0748 AUROC 0.9648
+layered_memory_plus_innate               detect 0.8452±0.0537 known 0.8909 new 0.7346 false-alarm(test) 0.0807 AUROC 0.9574
+layered_memory_plus_negative_selection   detect 0.5833±0.3309 known 0.6138 new 0.5094 false-alarm(test) 0.0449 AUROC 0.7572
+layered_memory_plus_innate_minus_memory_only:all_attacks 0.0106 [0.0072, 0.014] 7
+layered_memory_plus_innate_minus_memory_only:new_types -0.0551 [-0.0598, -0.0502] None
+layered_memory_plus_innate_minus_memory_only:known_types 0.0376 [0.0333, 0.042] None
+layered_memory_plus_innate_minus_memory_only:normal_false_alarms 0.0059 [0.0043, 0.0076] None
+layered_memory_plus_negative_selection_minus_memory_only:all_attacks -0.2514 [-0.2549, -0.248] 1
+layered_memory_plus_negative_selection_minus_memory_only:new_types -0.2803 [-0.2877, -0.2727] None
+layered_memory_plus_negative_selection_minus_memory_only:known_types -0.2395 [-0.2432, -0.2356] None
+layered_memory_plus_negative_selection_minus_memory_only:normal_false_alarms -0.0299 [-0.0327, -0.0269] None
+negative_selection_minus_knn:all_attacks -0.752 [-0.7596, -0.7441] 0
+negative_selection_minus_knn:new_types -0.7066 [-0.7227, -0.6904] None
+negative_selection_minus_knn:known_types -0.7708 [-0.78, -0.7621] None
+negative_selection_minus_knn:normal_false_alarms -0.0608 [-0.0661, -0.0556] None
+layered_memory_plus_innate_minus_knn:all_attacks 0.0229 [0.0182, 0.0275] 7
+layered_memory_plus_innate_minus_knn:new_types -0.043 [-0.0473, -0.0389] None
+layered_memory_plus_innate_minus_knn:known_types 0.0501 [0.0437, 0.0565] None
+layered_memory_plus_innate_minus_knn:normal_false_alarms -0.0036 [-0.0058, -0.0015] None
+memory_only_minus_knn:all_attacks 0.0124 [0.0051, 0.0196] 7
+memory_only_minus_knn:new_types 0.0121 [0.0063, 0.018] None
+memory_only_minus_knn:known_types 0.0125 [0.0032, 0.022] None
+memory_only_minus_knn:normal_false_alarms -0.0095 [-0.0129, -0.0062] None
+
+== UNSW-NB15 confirmation, settings fixed from NSL-KDD ==
+{'train_records': 82332, 'train_attacks': 45332, 'test_records': 175341, 'test_attacks': 119341}
+memory_only                              detect 0.8440±0.0051 false-alarm(test) 0.0102 AUROC 0.9849
+knn1                                     detect 0.7086±0.0068 false-alarm(test) 0.0557 AUROC 0.8563
+negative_selection                       detect 0.4879±0.0335 false-alarm(test) 0.0306 AUROC 0.7018
+isolation_forest                         detect 0.1535±0.0638 false-alarm(test) 0.0265 AUROC 0.7370
+layered_memory_plus_knn1                 detect 0.8382±0.0045 false-alarm(test) 0.0335 AUROC 0.9508
+layered_memory_plus_negative_selection   detect 0.8307±0.0059 false-alarm(test) 0.0292 AUROC 0.9650
+layered_memory_plus_knn1_minus_memory_only:attacks_caught -0.0058 [-0.0065, -0.0051] seeds ahead 2
+layered_memory_plus_knn1_minus_memory_only:false_alarms 0.0233 [0.0221, 0.0245] seeds ahead None
+layered_memory_plus_negative_selection_minus_memory_only:attacks_caught -0.0132 [-0.0138, -0.0127] seeds ahead 0
+layered_memory_plus_negative_selection_minus_memory_only:false_alarms 0.019 [0.018, 0.02] seeds ahead None
+negative_selection_minus_knn1:attacks_caught -0.2207 [-0.2226, -0.2188] seeds ahead 0
+negative_selection_minus_knn1:false_alarms -0.025 [-0.0265, -0.0235] seeds ahead None

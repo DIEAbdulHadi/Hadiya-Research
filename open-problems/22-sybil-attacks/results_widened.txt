@@ -1,0 +1,17 @@
+22: Sybil attacks (AUC: chance that an honest being is ranked above a Sybil; 1.0 is perfect, 0.5 is a coin)
+2,000 honest beings, 1,000 Sybils, 20 honest seeds; tuned on seeds 0-9 over all attacks, scored on seeds 10-39
+
+ranker            fast g=1000       fast g=5000 late links g=1000 late links g=5000    patient g=1000    patient g=5000   settings
+age                     1.000             1.000             0.166             0.165             0.329             0.330   {}
+sybilrank               0.984             0.575             0.984             0.580             0.986             0.577   {}
+wsybilrank              1.000             0.792             1.000             1.000             1.000             0.779   {}
+sybilscar               1.000             0.969             1.000             0.970             1.000             0.970   {'theta': 0.02, 'w': 0.2}
+sybilscar-h             0.788             0.492             0.790             0.494             0.783             0.488   {'theta': 0.4, 'w': 0.05}
+hadiya                  1.000             1.000             1.000             1.000             1.000             0.978   {'H': 6400, 'H2': 25}
+
+  fast g=1000        hadiya - best rival with the same information (age): +0.000 (se 0.000);  - sybilscar with 20 known Sybils: +0.000 (se 0.000)
+  fast g=5000        hadiya - best rival with the same information (age): -0.000 (se 0.000);  - sybilscar with 20 known Sybils: +0.031 (se 0.002)
+  late links g=1000  hadiya - best rival with the same information (wsybilrank): +0.000 (se 0.000);  - sybilscar with 20 known Sybils: +0.000 (se 0.000)
+  late links g=5000  hadiya - best rival with the same information (wsybilrank): +0.000 (se 0.000);  - sybilscar with 20 known Sybils: +0.030 (se 0.002)
+  patient g=1000     hadiya - best rival with the same information (wsybilrank): +0.000 (se 0.000);  - sybilscar with 20 known Sybils: +0.000 (se 0.000)
+  patient g=5000     hadiya - best rival with the same information (wsybilrank): +0.199 (se 0.010);  - sybilscar with 20 known Sybils: +0.008 (se 0.004)

@@ -1,0 +1,24 @@
+Open problem 1: catastrophic forgetting (5 shuffled-digit tasks, 750 steps each)
+sanity: one task alone, plain learner, seed 3: accuracy 0.945
+EWC strength tuning (seeds 0-2): {0.3: np.float64(0.599), 1: np.float64(0.649), 3: np.float64(0.705), 10: np.float64(0.759), 30: np.float64(0.742), 100: np.float64(0.696), 300: np.float64(0.648), 1000: np.float64(0.615), 10000: np.float64(0.539)} -> best 10
+sleep-random night share tuning: {0.02: np.float64(0.688), 0.05: np.float64(0.737), 0.1: np.float64(0.784), 0.25: np.float64(0.825), 0.5: np.float64(0.845), 0.75: np.float64(0.842), 0.9: np.float64(0.847), 0.95: np.float64(0.846), 0.98: np.float64(0.841)} -> best 0.9
+sleep-surprise night share tuning: {0.02: np.float64(0.644), 0.05: np.float64(0.657), 0.1: np.float64(0.67), 0.25: np.float64(0.66), 0.5: np.float64(0.657), 0.75: np.float64(0.643), 0.9: np.float64(0.628), 0.95: np.float64(0.635), 0.98: np.float64(0.635)} -> best 0.1
+sleep-typical night share tuning: {0.02: np.float64(0.636), 0.05: np.float64(0.669), 0.1: np.float64(0.695), 0.25: np.float64(0.721), 0.5: np.float64(0.737), 0.75: np.float64(0.749), 0.9: np.float64(0.744), 0.95: np.float64(0.743), 0.98: np.float64(0.74)} -> best 0.75
+
+Scored on seeds 3-12               mean accuracy, 5 tasks   task 1 after all   last task   memory (numbers kept)
+plain                               0.506 (se 0.010)        0.290            0.947     0
+EWC                                 0.699 (se 0.012)        0.629            0.853     15020
+replay by day (reservoir)           0.835 (se 0.004)        0.824            0.916     14976
+sleep replay, random keep           0.841 (se 0.006)        0.827            0.920     14976
+sleep replay, surprise keep         0.647 (se 0.009)        0.428            0.936     14976
+sleep replay, typical keep          0.729 (se 0.007)        0.637            0.929     14976
+keep all (no limit)                 0.892 (se 0.003)        0.892            0.917     all
+
+Paired differences in mean accuracy (seeds 3-12):
+  sleep replay, random keep minus EWC: +0.143 (se 0.009)
+  sleep replay, surprise keep minus EWC: -0.052 (se 0.013)
+  sleep replay, typical keep minus EWC: +0.030 (se 0.013)
+  replay by day (reservoir) minus EWC: +0.136 (se 0.013)
+  sleep replay, random keep minus replay by day (reservoir): +0.006 (se 0.007)
+  sleep replay, surprise keep minus sleep replay, random keep: -0.194 (se 0.009)
+  sleep replay, typical keep minus sleep replay, random keep: -0.113 (se 0.007)

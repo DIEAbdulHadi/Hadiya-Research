@@ -1,0 +1,50 @@
+50,000 generated queries (tools/gen.py, seed 1), each with its own document, run through 7 libraries.
+jsonjoy is left out here: it scored 491/753 on the suite, so it would be the odd one out almost everywhere.
+Outputs are compared as sorted lists; RFC 9535 leaves the order of object members open.
+
+== Released versions (as in the suite table)
+queries 50000 | all agree 44405 | differ only in order 1573 | split (2+ disagree) 1348
+  json-p3                alone     0  (alone refusing 0, alone accepting 0)
+  jsonpath-rfc9535       alone  1498  (alone refusing 0, alone accepting 1480)
+  jsonpath-rfc9535-py    alone     0  (alone refusing 0, alone accepting 0)
+  jsonpath-rust          alone   276  (alone refusing 0, alone accepting 261)
+  python-jsonpath        alone   895  (alone refusing 64, alone accepting 460)
+  serde_json_path        alone     4  (alone refusing 0, alone accepting 0)
+  theory-jsonpath        alone     1  (alone refusing 0, alone accepting 0)
+
+== After my fixes (python-jsonpath, jsonpath-rfc9535 JS slice) and with jsonpath-rust main ae0501e
+queries 50000 | all agree 45123 | differ only in order 1768 | split (2+ disagree) 1346
+  json-p3                alone     0  (alone refusing 0, alone accepting 0)
+  jsonpath-rfc9535       alone  1486  (alone refusing 0, alone accepting 1480)
+  jsonpath-rfc9535-py    alone     0  (alone refusing 0, alone accepting 0)
+  jsonpath-rust          alone   272  (alone refusing 0, alone accepting 261)
+  python-jsonpath        alone     0  (alone refusing 0, alone accepting 0)
+  serde_json_path        alone     4  (alone refusing 0, alone accepting 0)
+  theory-jsonpath        alone     1  (alone refusing 0, alone accepting 0)
+
+== What the remaining differences are (sorted by hand, after fixes)
+
+jsonpath-rfc9535 (JS), 1,486 alone:
+  1,388 index or slice numbers outside the I-JSON range (+-(2^53-1)) give [] instead of an error
+     92 function argument type errors give a result instead of an error
+        (47 count, 19 match, 18 search, 6 length, 2 value)
+      6 other: chained && such as (@ && @ && x) (fixed on main 7933dea, not released; npm 1.3.0
+        is from April 2025)
+     (14 more, a slice with an empty step followed by a space, were fixed by my patch)
+jsonpath-rust, 272 alone:
+    261 a space before or after the query is accepted (suite test 598, added 2026-12-09)
+      7 count() of an empty result is not 0 (KNOWN: besok/jsonpath-rust#131)
+      3 whitespace inside a singular query is accepted (suite tests 599-600, added 2026-12-09)
+      1 value() accepts a literal argument (same type-checking gap as besok/jsonpath-rust#86)
+serde_json_path, 4 alone: <= and >= with both sides empty give false (KNOWN: hiltontj/serde_json_path#131)
+theory-jsonpath, 1 alone: it treats ^ as an ordinary character in match(), as the suite now requires
+  (tests 543-546 and 571-572, added 2026-12-09); the others still treat it as an anchor.
+
+Split cases (2 or more groups), 1,346 (grouped by which libraries agree, and json-p3's error message):
+  1,214 function argument type errors (a non-singular query given to match, search or length, or a
+        non-query given to count or value): jsonpath-rfc9535 (JS) and/or jsonpath-rust accept them,
+        the other five refuse them (1,195 both accept, 19 they give different answers)
+    131 whitespace inside a singular query, e.g. @[ 'a' ] (suite tests 599-600, added 2026-12-09):
+        theory-jsonpath, serde_json_path and jsonpath-rust (and JS in 77 of them) accept it as singular;
+        json-p3 and the two Python libraries refuse it, as the suite now says
+      1 the ^ case above

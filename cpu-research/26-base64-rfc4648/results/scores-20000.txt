@@ -1,0 +1,11 @@
+decoder                 canon ok  canon rej  WRONG BYTES  noncanon rej  noncanon acc
+python                      9696          0            0          6312          3992
+go-std                      4871          0            0          2750          2380
+go-std-strict               4871          0            0          4724           406
+rust-standard               4871          0            0          3156          1974
+rust-standard-strict        4871          0            0          5130             0
+go-url                      4825          0            0          2852          2322
+go-url-strict               4825          0            0          4771           403
+rust-url                    4825          0            0          3255          1919
+rust-url-strict             4825          0            0          5174             0
+node                        9696          0            0             0         10304

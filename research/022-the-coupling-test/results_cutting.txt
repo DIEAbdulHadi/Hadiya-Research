@@ -1,0 +1,10 @@
+022d: the cutting test, harsh world (40 runs; difference = cut minus all five links; positive = worse without the link)
+
+all five links: yearly cost 26,486; recovery cost after damage 366, after attack burst 1,609
+
+cut                                yearly cost     recovery after damage    after attack burst   verdict
+caution adds sleep               +334 (se 571)               -26 (se 18)         -107 (se 119)   not shown to regulate
+damage targets checks          -1,392 (se 588)              -196 (se 17)           -33 (se 99)   not shown to regulate
+worry deepens repair              -330 (se 22)                -82 (se 7)            -43 (se 6)   not shown to regulate
+poison repaired first           +1,966 (se 99)                -15 (se 8)          +199 (se 17)   regulating
+damage raises worry               -501 (se 27)               -83 (se 10)            -51 (se 7)   not shown to regulate

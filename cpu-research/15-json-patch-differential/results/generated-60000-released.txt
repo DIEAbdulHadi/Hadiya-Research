@@ -1,0 +1,15 @@
+60,000 generated patches (tools/gen.py, seed 1), released versions
+60000 cases: accept/reject split 15403, accepted but results differ 1559
+crashes (incl. circular results): {'bruth': 248, 'go-jsonpatch': 89, 'fjp': 106}
+  python-jsonpatch   alone accepting     0  alone rejecting     0  alone on value     0
+  fjp                alone accepting   337  alone rejecting     0  alone on value     0
+  rfc6902            alone accepting    55  alone rejecting     0  alone on value     0
+  jsonjoy            alone accepting   116  alone rejecting     0  alone on value     0
+  dharmafly          alone accepting   785  alone rejecting    27  alone on value     0
+  bruth              alone accepting   860  alone rejecting   577  alone on value    60
+  immutable          alone accepting  8033  alone rejecting   130  alone on value   605
+  go-jsonpatch       alone accepting   178  alone rejecting   681  alone on value   249
+  rust-json-patch    alone accepting     0  alone rejecting     0  alone on value     0
+
+json-joy with its own validateOperations before applyPatch (released 18.30.0):
+  jsonjoy            alone accepting     1  alone rejecting     0  alone on value     0

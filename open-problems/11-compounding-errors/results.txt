@@ -1,0 +1,36 @@
+Open problem 11: errors compounding over many steps (adding two n-digit numbers written as real handwritten digits)
+400 problems per seed, seeds 0-29; helper budget B = average helper-read digits per problem
+
+  seed 9 done
+  seed 19 done
+  seed 29 done
+
+helper budget 0.5 digits per problem: share of problems fully right
+worker                                    n=1      n=2      n=4      n=8     n=16   n=16 vs ask-verifier
+one network, no help                    0.931    0.861    0.745    0.569    0.327   -0.091 (se 0.009)
+self-consistency, 5 networks            0.933    0.867    0.755    0.581    0.346   -0.072 (se 0.010)
+her family, no help                     0.931    0.866    0.752    0.578    0.347   -0.071 (se 0.010)
+ask whole answers                       0.990    0.925    0.789    0.594    0.341   -0.077 (se 0.009)
+ask least-sure digits                   0.997    0.979    0.898    0.717    0.428   +0.010 (se 0.005)
+ask digits a verifier flags             0.997    0.979    0.897    0.713    0.418   
+Hadiya: ask where her family doubts     0.998    0.979    0.905    0.737    0.446   +0.028 (se 0.011)
+
+helper budget 1 digits per problem: share of problems fully right
+worker                                    n=1      n=2      n=4      n=8     n=16   n=16 vs ask-verifier
+one network, no help                    0.930    0.862    0.745    0.566    0.322   -0.189 (se 0.012)
+self-consistency, 5 networks            0.932    0.870    0.757    0.577    0.337   -0.174 (se 0.014)
+her family, no help                     0.930    0.869    0.754    0.578    0.334   -0.177 (se 0.013)
+ask whole answers                       0.997    0.960    0.826    0.617    0.350   -0.160 (se 0.012)
+ask least-sure digits                   1.000    0.993    0.954    0.813    0.515   +0.004 (se 0.008)
+ask digits a verifier flags             1.000    0.993    0.956    0.811    0.511   
+Hadiya: ask where her family doubts     1.000    0.995    0.956    0.826    0.537   +0.027 (se 0.015)
+
+helper budget 2 digits per problem: share of problems fully right
+worker                                    n=1      n=2      n=4      n=8     n=16   n=16 vs ask-verifier
+one network, no help                    0.930    0.857    0.750    0.559    0.324   -0.337 (se 0.013)
+self-consistency, 5 networks            0.934    0.861    0.766    0.575    0.340   -0.321 (se 0.015)
+her family, no help                     0.933    0.859    0.763    0.568    0.334   -0.327 (se 0.014)
+ask whole answers                       1.000    0.991    0.886    0.658    0.382   -0.280 (se 0.013)
+ask least-sure digits                   1.000    1.000    0.990    0.913    0.663   +0.002 (se 0.005)
+ask digits a verifier flags             1.000    1.000    0.990    0.917    0.661   
+Hadiya: ask where her family doubts     1.000    1.000    0.991    0.919    0.672   +0.010 (se 0.014)

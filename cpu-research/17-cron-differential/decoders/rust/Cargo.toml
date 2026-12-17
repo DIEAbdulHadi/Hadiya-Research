@@ -1,0 +1,9 @@
+[package]
+name = "crondec"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+croner = "3"
+chrono = "0.4"
+serde_json = "1"

@@ -1,0 +1,4 @@
+work/
+decoders/js/node_modules/
+decoders/js/package-lock.json
+decoders/rust/target/

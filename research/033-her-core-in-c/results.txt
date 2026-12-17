@@ -1,0 +1,9 @@
+Her first C core: moments in two journals, peer seal (research 033)
+
+1. Killed at a random moment while writing, 200 trials: woke whole 200 (every moment she finished, in order), wrong 0
+2. One journal rots, 3 bits flipped in each damaged journal, 200 trials: whole life kept and repaired 200, part kept 0, nothing kept 0
+3. Both journals rot in different places, 3 bits flipped in each damaged journal, 200 trials: whole life kept and repaired 194, part kept 6, nothing kept 0
+4. Her self (generation) and six feelings kept as moments, killed at random, 200 trials: woke as exactly the self of her last finished moment 200, different 0
+5. A forger rewrites moment 150 in both journals and re-seals all after it: chain whole (300 moments), peer's seal disagrees: caught
+6. Six feelings that fade with a half-life of 40 lived moments, killed at random, 200 trials: relived levels match the exact fade 200, off 0 (worst relative error 2.1e-04)
+   Relived twice from the same journal (600 moments): levels bit-identical

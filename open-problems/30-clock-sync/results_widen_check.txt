@@ -1,0 +1,22 @@
+tuned huygens {'W': 24, 'q': 0.4} score 4.035
+tuned huygens_direct {'W': 24, 'q': 0.3} score 4.210
+tuned hadiya {'H': 5, 's': 30, 'z': 2} score 3.357
+tuned hadiya_direct {'H': 5, 's': 30, 'z': 4} score 3.604
+tuned without surprise {'H': 3, 's': 30, 'z': 1000000000.0} score 3.585 | without quiet-weighting {'H': 5, 's': 1000000.0, 'z': 1000000000.0} score 4.380
+
+Held-out seeds 10-39: median | 99th percentile error (microseconds)
+method                                  calm                  busy                shocks                   mix      mean p99
+huygens                       1.49 |    23.1        3.12 |    45.8        1.54 |    99.2        2.60 |   105.7          68.5
+huygens_direct                2.17 |    32.0        3.74 |    70.3        2.35 |    97.6        2.98 |   113.7          78.4
+hadiya                        1.70 |    14.4        2.83 |    26.7        1.77 |    24.8        2.57 |    73.2          34.8
+hadiya_direct                 2.16 |    16.9        3.35 |    36.7        2.30 |    36.3        2.85 |    95.5          46.4
+hadiya_no_surprise            1.60 |    17.9        3.02 |    37.7        1.72 |    42.9        2.67 |    58.0          39.1
+hadiya_no_quiet               2.88 |    57.5        8.61 |    86.6        3.32 |    83.4        6.32 |    94.0          80.4
+p99 hadiya minus huygens: calm -8.7 (se 1.2), busy -19.1 (se 0.4), shocks -74.4 (se 1.9), mix -32.5 (se 3.9)
+median hadiya minus huygens: calm +0.21 (se 0.03), busy -0.29 (se 0.09), shocks +0.22 (se 0.03), mix -0.03 (se 0.03)
+p99 hadiya_direct minus huygens_direct: calm -15.0 (se 1.7), busy -33.6 (se 0.6), shocks -61.3 (se 2.3), mix -18.2 (se 4.7)
+median hadiya_direct minus huygens_direct: calm -0.01 (se 0.01), busy -0.39 (se 0.08), shocks -0.04 (se 0.01), mix -0.14 (se 0.02)
+p99 hadiya minus hadiya_no_surprise: calm -3.5 (se 0.6), busy -11.0 (se 0.3), shocks -18.1 (se 0.9), mix +15.2 (se 3.1)
+median hadiya minus hadiya_no_surprise: calm +0.10 (se 0.01), busy -0.20 (se 0.04), shocks +0.05 (se 0.01), mix -0.10 (se 0.02)
+p99 hadiya minus hadiya_no_quiet: calm -43.1 (se 1.3), busy -59.9 (se 0.8), shocks -58.6 (se 1.1), mix -20.8 (se 3.9)
+median hadiya minus hadiya_no_quiet: calm -1.18 (se 0.07), busy -5.79 (se 0.33), shocks -1.56 (se 0.07), mix -3.75 (se 0.19)

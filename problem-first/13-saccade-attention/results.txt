@@ -1,0 +1,6 @@
+cnn     test_error mean 0.0318 sd 0.0051 [0.0269, 0.0391] over 5 seeds  {'values_read_per_image': 3600, 'best_epochs': [19, 20, 16, 17, 20], 'mean_training_minutes': 28.3}
+cnn30   test_error mean 0.0406 sd 0.0025 [0.0378, 0.0445] over 5 seeds  {'values_read_per_image': 900, 'best_epochs': [19, 20, 20, 20, 20], 'mean_training_minutes': 5.8}
+ram     test_error mean 0.0723 sd 0.0026 [0.0679, 0.0743] over 5 seeds  {'values_read_per_image': 2592, 'best_epochs': [112, 118, 114, 120, 109], 'mean_training_minutes': 31.5}
+ram - cnn (test_error): +0.0405 over 5 seeds, ram higher in 5, lower in 0, paired t p 4.79e-05, Wilcoxon p 0.0625; accuracy difference over test images 95% CI -0.0439 to -0.0372
+ram - cnn30 (test_error): +0.0317 over 5 seeds, ram higher in 5, lower in 0, paired t p 7.77e-06, Wilcoxon p 0.0625; accuracy difference over test images 95% CI -0.0349 to -0.0288
+cnn30 - cnn (test_error): +0.0088 over 5 seeds, cnn30 higher in 5, lower in 0, paired t p 0.0034, Wilcoxon p 0.0625; accuracy difference over test images 95% CI -0.0111 to -0.0063

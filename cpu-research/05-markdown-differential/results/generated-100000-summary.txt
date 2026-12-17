@@ -1,0 +1,9 @@
+documents: 100000
+cmark and commonmark.js agree: 98897  disagree: 1103
+comrak           differs from both references on    613, errors/panics 0
+goldmark         differs from both references on    357, errors/panics 0
+markdown-it      differs from both references on    718, errors/panics 0
+markdown-it-py   differs from both references on    671, errors/panics 0
+marked           differs from both references on   4297, errors/panics 0
+micromark        differs from both references on    849, errors/panics 0
+pulldown-cmark   differs from both references on    341, errors/panics 0

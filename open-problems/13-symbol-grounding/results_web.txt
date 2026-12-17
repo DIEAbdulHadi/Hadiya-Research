@@ -1,0 +1,5 @@
+13b: her family learns from the web of her moments (tuned on seeds 0-9; scored on test, seeds 10-39)
+
+told 1 per word: web + family 0.816; label spreading 0.830; difference -0.015 (se 0.003)   {'nn': 15, 'alpha': 0.95, 'tau': 0.0, 'mix': 0.5}
+told 2 per word: web + family 0.862; label spreading 0.879; difference -0.018 (se 0.006)   {'nn': 7, 'alpha': 0.8, 'tau': 0.8, 'mix': 0.5}
+told 5 per word: web + family 0.924; label spreading 0.933; difference -0.008 (se 0.002)   {'nn': 7, 'alpha': 0.8, 'tau': 0.5, 'mix': 0.5}

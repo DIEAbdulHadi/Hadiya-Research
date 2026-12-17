@@ -1,0 +1,11 @@
+scenario,method,seed,value,settings
+permuted,hadiya2,0,0.9505399999999999,"{""sleep"": 0, ""anchor"": 100}"
+permuted,hadiya2,1,0.95152,"{""sleep"": 0, ""anchor"": 100}"
+permuted,hadiya2,2,0.9493500000000001,"{""sleep"": 0, ""anchor"": 100}"
+permuted,hadiya2,3,0.9529299999999999,"{""sleep"": 0, ""anchor"": 100}"
+permuted,hadiya2,4,0.95454,"{""sleep"": 0, ""anchor"": 100}"
+permuted,er_ewc,0,0.9487400000000001,"{""anchor"": 100}"
+permuted,er_ewc,1,0.9501799999999999,"{""anchor"": 100}"
+permuted,er_ewc,2,0.95096,"{""anchor"": 100}"
+permuted,er_ewc,3,0.94992,"{""anchor"": 100}"
+permuted,er_ewc,4,0.95214,"{""anchor"": 100}"

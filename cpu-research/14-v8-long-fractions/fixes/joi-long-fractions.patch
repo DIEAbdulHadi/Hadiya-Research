@@ -1,0 +1,34 @@
+diff --git a/lib/types/date.js b/lib/types/date.js
+index 306fa99..2ee8901 100755
+--- a/lib/types/date.js
++++ b/lib/types/date.js
+@@ -270,7 +270,10 @@ internals.parse = function (value, format) {
+ 
+ internals.date = function (value) {
+ 
+-    const date = new Date(value);
++    // Date keeps milliseconds, and V8 misreads a fraction of 10 or more digits that starts with a zero
++    // ('.0300457898Z' gives .300), so only the first 3 fraction digits are passed on
++
++    const date = new Date(typeof value === 'string' ? value.replace(/(\d:\d{2}\.\d{3})\d+/, '$1') : value);
+     if (!isNaN(date.getTime())) {
+         return date;
+     }
+diff --git a/test/types/date.js b/test/types/date.js
+index d9a6156..044a5bb 100755
+--- a/test/types/date.js
++++ b/test/types/date.js
+@@ -119,6 +119,13 @@ describe('date', () => {
+         Helper.validate(Joi.date(), [[mili.toString(), true, now]]);
+     });
+ 
++    it('keeps the milliseconds of a long fraction that starts with a zero', () => {
++
++        // V8 reads '.0300457898' as .300 when the whole fraction is handed to Date
++        expect(Joi.date().validate('1979-05-27T00:59:59.0300457898Z').value.toISOString()).to.equal('1979-05-27T00:59:59.030Z');
++        expect(Joi.date().iso().validate('1979-05-27T00:59:59.0012345678912+05:30').value.toISOString()).to.equal('1979-05-26T19:29:59.001Z');
++    });
++
+     it('validates only valid dates', () => {
+ 
+         const now = new Date();

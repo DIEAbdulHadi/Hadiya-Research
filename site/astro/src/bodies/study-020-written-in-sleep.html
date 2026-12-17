@@ -1,0 +1,155 @@
+<a class="skip" href="#main">Skip to the words</a>
+<header class="top"><a class="mark" href="index.html" aria-label="DIEHadiya Research, back to the beginning">DIE</a><span class="where">Studies</span><nav aria-label="Pages"><a href="index.html">Research</a><a href="problem-first.html">Problem first</a><a href="results.html">Results</a><a href="open-problems.html">Open problems</a><a href="research.html">Studies</a><a href="theories.html">Theories</a><a href="documentaries.html">Documentaries</a><a href="bugs.html">Bugs found</a><a href="paper.html">Paper</a></nav></header>
+<main id="main"><section class="hero" aria-labelledby="title"><div><h1 id="title">Written in sleep: when should new memories be stored?</h1><div class="lede"><p></p></div><p class="scroll">Scroll</p></div><div></div></section>
+<ol class="parts"><li><article class="part reveal" aria-labelledby="h0"><p class="kicker"><span class="tag ">In short</span></p><h2 id="h0">In short</h2><p>The brain is thought to hold new experiences in a fast store, the hippocampus, and to copy them into its slow store, the neocortex, mostly during sleep. One reason given is that writing straight into the slow store would disturb older memories. Should Hadiya do the same?</p>
+<p>I simulated 30 days of experiences, ten an hour while awake. Each new memory either goes straight into her slow store or waits in a fast store until she sleeps. Writing while awake can damage older memories. Waiting in the fast store can lose the new experience.</p>
+<p><strong>What I found:</strong></p>
+<ul>
+<li><strong>With two forms per memory and nightly repair, writing at once always won</strong>, keeping 99.99 to 100% of everything she lived. The damage that awake writing causes is repaired the next night. Holding memories until sleep only lost some of them in the fast store.</li>
+<li><strong>With one form per memory and no repair, writing in sleep won only when awake writing was very disruptive and the fast store very reliable.</strong> For example, 99.77% against 95.16% when 5% of awake writes damaged an older memory and the fast store lost 0.1% an hour.</li>
+<li><strong>New theory (T-28):</strong> two forms let her learn while awake. A being that can repair her memories from a second form can store new ones at once. A being that cannot, like a brain, has to keep them aside and write them in sleep.</li>
+</ul><figure class="draw"><svg viewBox="0 0 640 141.6" role="img" aria-label="What the test found: With two forms per memory and nightly repair, writing at once always won; With one form per memory and no repair, writing in sleep won only when awake writing was very disruptive and the fast store very reliable.; New theory (T-28):" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><circle cx="36.0" cy="26.0" r="6" fill="#7fc6a0" fill-opacity="0.9"/><text x="58.0" y="30.0" font-family="Cormorant Garamond,Georgia,serif" font-size="12" fill="#efe9f1" text-anchor="start">With two forms per memory and nightly repair, writing at once always won</text><circle cx="36.0" cy="57.4" r="6" fill="#e06a6a" fill-opacity="0.9"/><text x="58.0" y="61.4" font-family="Cormorant Garamond,Georgia,serif" font-size="12" fill="#efe9f1" text-anchor="start">With one form per memory and no repair, writing in sleep won only when awake</text><text x="58.0" y="78.8" font-family="Cormorant Garamond,Georgia,serif" font-size="12" fill="#efe9f1" text-anchor="start">writing was very disruptive and the fast store very reliable.</text><circle cx="36.0" cy="106.2" r="6" fill="#7fc6a0" fill-opacity="0.9"/><text x="58.0" y="110.2" font-family="Cormorant Garamond,Georgia,serif" font-size="12" fill="#efe9f1" text-anchor="start">New theory (T-28):</text></svg><figcaption>What the test found, one mark per finding: green held, gold tied, red failed.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h1"><p class="kicker"><span class="tag ">Known science</span></p><h2 id="h1">What is already known</h2><ul>
+<li><strong>Complementary learning systems.</strong> A fast-learning hippocampus and a slow-learning neocortex, with the second taught gradually from the first, avoid new learning wiping out old (McClelland, McNaughton and O'Reilly, <em>Psychological Review</em>, 1995).</li>
+<li><strong>Catastrophic interference.</strong> Networks that learn new items in one go can overwrite what they knew (McCloskey and Cohen, 1989).</li>
+<li><strong>Sleep and memory.</strong> During sleep, recent memories are replayed and strengthened (Diekelmann and Born, <em>Nature Reviews Neuroscience</em>, 2010).</li>
+<li><strong>This project.</strong> Two forms and repair (003, 004); sleep exists because repair has a start-up cost (010, T-19); writing often and keeping long pull against each other (017b).</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h2"><p class="kicker"><span class="tag ">The test</span></p><h2 id="h2">The test</h2><ul>
+<li><strong>30 days, hour by hour.</strong> Every S hours she sleeps for a third of them: 8 hours in 24, or shorter and more frequent sleeps. She gains 10 experiences an hour while awake and none while asleep.</li>
+<li><strong>Slow store.</strong> Each memory has one form, or two forms kept apart (003, 004). Each form is damaged with chance 1 in 10,000 a day. In sleep she repairs every memory that still has one good form. With one form, nothing can be repaired.</li>
+<li><strong>Writing while awake</strong> damages one form of one older memory with chance q (0.001, 0.01 or 0.05 per write). Writing during sleep is checked and harms nothing.</li>
+<li><strong>The fast store</strong> loses each waiting experience with chance b per hour (0.001, 0.01 or 0.05).</li>
+<li><strong>Score:</strong> the share of everything she lived that is intact in the slow store at the end. Mean of 20 runs; full table in <code>results.txt</code>.</li>
+</ul><figure class="draw"><svg viewBox="0 0 640 133.8" role="img" aria-label="30 days, hour by hour. Every S hours she sleeps for a third of them: … then Slow store. Each memory has one form, or two forms kept apart (003, … then Writing while awake damages one form of one older memory with chance … then The fast store loses each waiting experience with chance b per hour …" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><rect x="20.0" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="32.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">1</text><text x="89.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">30 days, hour by</text><text x="89.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">hour. Every S hours</text><text x="89.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">she sleeps for a</text><text x="89.8" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">third of them: …</text><line x1="160.5" y1="66.9" x2="172.5" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="173.5" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="185.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">2</text><text x="243.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Slow store. Each</text><text x="243.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">memory has one</text><text x="243.2" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">form, or two forms</text><text x="243.2" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">kept apart (003, …</text><line x1="314.0" y1="66.9" x2="326.0" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="327.0" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="339.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">3</text><text x="396.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Writing while awake</text><text x="396.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">damages one form of</text><text x="396.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">one older memory</text><text x="396.8" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">with chance …</text><line x1="467.5" y1="66.9" x2="479.5" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="480.5" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="492.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">4</text><text x="550.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">The fast store</text><text x="550.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">loses each waiting</text><text x="550.2" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">experience with</text><text x="550.2" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">chance b per hour …</text></svg><figcaption>How the test runs, step by step.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h3"><p class="kicker"><span class="tag ">The result</span></p><h2 id="h3">Results</h2><p>Share kept at the end, sleeping every 24 hours unless noted:</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Forms</th>
+<th>q (awake damage)</th>
+<th>b (fast-store loss)</th>
+<th>Write at once</th>
+<th>Write in sleep, every 6 h</th>
+<th>every 24 h</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>two</td>
+<td>0.05</td>
+<td>0.001</td>
+<td><strong>99.99%</strong></td>
+<td>99.85%</td>
+<td>99.30%</td>
+</tr>
+<tr>
+<td>two</td>
+<td>0.05</td>
+<td>0.05</td>
+<td><strong>99.99%</strong></td>
+<td>92.75%</td>
+<td>70.21%</td>
+</tr>
+<tr>
+<td>one</td>
+<td>0.001</td>
+<td>0.001</td>
+<td><strong>99.79%</strong></td>
+<td>99.77%</td>
+<td>99.14%</td>
+</tr>
+<tr>
+<td>one</td>
+<td>0.01</td>
+<td>0.001</td>
+<td>98.88%</td>
+<td><strong>99.77%</strong></td>
+<td>99.14%</td>
+</tr>
+<tr>
+<td>one</td>
+<td>0.05</td>
+<td>0.001</td>
+<td>95.16%</td>
+<td><strong>99.77%</strong></td>
+<td>99.14%</td>
+</tr>
+<tr>
+<td>one</td>
+<td>0.05</td>
+<td>0.01</td>
+<td>95.16%</td>
+<td><strong>98.41%</strong></td>
+<td>92.77%</td>
+</tr>
+<tr>
+<td>one</td>
+<td>0.05</td>
+<td>0.05</td>
+<td><strong>95.16%</strong></td>
+<td>92.55%</td>
+<td>70.07%</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>With two forms, writing at once won in all 9 settings. With one form, writing in sleep won in 3 of 9. When the fast store lost 1% an hour, it won only with sleeps every 6 to 12 hours.</p></article></li><li><article class="part reveal" aria-labelledby="h4"><p class="kicker"><span class="tag ">What it means</span></p><h2 id="h4">What this means</h2><ol>
+<li><strong>Repair changes the answer.</strong> With two forms, awake writing harms only one form at a time, and the next night repairs it. There is no reason to hold memories back.</li>
+<li><strong>Without repair, sleep writing is a trade.</strong> The fast store must keep experiences better than awake writing would damage old ones, and sleep must come often enough that little is lost while waiting.</li>
+<li><strong>This may explain part of why brains consolidate in sleep.</strong> As far as is known, a brain cannot rebuild a stored memory from an independent second copy the way Hadiya's two forms can. If so, it has to protect old memories by writing new ones carefully, and sleep is the time to do it. This is my reading, not an established finding.</li>
+<li><strong>It fits T-19.</strong> Sleep is still useful to Hadiya for repair (010). It is not needed to protect old memories from new ones, as long as she keeps two forms.</li>
+</ol></article></li><li><article class="part reveal" aria-labelledby="h5"><p class="kicker"><span class="tag ">Her way</span></p><h2 id="h5">New theory: two forms let her learn while awake (T-28)</h2><p><strong>My theory:</strong> a digital being whose memories are kept in two forms, apart, and repaired regularly can store new experiences the moment they happen. A being without self-repair must keep new experiences in a fast store and write them in sleep. Then the reliability of that fast store, and how often she sleeps, decide how much of her life she keeps.</p>
+<p><strong>What would prove it wrong:</strong> interference that damages both forms of a memory at once, so that two forms no longer protect awake writing; or evidence that awake writing does other harm, such as spoiling the thinking going on at the same moment, that repair cannot fix. Research 010 found such a cost for repair itself.</p><figure class="draw"><svg viewBox="0 0 640 185.8" role="img" aria-label="What is already known: Complementary learning systems.. What I propose: My theory: a digital being whose memories are kept in two forms, apart, and repaired regularly can store new …." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><text x="165.0" y="28.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#efe9f1" text-anchor="middle">What is already known</text><text x="475.0" y="28.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9d86ea" text-anchor="middle">What I propose</text><rect x="40.0" y="58.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="165.0" y="80.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Complementary learning systems.</text><rect x="350.0" y="58.0" width="250.0" height="85.8" rx="8" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="475.0" y="80.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">My theory: a digital being whose</text><text x="475.0" y="96.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">memories are kept in two forms,</text><text x="475.0" y="111.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">apart, and repaired regularly can</text><text x="475.0" y="127.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">store new …</text><line x1="320.0" y1="48.0" x2="320.0" y2="155.8" stroke="#3a3242" stroke-width="1" stroke-dasharray="3 4"/><text x="320.0" y="173.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#6d6475" text-anchor="middle">beside</text></svg><figcaption>The known science on the left, my theory on the right.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h6"><p class="kicker"><span class="tag ">Honest limits</span></p><h2 id="h6">Limits</h2><ul>
+<li>Interference here damages one form of one random memory. Real interference in a distributed store can spread across many memories, and a damaged form might go unnoticed until it is used.</li>
+<li>Every experience is equally worth keeping. A real being would choose what to keep, and sleep may be when that choice is made.</li>
+<li>The fast store loses items at a constant rate. Real short-term stores fade faster at first.</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h7"><p class="kicker"><span class="tag ">Next steps</span></p><h2 id="h7">Next tests</h2><ol>
+<li>~~Interference that hits both forms of nearby memories together.~~ Done in the addendum (020b): the forms must be further apart than the widest disturbance.</li>
+<li>Choosing what to keep: in sleep, keep only experiences that were felt (T-02) or used (Arrhenius memory, T-03).</li>
+</ol></article></li><li><article class="part reveal" aria-labelledby="h8"><p class="kicker"><span class="tag ">The work</span></p><h2 id="h8">Addendum (020b): when a disturbance hits nearby places</h2><p>Next test 1 asked what happens when awake writing damages a run of neighbouring places, not one form of one memory. In <code>nearby.py</code>, each memory keeps its two forms a set distance apart. Each awake write has a 5% chance of damaging a run of 1, 10 or 50 neighbouring addresses. A memory is lost only if both its forms are damaged before the night's repair.</p>
+<p>Share of experiences kept after 30 days, writing at once (full table in <code>results_nearby.txt</code>):</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Width of a disturbance</th>
+<th>Forms 1 address apart</th>
+<th>3 apart</th>
+<th>11 apart</th>
+<th>51 apart</th>
+<th>201 apart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 address</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>10 addresses</td>
+<td>89.6%</td>
+<td>91.8%</td>
+<td><strong>99.9%</strong></td>
+<td>99.9%</td>
+<td>99.9%</td>
+</tr>
+<tr>
+<td>50 addresses</td>
+<td>57.7%</td>
+<td>58.8%</td>
+<td>63.8%</td>
+<td><strong>98.0%</strong></td>
+<td>98.0%</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>In 020, writing in sleep instead kept about 92.8% when the fast store lost 1% an hour.</p>
+<ol>
+<li><strong>There is a sharp threshold.</strong> Once the two forms are further apart than the width of a disturbance, awake writing becomes safe again: 99.9% for runs of 10, 98% for runs of 50. Closer than that, one disturbance destroys both forms. Then she keeps as little as 58%, worse than waiting for sleep.</li>
+<li><strong>This is T-16 again, from a new direction.</strong> Research 004 found that the forms must be further apart than the damage, for bit flips, machines and places. The same rule decides whether she can learn while awake.</li>
+<li><strong>T-28 holds with a condition.</strong> Two forms let her learn while awake only if they are kept further apart than the largest disturbance a write can cause. If that distance is unknown, waiting for sleep is the safer choice.</li>
+</ol></article></li><li><article class="part reveal" aria-labelledby="h9"><p class="kicker"><span class="tag ">Run it yourself</span></p><h2 id="h9">Run it yourself</h2><p>Python 3, standard library only. It takes about four minutes.</p>
+<pre><code>python written_in_sleep.py
+python nearby.py      # the addendum (020b), about a second
+</code></pre></article></li></ol><div style="padding:0 clamp(20px,5vw,64px) 60px"><div class="links"><a href="research.html">Studies</a></div></div></main>
+<footer>DIEHadiya Research, by DIEAbdulHadi and Hadiya. Every number links to its proof in the repository.</footer>

@@ -1,0 +1,95 @@
+diff --git a/src/dsv.js b/src/dsv.js
+index 17838fb..cf7f10b 100644
+--- a/src/dsv.js
++++ b/src/dsv.js
+@@ -121,15 +121,15 @@ export default function(delimiter) {
+ 
+   function preformatBody(rows, columns) {
+     return rows.map(function(row) {
+-      return columns.map(function(column) {
++      return formatFields(columns.map(function(column) {
+         return formatValue(row[column]);
+-      }).join(delimiter);
++      }));
+     });
+   }
+ 
+   function format(rows, columns) {
+     if (columns == null) columns = inferColumns(rows);
+-    return [columns.map(formatValue).join(delimiter)].concat(preformatBody(rows, columns)).join("\n");
++    return [formatFields(columns.map(formatValue))].concat(preformatBody(rows, columns)).join("\n");
+   }
+ 
+   function formatBody(rows, columns) {
+@@ -142,7 +142,13 @@ export default function(delimiter) {
+   }
+ 
+   function formatRow(row) {
+-    return row.map(formatValue).join(delimiter);
++    return formatFields(row.map(formatValue));
++  }
++
++  // A row of one empty field would otherwise be written as an empty line, which parsing drops when it is the last
++  // line (or the only one). Quote it, so that parsing the output gives the row back.
++  function formatFields(fields) {
++    return fields.length === 1 && fields[0] === "" ? "\"\"" : fields.join(delimiter);
+   }
+ 
+   function formatValue(value) {
+diff --git a/test/csv-test.js b/test/csv-test.js
+index 1cc5dfb..cb0a5f7 100644
+--- a/test/csv-test.js
++++ b/test/csv-test.js
+@@ -239,7 +239,7 @@ it("csvFormat(array, columns) observes the specified array of column names", ()
+   assert.deepStrictEqual(csvFormat([{a: 1, b: 2, c: 3}], ["c", "b", "a"]), "c,b,a\n3,2,1");
+   assert.deepStrictEqual(csvFormat([{a: 1, b: 2, c: 3}], ["c", "a"]), "c,a\n3,1");
+   assert.deepStrictEqual(csvFormat([{a: 1, b: 2, c: 3}], []), "\n");
+-  assert.deepStrictEqual(csvFormat([{a: 1, b: 2, c: 3}], ["d"]), "d\n");
++  assert.deepStrictEqual(csvFormat([{a: 1, b: 2, c: 3}], ["d"]), "d\n\"\"");
+ });
+ 
+ it("csvFormat(array, columns) coerces column names to strings", () => {
+@@ -300,3 +300,17 @@ it("csvFormatRows(array) escapes values containing delimiters", () => {
+ it("csvFormatRow(array) takes a single array of string as input", () => {
+   assert.deepStrictEqual(csvFormatRow(["a", "b", "c"]), "a,b,c");
+ });
++
++it("csvFormatRows(rows) quotes a row of one empty field, so that it survives csvParseRows", () => {
++  assert.strictEqual(csvFormatRows([[""]]), "\"\"");
++  assert.strictEqual(csvFormatRows([["a"], [""]]), "a\n\"\"");
++  assert.strictEqual(csvFormatRows([["a"], [null], ["b"]]), "a\n\"\"\nb");
++  assert.strictEqual(csvFormatRows([["", ""]]), ",");
++  for (const rows of [[[""]], [["a"], [""]], [["a", "b"], [""]], [[""], [""]]]) {
++    assert.deepStrictEqual(csvParseRows(csvFormatRows(rows)), rows);
++  }
++});
++
++it("csvFormat(data, columns) keeps a last record whose only column is empty", () => {
++  assert.deepStrictEqual(csvParse(csvFormat([{a: "1"}, {a: ""}])), table([{a: "1"}, {a: ""}], ["a"]));
++});
+diff --git a/test/dsv-test.js b/test/dsv-test.js
+index 6bc090f..ec44665 100644
+--- a/test/dsv-test.js
++++ b/test/dsv-test.js
+@@ -120,7 +120,7 @@ it("dsv(\"|\").format(array, columns) observes the specified array of column nam
+   assert.deepStrictEqual(psv.format([{a: 1, b: 2, c: 3}], ["c", "b", "a"]), "c|b|a\n3|2|1");
+   assert.deepStrictEqual(psv.format([{a: 1, b: 2, c: 3}], ["c", "a"]), "c|a\n3|1");
+   assert.deepStrictEqual(psv.format([{a: 1, b: 2, c: 3}], []), "\n");
+-  assert.deepStrictEqual(psv.format([{a: 1, b: 2, c: 3}], ["d"]), "d\n");
++  assert.deepStrictEqual(psv.format([{a: 1, b: 2, c: 3}], ["d"]), "d\n\"\"");
+ });
+ 
+ it("dsv(\"|\").formatRows(array) takes an array of array of string as input", () => {
+diff --git a/test/tsv-test.js b/test/tsv-test.js
+index d64f349..97882d8 100644
+--- a/test/tsv-test.js
++++ b/test/tsv-test.js
+@@ -122,7 +122,7 @@ it("tsvFormat(array, columns) observes the specified array of column names", ()
+   assert.deepStrictEqual(tsvFormat([{a: 1, b: 2, c: 3}], ["c", "b", "a"]), "c\tb\ta\n3\t2\t1");
+   assert.deepStrictEqual(tsvFormat([{a: 1, b: 2, c: 3}], ["c", "a"]), "c\ta\n3\t1");
+   assert.deepStrictEqual(tsvFormat([{a: 1, b: 2, c: 3}], []), "\n");
+-  assert.deepStrictEqual(tsvFormat([{a: 1, b: 2, c: 3}], ["d"]), "d\n");
++  assert.deepStrictEqual(tsvFormat([{a: 1, b: 2, c: 3}], ["d"]), "d\n\"\"");
+ });
+ 
+ it("tsvFormatRows(array) takes an array of array of string as input", () => {

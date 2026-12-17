@@ -1,0 +1,10 @@
+012: integration of small circuits (6 binary nodes, every start state equally likely)
+
+circuit                            whole I (bits)  phi proxy   weakest split
+feed-forward chain                           5.00       1.00   (0,) | (1, 2, 3, 4, 5)
+two separate loops                           6.00       0.00   (0, 1, 2) | (3, 4, 5)
+one ring                                     6.00       2.00   (0,) | (1, 2, 3, 4, 5)
+hub and spokes                               6.00       2.00   (0,) | (1, 2, 3, 4, 5)
+dense recurrent (XOR of 3)                   6.00       2.00   (0,) | (1, 2, 3, 4, 5)
+dense recurrent (majority of 3)              4.57       1.24   (0,) | (1, 2, 3, 4, 5)
+self-loops only (6 memories)                 6.00       0.00   (0,) | (1, 2, 3, 4, 5)

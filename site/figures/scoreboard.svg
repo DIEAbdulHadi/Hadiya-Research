@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="120" viewBox="0 0 900 120" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="20" y="30" font-size="16" font-weight="600" fill="#1f2328">33 open problems, honest verdicts</text>
+<rect x="20.0" y="44" width="26.1" height="28" fill="#1a7f37"/>
+<rect x="46.1" y="44" width="703.6" height="28" fill="#0969da"/>
+<text x="397.9" y="63" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">27</text>
+<rect x="749.7" y="44" width="130.3" height="28" fill="#cf222e"/>
+<text x="814.8" y="63" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">5</text>
+<rect x="20" y="88" width="12" height="12" fill="#1a7f37"/><text x="38" y="99" font-size="12" fill="#1f2328">Solved in a small test: 1</text>
+<rect x="250" y="88" width="12" height="12" fill="#0969da"/><text x="268" y="99" font-size="12" fill="#1f2328">Partly solved: 27</text>
+<rect x="480" y="88" width="12" height="12" fill="#cf222e"/><text x="498" y="99" font-size="12" fill="#1f2328">Not solved: 5</text>
+</svg>

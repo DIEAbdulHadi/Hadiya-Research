@@ -1,0 +1,35 @@
+== ipaddr.js wrong
+  by form: {'other': 380}
+  "::9.1.1.9" -> ::ffff:901:109 | ref: ::901:109
+  "::0.1.9.1" -> ::ffff:1:901 | ref: ::1:901
+  "::10.1.9.9" -> ::ffff:a01:909 | ref: ::a01:909
+  "::90.0.1.1" -> ::ffff:5a00:101 | ref: ::5a00:101
+  "::224.1.1.0" -> ::ffff:e001:100 | ref: ::e001:100
+  380 in all
+== ruby-ipaddr refused
+  by form: {'other': 94}
+  "::FF:0:1:1:F:100.255.1.1" -> IPAddr::InvalidAddressError: invalid address:  | ref: None
+  "::0:000:0:0000:0:9.1.249.9" -> IPAddr::InvalidAddressError: invalid address:  | ref: None
+  "::ff:1:f:0:fff:200.0.74.249" -> IPAddr::InvalidAddressError: invalid address:  | ref: None
+  "::f:0:0000:0:ff:9.199.26.99" -> IPAddr::InvalidAddressError: invalid address:  | ref: None
+  "::ffff:1:0:1:ffff:1.9.9.255" -> IPAddr::InvalidAddressError: invalid address:  | ref: None
+  94 in all
+== inet_pton text
+  by form: {'other': 642}
+  "::f:0" -> ::0.15.0.0 | ref: ::f:0
+  "::1:f" -> ::0.1.0.15 | ref: ::1:f
+  "::f:1" -> ::0.15.0.1 | ref: ::f:1
+  "::1:0" -> ::0.1.0.0 | ref: ::1:0
+  "::f:ff" -> ::0.15.0.255 | ref: ::f:ff
+  642 in all
+== go-net text
+  by form: {'other': 57}
+  "::ffff:1:F" -> 0.1.0.15 | ref: ::ffff:0.1.0.15
+  "::ffff:F:0" -> 0.15.0.0 | ref: ::ffff:0.15.0.0
+  "::ffff:1:fff" -> 0.1.15.255 | ref: ::ffff:0.1.15.255
+  "::ffff:fff:0" -> 15.255.0.0 | ref: ::ffff:15.255.0.0
+  "::ffff:0:fff" -> 0.0.15.255 | ref: ::ffff:0.0.15.255
+  57 in all
+== ipaddress text
+  by form: {}
+  0 in all

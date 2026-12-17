@@ -1,0 +1,82 @@
+Structured Field Tests (httpwg/structured-field-tests) commit d263143 (2026-12-01): 1,607 parsing tests.
+Versions: http_sfv 0.9.9 (Python), structured-headers 2.1.1 and structured-field-values 2.0.4 (JavaScript),
+structured-field-values main d5ebb51, httpsfv v1.1.2 (Go), sfv 0.17.0 (Rust, RFC 9651 mode).
+JavaScript has one number type, so the two JS libraries are compared with integers and decimals treated alike.
+Round trip: the library's serialisation of what it parsed must equal the canonical form.
+
+http_sfv               parsing 1599 / 1607   round trip  724 / 727
+http_sfv-fixed         parsing 1607 / 1607   round trip  730 / 730
+structured-headers     parsing 1605 / 1607   round trip  689 / 730
+structured-headers-fixed parsing 1607 / 1607   round trip  689 / 730
+structured-field-values-2.0.4 parsing 1576 / 1607   round trip  679 / 720
+structured-field-values-main parsing 1594 / 1607   round trip  679 / 720
+structured-field-values-main-fixed parsing 1597 / 1607   round trip  679 / 720
+httpsfv                parsing 1607 / 1607   round trip  731 / 731
+sfv                    parsing 1607 / 1607   round trip  733 / 733
+
+Failing tests (before fixes):
+
+== http_sfv
+P binary.json        padding at beginning                          [":=aGVsbG8=:"]        MUST FAIL "value": [{"__type": "binary", "value": "NBSWY3DP"}, []], "ser": ":aGVsbG8=:"}
+P binary.json        padding in middle                             [":a=GVsbG8=:"]        MUST FAIL "value": [{"__type": "binary", "value": "NBSWY3DP"}, []], "ser": ":aGVsbG8=:"}
+P date.json          interoperability min date - 0001-01-01 00:00: ["@-62135596800"]       "fail": "ValueError: "}
+P dictionary.json    empty dictionary                              [""]                    "fail": "ValueError: "}
+P list.json          empty list                                    [""]                   , "fail": "ValueError: "}
+P number.json        too long integer with leading zeros           ["0000000000000001"]   MUST FAIL 0, "value": [1, []], "ser": "1"}
+P number.json        negative too long integer with leading zeros  ["-0000000000000001"]  MUST FAIL 1, "value": [-1, []], "ser": "-1"}
+P number.json        decimal with zero fractional digits           ["1."]                 MUST FAIL 6, "value": [{"__decimal": "1"}, []], "ser": "1.0"}
+R display-string.jso escaped newline in display string             ["%\"%0a\""]           want '%"%0a"' got '%"%a"'
+R display-string.jso escaped 0x1f in display string                ["%\"%1f\""]           want '%"%1f"' got '%"\x1f"'
+R display-string.jso escaped 0x7f in display string                ["%\"%7f\""]           want '%"%7f"' got '%"\x7f"'
+
+== structured-headers
+P date.json          syntactic max date - 999,999,999,999,999      ["@999999999999999"]    "value": [{"__type": "date", "value": null}, []], "ser": "@NaN"}
+P date.json          syntactic min date - -999,999,999,999,999     ["@-999999999999999"]   "value": [{"__type": "date", "value": null}, []], "ser": "@NaN"}
+
+== structured-field-values-2.0.4
+P binary.json        extra whitespace                              [":aGVsb G8=:"]        MUST FAIL "value": [{"__type": "binary", "value": "NBSWY3DP"}, []], "ser": ":aGVsbG8=:"}
+P binary.json        all whitespace                                [":    :"]             MUST FAIL  "value": [{"__type": "binary", "value": ""}, []], "ser": "::"}
+P date.json          syntactic max date - 999,999,999,999,999      ["@999999999999999"]    "value": [{"__type": "date", "value": null}, []], "ser": "@NaN"}
+P date.json          syntactic min date - -999,999,999,999,999     ["@-999999999999999"]   "value": [{"__type": "date", "value": null}, []], "ser": "@NaN"}
+P display-string.jso basic display string (ascii content)          ["%\"foo bar\""]        "fail": "Error: failed to parse \"%\"foo bar\"\" as Item"}
+P display-string.jso all printable ascii                           ["%\" !%22#$%25&'()*+,  "fail": "Error: failed to parse \"%\" !%22#$%25&'()*+,-./0123456789:;<=>?@ABCDE
+P display-string.jso non-ascii display string (lowercase escaping) ["%\"f%c3%bc%c3%bc\""]  "fail": "Error: failed to parse \"%\"f%c3%bc%c3%bc\"\" as Item"}
+P display-string.jso escaped newline in display string             ["%\"%0a\""]            "fail": "Error: failed to parse \"%\"%0a\"\" as Item"}
+P display-string.jso escaped 0x1f in display string                ["%\"%1f\""]            "fail": "Error: failed to parse \"%\"%1f\"\" as Item"}
+P display-string.jso escaped 0x7f in display string                ["%\"%7f\""]            "fail": "Error: failed to parse \"%\"%7f\"\" as Item"}
+P display-string.jso display string quoting                        ["%\"foo %22bar%22 \\   "fail": "Error: failed to parse \"%\"foo %22bar%22 \\ baz\"\" as Item"}
+P display-string.jso BOM in display string                         ["%\"BOM: %ef%bb%bf\""  "fail": "Error: failed to parse \"%\"BOM: %ef%bb%bf\"\" as Item"}
+P display-string.jso over-encoded display string                   ["%\"%61\""]            "fail": "Error: failed to parse \"%\"%61\"\" as Item"}
+P item.json          leading space                                 [" \t 1"]              MUST FAIL , "value": [1, []], "ser": "1"}
+P item.json          trailing space                                ["1 \t "]              MUST FAIL , "value": [1, []], "ser": "1"}
+P key-generated.json 0x09 starting a dictionary key                ["\ta=1"]              MUST FAIL , "value": [["a", [1, []]]], "ser": "a=1"}
+P key-generated.json 0x0a starting a dictionary key                ["\na=1"]              MUST FAIL , "value": [["a", [1, []]]], "ser": "a=1"}
+P key-generated.json 0x0b starting a dictionary key                ["\u000ba=1"]          MUST FAIL , "value": [["a", [1, []]]], "ser": "a=1"}
+P key-generated.json 0x0c starting a dictionary key                ["\fa=1"]              MUST FAIL , "value": [["a", [1, []]]], "ser": "a=1"}
+P key-generated.json 0x0d starting a dictionary key                ["\ra=1"]              MUST FAIL , "value": [["a", [1, []]]], "ser": "a=1"}
+P key-generated.json 0x09 starting a parameterised list key        ["foo; \ta=1"]         MUST FAIL , "value": [[{"__type": "token", "value": "foo"}, [["a", 1]]]], "ser": "foo;a=1"
+P key-generated.json 0x0a starting a parameterised list key        ["foo; \na=1"]         MUST FAIL , "value": [[{"__type": "token", "value": "foo"}, [["a", 1]]]], "ser": "foo;a=1"
+P key-generated.json 0x0b starting a parameterised list key        ["foo; \u000ba=1"]     MUST FAIL , "value": [[{"__type": "token", "value": "foo"}, [["a", 1]]]], "ser": "foo;a=1"
+P key-generated.json 0x0c starting a parameterised list key        ["foo; \fa=1"]         MUST FAIL , "value": [[{"__type": "token", "value": "foo"}, [["a", 1]]]], "ser": "foo;a=1"
+P key-generated.json 0x0d starting a parameterised list key        ["foo; \ra=1"]         MUST FAIL , "value": [[{"__type": "token", "value": "foo"}, [["a", 1]]]], "ser": "foo;a=1"
+P string.json        non-ascii string                              ["\"füü\""]            MUST FAIL 5, "value": ["füü", []], "ser": "\"füü\""}
+P token-generated.js 0x09 starting a token                         ["\ta"]                MUST FAIL 2, "value": [{"__type": "token", "value": "a"}, []], "ser": "a"}
+P token-generated.js 0x0a starting a token                         ["\na"]                MUST FAIL 3, "value": [{"__type": "token", "value": "a"}, []], "ser": "a"}
+P token-generated.js 0x0b starting a token                         ["\u000ba"]            MUST FAIL 4, "value": [{"__type": "token", "value": "a"}, []], "ser": "a"}
+P token-generated.js 0x0c starting a token                         ["\fa"]                MUST FAIL 5, "value": [{"__type": "token", "value": "a"}, []], "ser": "a"}
+P token-generated.js 0x0d starting a token                         ["\ra"]                MUST FAIL 6, "value": [{"__type": "token", "value": "a"}, []], "ser": "a"}
+
+== structured-field-values-main
+P date.json          syntactic max date - 999,999,999,999,999      ["@999999999999999"]    "value": [{"__type": "date", "value": null}, []], "ser": "@NaN"}
+P date.json          syntactic min date - -999,999,999,999,999     ["@-999999999999999"]   "value": [{"__type": "date", "value": null}, []], "ser": "@NaN"}
+P display-string.jso basic display string (ascii content)          ["%\"foo bar\""]        "value": ["foo bar", []], "ser": "\"foo bar\""}
+P display-string.jso all printable ascii                           ["%\" !%22#$%25&'()*+,  "value": [" !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`a
+P display-string.jso non-ascii display string (lowercase escaping) ["%\"f%c3%bc%c3%bc\""]  "value": ["füü", []], "ser": "%\"f%c3%bc%c3%bc\""}
+P display-string.jso escaped newline in display string             ["%\"%0a\""]            "value": ["\n", []], "ser_error": "Error: failed to serialize \"\n\" as string"
+P display-string.jso escaped 0x1f in display string                ["%\"%1f\""]            "value": ["\u001f", []], "ser_error": "Error: failed to serialize \"\u001f\" as
+P display-string.jso escaped 0x7f in display string                ["%\"%7f\""]            "value": ["", []], "ser_error": "Error: failed to serialize \"\" as string"}
+P display-string.jso display string quoting                        ["%\"foo %22bar%22 \\   "value": ["foo \"bar\" \\ baz", []], "ser": "\"foo \\\"bar\\\" \\\\ baz\""}
+P display-string.jso BOM in display string                         ["%\"BOM: %ef%bb%bf\""  "value": ["BOM: ﻿", []], "ser": "%\"BOM: %ef%bb%bf\""}
+P display-string.jso two lines display string                      ["%\"foo", "bar\""]     "value": ["foo, bar", []], "ser": "\"foo, bar\""}
+P display-string.jso over-encoded display string                   ["%\"%61\""]            "value": ["a", []], "ser": "\"a\""}
+P string.json        non-ascii string                              ["\"füü\""]            MUST FAIL 5, "value": ["füü", []], "ser": "%\"f%c3%bc%c3%bc\""}

@@ -1,0 +1,15 @@
+3000 timestamps (seed 1); wrong = a valid Date with another instant
+new Date() (V8 itself)       right  2373  wrong   627  no Date    0  e.g. 2099-05-27T00:59:59.000836521031753 -> 2099-05-27T00:59:59.836Z
+dayjs                        right  3000  wrong     0  no Date    0
+moment                       right  3000  wrong     0  no Date    0
+luxon                        right  3000  wrong     0  no Date    0
+date-fns parseISO            right  3000  wrong     0  no Date    0
+joi date()                   right  3000  wrong     0  no Date    0
+yup date()                   right  2726  wrong   274  no Date    0  e.g. 2024-05-27T00:59:59.2+05:30 -> 2024-05-26T19:29:59.002Z
+zod coerce.date()            right  2373  wrong   627  no Date    0  e.g. 2099-05-27T00:59:59.000836521031753 -> 2099-05-27T00:59:59.836Z
+yaml (timestamp, YAML 1.1)   right  3000  wrong     0  no Date    0
+toml (toml-node)             right  2280  wrong     0  no Date    0  not applicable 720
+@iarna/toml                  right  1804  wrong   476  no Date    0  not applicable 720  e.g. 2000-05-27T00:59:59.000318416790098+05:30 -> 2000-05-26T19:29:59.318Z
+smol-toml                    right  2373  wrong   627  no Date    0  e.g. 2099-05-27T00:59:59.000836521031753 -> 2099-05-27T00:59:59.836
+js-toml                      right  2373  wrong   627  no Date    0  e.g. 2099-05-27T00:59:59.000836521031753 -> 2099-05-27T00:59:59.836
+toml-eslint-parser           right  2373  wrong   627  no Date    0  e.g. 2099-05-27T00:59:59.000836521031753 -> 2099-05-27T00:59:59.836Z

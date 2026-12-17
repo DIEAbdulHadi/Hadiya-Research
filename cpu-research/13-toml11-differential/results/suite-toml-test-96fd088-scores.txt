@@ -1,0 +1,54 @@
+toml-test TOML 1.1 cases: 720 (218 valid, 502 invalid)
+  tomli                720/720
+  rtoml                720/720
+  js-toml              720/720
+  go-toml              720/720
+  rust-toml            720/720
+  tomlc17              720/720
+  toml-eslint-parser   717/720
+  smol-toml            714/720
+  tomlkit              712/720
+  burntsushi           702/720
+
+burntsushi failures (18):
+  invalid/array/extend-defined-aot.toml: accepted invalid
+  invalid/datetime/offset-overflow-minute.toml: accepted invalid
+  invalid/inline-table/duplicate-key-03.toml: accepted invalid
+  invalid/inline-table/overwrite-02.toml: accepted invalid
+  invalid/inline-table/overwrite-08.toml: accepted invalid
+  invalid/spec-1.1.0/common-46-1.toml: accepted invalid
+  invalid/spec-1.1.0/common-49-0.toml: accepted invalid
+  invalid/table/append-with-dotted-keys-01.toml: accepted invalid
+  invalid/table/append-with-dotted-keys-02.toml: accepted invalid
+  invalid/table/append-with-dotted-keys-03.toml: accepted invalid
+  invalid/table/append-with-dotted-keys-05.toml: accepted invalid
+  invalid/table/append-with-dotted-keys-08.toml: accepted invalid
+  invalid/table/duplicate-key-04.toml: accepted invalid
+  invalid/table/duplicate-key-05.toml: accepted invalid
+  invalid/table/redefine-02.toml: accepted invalid
+  invalid/table/redefine-03.toml: accepted invalid
+  valid/key/empty-04.toml: wrong value
+  valid/key/empty-05.toml: wrong value
+
+smol-toml failures (6):
+  invalid/datetime/feb-29.toml: accepted invalid
+  invalid/datetime/feb-30.toml: accepted invalid
+  invalid/local-date/feb-29.toml: accepted invalid
+  invalid/local-date/feb-30.toml: accepted invalid
+  invalid/local-datetime/feb-29.toml: accepted invalid
+  invalid/local-datetime/feb-30.toml: accepted invalid
+
+toml-eslint-parser failures (3):
+  invalid/control/bare-cr.toml: accepted invalid
+  invalid/control/multi-cr.toml: accepted invalid
+  invalid/control/rawmulti-cr.toml: accepted invalid
+
+tomlkit failures (8):
+  invalid/control/linetab-number-01.toml: accepted invalid
+  invalid/control/linetab-number-02.toml: accepted invalid
+  invalid/control/linetab-number-03.toml: accepted invalid
+  invalid/float/arabic-zero-01.toml: accepted invalid
+  invalid/float/arabic-zero-03.toml: accepted invalid
+  invalid/float/arabic-zero-04.toml: accepted invalid
+  invalid/integer/arabic-zero-01.toml: accepted invalid
+  invalid/integer/arabic-zero-02.toml: accepted invalid

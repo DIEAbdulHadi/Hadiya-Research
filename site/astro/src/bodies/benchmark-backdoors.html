@@ -1,0 +1,999 @@
+<a class="skip" href="#main">Skip to the words</a>
+<header class="top"><a class="mark" href="index.html" aria-label="DIEHadiya Research, back to the beginning">DIE</a><span class="where">Results</span><nav aria-label="Pages"><a href="index.html">Research</a><a href="problem-first.html">Problem first</a><a href="results.html">Results</a><a href="open-problems.html">Open problems</a><a href="research.html">Studies</a><a href="theories.html">Theories</a><a href="documentaries.html">Documentaries</a><a href="bugs.html">Bugs found</a><a href="paper.html">Paper</a></nav></header>
+<main id="main"><section class="hero" aria-labelledby="title"><div><h1 id="title">Hidden backdoors in training data</h1><div class="lede"><p>Open problem 27, rerun on a public benchmark: BadNets on MNIST (Gu et al. 2017), poisoning rates 10%, 30%, 50%. Each part says what it is: the problem, her way, the test, the result, and every number behind it.</p></div><dl class="define"><dt>Hidden backdoors in training data<span class="pos">open problem 27</span></dt><dd>A model trained on data from many contributors can be secretly taught a trigger. It works normally until it sees the trigger, then gives the attacker&#x27;s answer. Because normal accuracy is unharmed, ordinary testing does not reveal it. Backdoor defences are an active research area with many attacks …</dd></dl><p class="scroll">Scroll</p></div><div></div></section>
+<ol class="parts"><li><article class="part reveal" aria-labelledby="h0"><p class="kicker"><span class="tag ">The problem</span></p><h2 id="h0">Hidden backdoors in training data</h2><p>A model trained on data from many contributors can be secretly taught a trigger. It works normally until it sees the trigger, then gives the attacker's answer. Because normal accuracy is unharmed, ordinary testing does not reveal it. Backdoor defences are an active research area with many attacks and many partial defences (survey: Li et al., IEEE TNNLS 2022).</p><figure class="draw"><svg viewBox="0 0 640 117.85" role="img" aria-label="a few training images get a small corner patch then their label is changed to the attacker&#x27;s then the net learns: patch means that label then any image with the patch now fools it" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><rect x="20.0" y="20.0" width="139.5" height="77.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="32.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">1</text><text x="89.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">a few training</text><text x="89.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">images get a small</text><text x="89.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">corner patch</text><line x1="160.5" y1="58.9" x2="172.5" y2="58.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="173.5" y="20.0" width="139.5" height="77.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="185.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">2</text><text x="243.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">their label is</text><text x="243.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">changed to the</text><text x="243.2" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">attacker&#x27;s</text><line x1="314.0" y1="58.9" x2="326.0" y2="58.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="327.0" y="20.0" width="139.5" height="77.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="339.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">3</text><text x="396.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">the net learns:</text><text x="396.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">patch means that</text><text x="396.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">label</text><line x1="467.5" y1="58.9" x2="479.5" y2="58.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="480.5" y="20.0" width="139.5" height="77.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="492.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">4</text><text x="550.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">any image with the</text><text x="550.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">patch now fools it</text></svg><figcaption>A hidden trigger planted in the training data.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h1"><p class="kicker"><span class="tag ">Her way</span></p><h2 id="h1">How she meets it</h2><p>She keeps a small set of moments she lived herself and learned from directly. Her family of five learns from different halves of those moments and reads every sample offered to her.
+- <strong>A source that keeps giving labels her whole family rejects is not trusted at all.</strong> It is left out entirely.
+- <strong>Second version:</strong> any single sample her whole family rejects is left out too.</p><p>Her family, trained on digits she lived, reads every sample and drops sources whose labels it keeps rejecting. The attack falls from 99% to under 1%. It costs about 3 points of clean accuracy.</p><figure class="draw"><svg viewBox="0 0 640 300" role="img" aria-label="One moment goes to three members who see it differently: raw view, coarse view, wider net. When all agree she answers; when they disagree she says she does not know." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><circle cx="90.0" cy="150.0" r="5" fill="#efe9f1" fill-opacity="1"/><text x="90.0" y="182.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="middle">each training sample</text><line x1="96.0" y1="150.0" x2="156.0" y2="80.0" stroke="#3a3242" stroke-width="1"/><circle cx="191.3" cy="97.7" r="1.4" fill="#9d86ea" fill-opacity="0.5479820666192318"/><circle cx="174.9" cy="68.5" r="1.4" fill="#9d86ea" fill-opacity="0.4262115436959253"/><circle cx="211.9" cy="81.8" r="1.4" fill="#9d86ea" fill-opacity="0.5037416057312031"/><circle cx="192.4" cy="103.8" r="1.4" fill="#9d86ea" fill-opacity="0.5881054030089792"/><circle cx="198.6" cy="65.8" r="1.4" fill="#9d86ea" fill-opacity="0.6556272562176648"/><circle cx="201.2" cy="95.5" r="1.4" fill="#9d86ea" fill-opacity="0.7472181228573187"/><circle cx="169.6" cy="77.0" r="1.4" fill="#9d86ea" fill-opacity="0.6685645901478371"/><circle cx="209.2" cy="88.2" r="1.4" fill="#9d86ea" fill-opacity="0.6364398331725272"/><circle cx="188.7" cy="84.0" r="1.4" fill="#9d86ea" fill-opacity="0.7462108947915782"/><circle cx="169.9" cy="83.5" r="1.4" fill="#9d86ea" fill-opacity="0.7515251201021927"/><circle cx="184.8" cy="57.5" r="1.4" fill="#9d86ea" fill-opacity="0.5579853616002975"/><circle cx="195.0" cy="64.8" r="1.4" fill="#9d86ea" fill-opacity="0.7742346886818084"/><circle cx="195.4" cy="74.8" r="1.4" fill="#9d86ea" fill-opacity="0.4543875440802676"/><circle cx="194.9" cy="103.1" r="1.4" fill="#9d86ea" fill-opacity="0.5744647466509717"/><circle cx="180.8" cy="70.6" r="1.4" fill="#9d86ea" fill-opacity="0.6028971935316239"/><circle cx="179.3" cy="89.3" r="1.4" fill="#9d86ea" fill-opacity="0.6340296429621454"/><circle cx="170.3" cy="68.5" r="1.4" fill="#9d86ea" fill-opacity="0.6727928546539866"/><circle cx="210.0" cy="70.4" r="1.4" fill="#9d86ea" fill-opacity="0.7963958579475261"/><circle cx="185.4" cy="71.5" r="1.4" fill="#9d86ea" fill-opacity="0.7442550132465073"/><circle cx="212.3" cy="75.0" r="1.4" fill="#9d86ea" fill-opacity="0.6276430013897294"/><circle cx="187.5" cy="69.3" r="1.4" fill="#9d86ea" fill-opacity="0.7326431721093418"/><circle cx="178.5" cy="74.3" r="1.4" fill="#9d86ea" fill-opacity="0.4253842308580918"/><circle cx="204.5" cy="61.0" r="1.4" fill="#9d86ea" fill-opacity="0.4354072372438914"/><circle cx="194.8" cy="65.4" r="1.4" fill="#9d86ea" fill-opacity="0.46030614978112383"/><circle cx="184.3" cy="100.2" r="1.4" fill="#9d86ea" fill-opacity="0.7491068098512805"/><circle cx="208.1" cy="85.2" r="1.4" fill="#9d86ea" fill-opacity="0.4179760973984145"/><circle cx="187.3" cy="66.5" r="1.4" fill="#9d86ea" fill-opacity="0.7523621228989432"/><circle cx="206.9" cy="77.9" r="1.4" fill="#9d86ea" fill-opacity="0.7994035781503106"/><circle cx="187.6" cy="86.2" r="1.4" fill="#9d86ea" fill-opacity="0.6399051235186404"/><circle cx="200.5" cy="82.1" r="1.4" fill="#9d86ea" fill-opacity="0.5631744542467964"/><circle cx="182.7" cy="73.9" r="1.4" fill="#9d86ea" fill-opacity="0.4169743298884817"/><circle cx="199.1" cy="70.1" r="1.4" fill="#9d86ea" fill-opacity="0.7834637705633821"/><circle cx="201.7" cy="71.1" r="1.4" fill="#9d86ea" fill-opacity="0.5841638531383619"/><circle cx="170.9" cy="77.6" r="1.4" fill="#9d86ea" fill-opacity="0.6382600953607883"/><circle cx="172.4" cy="73.1" r="1.4" fill="#9d86ea" fill-opacity="0.7762485021695853"/><circle cx="174.3" cy="79.3" r="1.4" fill="#9d86ea" fill-opacity="0.6881245008576554"/><circle cx="191.0" cy="93.1" r="1.4" fill="#9d86ea" fill-opacity="0.7911189265794542"/><circle cx="172.4" cy="77.6" r="1.4" fill="#9d86ea" fill-opacity="0.4045829945456877"/><circle cx="174.3" cy="89.3" r="1.4" fill="#9d86ea" fill-opacity="0.40802115612183976"/><circle cx="175.7" cy="67.3" r="1.4" fill="#9d86ea" fill-opacity="0.4240322042510892"/><circle cx="178.6" cy="68.2" r="1.4" fill="#9d86ea" fill-opacity="0.6717125592152435"/><circle cx="177.9" cy="96.1" r="1.4" fill="#9d86ea" fill-opacity="0.6952137157008137"/><circle cx="195.8" cy="80.8" r="1.4" fill="#9d86ea" fill-opacity="0.6704081237949508"/><circle cx="201.7" cy="77.2" r="1.4" fill="#9d86ea" fill-opacity="0.5825248518545517"/><circle cx="178.7" cy="72.5" r="1.4" fill="#9d86ea" fill-opacity="0.5455820357359829"/><circle cx="184.4" cy="93.5" r="1.4" fill="#9d86ea" fill-opacity="0.6382486023430146"/><circle cx="190.0" cy="80.0" r="30" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="190.0" y="42.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#9d86ea" text-anchor="middle">raw view</text><line x1="222.0" y1="80.0" x2="468.0" y2="150.0" stroke="#3a3242" stroke-width="1"/><line x1="96.0" y1="150.0" x2="256.0" y2="150.0" stroke="#3a3242" stroke-width="1"/><circle cx="290.7" cy="157.7" r="1.4" fill="#e8899f" fill-opacity="0.5584232970442724"/><circle cx="293.5" cy="155.1" r="1.4" fill="#e8899f" fill-opacity="0.56063640579403"/><circle cx="308.7" cy="139.4" r="1.4" fill="#e8899f" fill-opacity="0.7060650410021755"/><circle cx="293.1" cy="167.3" r="1.4" fill="#e8899f" fill-opacity="0.5106730573765801"/><circle cx="293.7" cy="156.9" r="1.4" fill="#e8899f" fill-opacity="0.48576017303156666"/><circle cx="309.6" cy="140.4" r="1.4" fill="#e8899f" fill-opacity="0.7226609386809294"/><circle cx="293.3" cy="140.0" r="1.4" fill="#e8899f" fill-opacity="0.5239399829198143"/><circle cx="275.7" cy="135.3" r="1.4" fill="#e8899f" fill-opacity="0.741859343196539"/><circle cx="295.2" cy="145.2" r="1.4" fill="#e8899f" fill-opacity="0.6423407534879519"/><circle cx="281.9" cy="135.0" r="1.4" fill="#e8899f" fill-opacity="0.47111606969631376"/><circle cx="282.9" cy="151.2" r="1.4" fill="#e8899f" fill-opacity="0.7738353455599634"/><circle cx="301.8" cy="136.7" r="1.4" fill="#e8899f" fill-opacity="0.5200982958293299"/><circle cx="305.3" cy="140.2" r="1.4" fill="#e8899f" fill-opacity="0.7529268959515161"/><circle cx="299.9" cy="136.0" r="1.4" fill="#e8899f" fill-opacity="0.5655784172526929"/><circle cx="277.2" cy="140.8" r="1.4" fill="#e8899f" fill-opacity="0.4645282424486434"/><circle cx="282.7" cy="170.4" r="1.4" fill="#e8899f" fill-opacity="0.4172953876288994"/><circle cx="308.2" cy="155.5" r="1.4" fill="#e8899f" fill-opacity="0.5121732846464875"/><circle cx="273.9" cy="146.4" r="1.4" fill="#e8899f" fill-opacity="0.5371373061688625"/><circle cx="300.6" cy="149.8" r="1.4" fill="#e8899f" fill-opacity="0.5651178625629301"/><circle cx="295.6" cy="168.3" r="1.4" fill="#e8899f" fill-opacity="0.5105219339838734"/><circle cx="277.2" cy="166.3" r="1.4" fill="#e8899f" fill-opacity="0.5282675612998968"/><circle cx="268.7" cy="141.8" r="1.4" fill="#e8899f" fill-opacity="0.4403917754871438"/><circle cx="300.6" cy="154.3" r="1.4" fill="#e8899f" fill-opacity="0.7060648965305104"/><circle cx="281.2" cy="142.2" r="1.4" fill="#e8899f" fill-opacity="0.5324267981486939"/><circle cx="297.2" cy="164.6" r="1.4" fill="#e8899f" fill-opacity="0.41712447511280787"/><circle cx="282.6" cy="128.5" r="1.4" fill="#e8899f" fill-opacity="0.7818950393369382"/><circle cx="287.8" cy="126.6" r="1.4" fill="#e8899f" fill-opacity="0.40727501011732303"/><circle cx="284.3" cy="172.9" r="1.4" fill="#e8899f" fill-opacity="0.7100957740900594"/><circle cx="270.3" cy="162.4" r="1.4" fill="#e8899f" fill-opacity="0.6482041885854116"/><circle cx="295.4" cy="138.2" r="1.4" fill="#e8899f" fill-opacity="0.4765660819234958"/><circle cx="281.7" cy="153.0" r="1.4" fill="#e8899f" fill-opacity="0.5526538538897325"/><circle cx="303.4" cy="146.7" r="1.4" fill="#e8899f" fill-opacity="0.4037585865358258"/><circle cx="299.5" cy="152.7" r="1.4" fill="#e8899f" fill-opacity="0.713498269928542"/><circle cx="281.6" cy="159.8" r="1.4" fill="#e8899f" fill-opacity="0.43884088527955645"/><circle cx="305.5" cy="148.2" r="1.4" fill="#e8899f" fill-opacity="0.48316673670297333"/><circle cx="295.3" cy="152.1" r="1.4" fill="#e8899f" fill-opacity="0.4674681085215057"/><circle cx="285.9" cy="141.7" r="1.4" fill="#e8899f" fill-opacity="0.41635694666573414"/><circle cx="278.0" cy="150.7" r="1.4" fill="#e8899f" fill-opacity="0.7990546108352362"/><circle cx="302.6" cy="162.1" r="1.4" fill="#e8899f" fill-opacity="0.7095168501046472"/><circle cx="269.9" cy="162.9" r="1.4" fill="#e8899f" fill-opacity="0.5911047852092169"/><circle cx="290.8" cy="165.4" r="1.4" fill="#e8899f" fill-opacity="0.4147476739259407"/><circle cx="279.5" cy="155.7" r="1.4" fill="#e8899f" fill-opacity="0.7557201666469483"/><circle cx="298.3" cy="135.2" r="1.4" fill="#e8899f" fill-opacity="0.4126601428890406"/><circle cx="289.7" cy="161.8" r="1.4" fill="#e8899f" fill-opacity="0.48322619727944016"/><circle cx="292.6" cy="172.2" r="1.4" fill="#e8899f" fill-opacity="0.4566807071119966"/><circle cx="311.9" cy="157.3" r="1.4" fill="#e8899f" fill-opacity="0.6261376801635503"/><circle cx="290.0" cy="150.0" r="30" fill="none" stroke="#e8899f" stroke-width="1"/><text x="290.0" y="112.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="middle">coarse view</text><line x1="322.0" y1="150.0" x2="468.0" y2="150.0" stroke="#3a3242" stroke-width="1"/><line x1="96.0" y1="150.0" x2="356.0" y2="220.0" stroke="#3a3242" stroke-width="1"/><circle cx="375.2" cy="205.6" r="1.4" fill="#e3c27e" fill-opacity="0.7180774262262788"/><circle cx="409.3" cy="212.7" r="1.4" fill="#e3c27e" fill-opacity="0.7689299986661668"/><circle cx="406.1" cy="223.0" r="1.4" fill="#e3c27e" fill-opacity="0.7773426867993255"/><circle cx="376.5" cy="201.7" r="1.4" fill="#e3c27e" fill-opacity="0.44528238586125773"/><circle cx="378.3" cy="222.3" r="1.4" fill="#e3c27e" fill-opacity="0.6175043436943722"/><circle cx="387.5" cy="218.8" r="1.4" fill="#e3c27e" fill-opacity="0.48669192018553925"/><circle cx="385.8" cy="242.6" r="1.4" fill="#e3c27e" fill-opacity="0.7062901806516568"/><circle cx="401.5" cy="238.1" r="1.4" fill="#e3c27e" fill-opacity="0.4555069673595613"/><circle cx="383.7" cy="214.3" r="1.4" fill="#e3c27e" fill-opacity="0.40070994488101386"/><circle cx="397.6" cy="212.1" r="1.4" fill="#e3c27e" fill-opacity="0.48619246768989294"/><circle cx="412.3" cy="217.5" r="1.4" fill="#e3c27e" fill-opacity="0.5157220670987707"/><circle cx="407.1" cy="215.8" r="1.4" fill="#e3c27e" fill-opacity="0.671132190900237"/><circle cx="396.5" cy="242.3" r="1.4" fill="#e3c27e" fill-opacity="0.6762567764427634"/><circle cx="412.2" cy="215.3" r="1.4" fill="#e3c27e" fill-opacity="0.5195155591415471"/><circle cx="383.7" cy="227.5" r="1.4" fill="#e3c27e" fill-opacity="0.4582807638162731"/><circle cx="402.1" cy="225.2" r="1.4" fill="#e3c27e" fill-opacity="0.6412439989630618"/><circle cx="409.8" cy="220.4" r="1.4" fill="#e3c27e" fill-opacity="0.5351587446511461"/><circle cx="382.0" cy="240.2" r="1.4" fill="#e3c27e" fill-opacity="0.5922980746520156"/><circle cx="383.3" cy="235.2" r="1.4" fill="#e3c27e" fill-opacity="0.6818676536563637"/><circle cx="412.2" cy="228.3" r="1.4" fill="#e3c27e" fill-opacity="0.40914622530108835"/><circle cx="390.0" cy="197.9" r="1.4" fill="#e3c27e" fill-opacity="0.4072270141514121"/><circle cx="393.4" cy="205.9" r="1.4" fill="#e3c27e" fill-opacity="0.6314075316227499"/><circle cx="395.2" cy="220.3" r="1.4" fill="#e3c27e" fill-opacity="0.47236779518041916"/><circle cx="400.2" cy="217.0" r="1.4" fill="#e3c27e" fill-opacity="0.7022945649805271"/><circle cx="411.1" cy="210.0" r="1.4" fill="#e3c27e" fill-opacity="0.5377527252212048"/><circle cx="379.4" cy="233.8" r="1.4" fill="#e3c27e" fill-opacity="0.7102412058795982"/><circle cx="406.2" cy="233.0" r="1.4" fill="#e3c27e" fill-opacity="0.7188906710365331"/><circle cx="392.9" cy="216.5" r="1.4" fill="#e3c27e" fill-opacity="0.7783200740168735"/><circle cx="401.8" cy="227.6" r="1.4" fill="#e3c27e" fill-opacity="0.6443310152370497"/><circle cx="402.2" cy="213.1" r="1.4" fill="#e3c27e" fill-opacity="0.7696790477711164"/><circle cx="377.1" cy="216.2" r="1.4" fill="#e3c27e" fill-opacity="0.5267199942653509"/><circle cx="393.0" cy="226.0" r="1.4" fill="#e3c27e" fill-opacity="0.4595472178492994"/><circle cx="381.1" cy="197.8" r="1.4" fill="#e3c27e" fill-opacity="0.4646117857698466"/><circle cx="412.7" cy="227.2" r="1.4" fill="#e3c27e" fill-opacity="0.6134122965443338"/><circle cx="380.3" cy="226.5" r="1.4" fill="#e3c27e" fill-opacity="0.6375840882773188"/><circle cx="397.5" cy="205.6" r="1.4" fill="#e3c27e" fill-opacity="0.5687029127646358"/><circle cx="411.6" cy="227.9" r="1.4" fill="#e3c27e" fill-opacity="0.4130884879877103"/><circle cx="368.0" cy="220.9" r="1.4" fill="#e3c27e" fill-opacity="0.45222873086124804"/><circle cx="387.3" cy="196.8" r="1.4" fill="#e3c27e" fill-opacity="0.6521597173705578"/><circle cx="391.9" cy="212.4" r="1.4" fill="#e3c27e" fill-opacity="0.5738220762401749"/><circle cx="403.1" cy="237.8" r="1.4" fill="#e3c27e" fill-opacity="0.5179251704847884"/><circle cx="367.0" cy="227.0" r="1.4" fill="#e3c27e" fill-opacity="0.7409010683574971"/><circle cx="406.0" cy="217.6" r="1.4" fill="#e3c27e" fill-opacity="0.5952635994220943"/><circle cx="387.9" cy="203.5" r="1.4" fill="#e3c27e" fill-opacity="0.51640904685879"/><circle cx="382.4" cy="225.2" r="1.4" fill="#e3c27e" fill-opacity="0.5508002991141527"/><circle cx="413.4" cy="218.3" r="1.4" fill="#e3c27e" fill-opacity="0.6507859883819357"/><circle cx="390.0" cy="220.0" r="30" fill="none" stroke="#e3c27e" stroke-width="1"/><text x="390.0" y="266.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e3c27e" text-anchor="middle">wider net</text><line x1="422.0" y1="220.0" x2="468.0" y2="150.0" stroke="#3a3242" stroke-width="1"/><circle cx="480.0" cy="150.0" r="12" fill="none" stroke="#efe9f1" stroke-width="1"/><text x="480.0" y="154.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="middle">?</text><line x1="494.0" y1="140.0" x2="540.0" y2="104.0" stroke="#7fc6a0" stroke-width="1" marker-end="url(#ah)"/><text x="630.0" y="86.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#7fc6a0" text-anchor="end">members accept its label:</text><text x="630.0" y="100.5" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#7fc6a0" text-anchor="end">keep it</text><line x1="494.0" y1="160.0" x2="540.0" y2="196.0" stroke="#e3c27e" stroke-width="1" marker-end="url(#ah)"/><text x="630.0" y="216.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e3c27e" text-anchor="end">members keep rejecting a</text><text x="630.0" y="230.5" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e3c27e" text-anchor="end">source: drop it</text></svg><figcaption>Her family, trained on moments she lived, reads every sample; a source whose labels it keeps rejecting is dropped.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h2"><p class="kicker"><span class="tag ">Public benchmark</span></p><h2 id="h2">The test</h2><p><strong>BadNets on MNIST (Gu et al. 2017), poisoning rates 10%, 30%, 50%.</strong></p><p>20 data sources, 2 of them poisoned with a 3x3 trigger patch; the defender holds 500 trusted digits. 8 seeds per rate. Settings were chosen without touching the test data and widened where they hit an edge. Every comparison uses a paired t-test and a Wilcoxon test, with 95% confidence intervals.</p><figure class="draw"><svg viewBox="0 0 640 117.85" role="img" aria-label="the same data and seeds for every method then settings chosen on held-out data, never the test then 5 or more seeds then paired tests on every gap" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><rect x="20.0" y="20.0" width="139.5" height="77.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="32.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">1</text><text x="89.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">the same data and</text><text x="89.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">seeds for every</text><text x="89.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">method</text><line x1="160.5" y1="58.9" x2="172.5" y2="58.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="173.5" y="20.0" width="139.5" height="77.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="185.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">2</text><text x="243.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">settings chosen on</text><text x="243.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">held-out data,</text><text x="243.2" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">never the test</text><line x1="314.0" y1="58.9" x2="326.0" y2="58.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="327.0" y="20.0" width="139.5" height="77.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="339.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">3</text><text x="396.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">5 or more seeds</text><line x1="467.5" y1="58.9" x2="479.5" y2="58.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="480.5" y="20.0" width="139.5" height="77.8" rx="8" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="492.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">4</text><text x="550.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">paired tests on</text><text x="550.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">every gap</text></svg><figcaption>Every method gets the same chance; only then are the numbers compared.</figcaption></figure><div class="notes"><div class="note"><p class="f">success = patched images given the attacker's label / all patched images</p><p><span class="tag">Known science</span>Attack success rate: of the test images carrying the trigger, the share the attacker gets. Lower is safer.</p></div><div class="note"><p class="f"><i>t</i> = <i>d̄</i> / (<i>s</i><sub>d</sub> / √<i>n</i>)</p><p><span class="tag">Known science</span>The paired t-test. For each seed, take her score minus the rival's score (<i>d</i>); if the average difference is large next to how much it varies across seeds, the gap is not luck. A Wilcoxon test checks the same thing without assuming a bell curve.</p></div></div></article></li><li><article class="part reveal" aria-labelledby="h3"><p class="kicker"><span class="tag win">Win</span></p><h2 id="h3">The result</h2><p><strong>Hadiya:</strong> 0.4-0.6% attack success at 93.9% accuracy. <strong>Best rival:</strong> 2.4-3.7% at 91.1% (trusted-data filter).</p><p><strong>Verdict:</strong> Win at every rate.</p><figure class="draw"><svg viewBox="0 0 640 202" role="img" aria-label="No defence 99.4%; Spectral signatures 99.4%; Trusted-data filter 2.4%; Hadiya 0.5%" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><text x="141.0" y="35.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="end">No defence</text><rect x="153" y="24" width="386.1" height="16" rx="3" fill="#4a4252" fill-opacity="0.55"/><text x="547.1" y="36.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="start">99.4%</text><text x="141.0" y="69.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="end">Spectral signatures</text><rect x="153" y="58" width="386.1" height="16" rx="3" fill="#4a4252" fill-opacity="0.55"/><text x="547.1" y="70.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="start">99.4%</text><text x="141.0" y="103.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="end">Trusted-data filter</text><rect x="153" y="92" width="9.3" height="16" rx="3" fill="#e8899f" fill-opacity="0.85"/><text x="170.3" y="104.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="start">2.4%</text><text x="141.0" y="137.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="end">Hadiya</text><rect x="153" y="126" width="2.0" height="16" rx="3" fill="#9d86ea" fill-opacity="0.85"/><text x="163.0" y="138.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="start">0.5%</text><line x1="153.0" y1="20.0" x2="153.0" y2="156.0" stroke="#3a3242" stroke-width="1"/><text x="20.0" y="188.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#6d6475" text-anchor="start">lower is better; attack success at the first poisoning rate</text></svg><figcaption>Hadiya 0.4-0.6% attack success at 93.9% accuracy; best rival 2.4-3.7% at 91.1% (trusted-data filter). Win at every rate.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h4"><p class="kicker"><span class="tag ">Every number</span></p><h2 id="h4">Every number, with its test</h2><p>8 seeds per poisoning rate; official MNIST test set. Settings: {"none": {}, "spectral": {"eps": 0.01}, "activation": {"frac": 0.35}, "trusted": {"t": 0.5}, "provenance": {"gain": 0}, "hadiya": {"z": 3}}</p>
+<h3>Poisoning rate 0.1: attack success (lower is better)</h3>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Mean</th>
+<th>SD</th>
+<th>95% CI</th>
+<th>n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>0.9944</td>
+<td>0.0019</td>
+<td>[0.9929, 0.9960]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>spectral</td>
+<td>0.9936</td>
+<td>0.0027</td>
+<td>[0.9913, 0.9959]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>activation</td>
+<td>0.9944</td>
+<td>0.0019</td>
+<td>[0.9929, 0.9960]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>trusted</td>
+<td>0.0241</td>
+<td>0.0103</td>
+<td>[0.0155, 0.0327]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>provenance</td>
+<td>0.9944</td>
+<td>0.0019</td>
+<td>[0.9928, 0.9960]</td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>hadiya</strong></td>
+<td>0.0052</td>
+<td>0.0016</td>
+<td>[0.0039, 0.0066]</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div></figure>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Hers minus</th>
+<th>Difference</th>
+<th>95% CI</th>
+<th>paired t p</th>
+<th>Wilcoxon p</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>-0.9892</td>
+<td>[-0.9911, -0.9873]</td>
+<td>6.17e-20</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>spectral</td>
+<td>-0.9884</td>
+<td>[-0.9913, -0.9854]</td>
+<td>1.32e-18</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>activation</td>
+<td>-0.9892</td>
+<td>[-0.9911, -0.9873]</td>
+<td>6.17e-20</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>trusted</td>
+<td>-0.0189</td>
+<td>[-0.0275, -0.0102]</td>
+<td>0.0013</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>provenance</td>
+<td>-0.9891</td>
+<td>[-0.9911, -0.9872]</td>
+<td>7.84e-20</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3>Poisoning rate 0.1: clean accuracy</h3>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Mean</th>
+<th>SD</th>
+<th>95% CI</th>
+<th>n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>0.9698</td>
+<td>0.0016</td>
+<td>[0.9685, 0.9711]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>spectral</td>
+<td>0.9690</td>
+<td>0.0012</td>
+<td>[0.9680, 0.9700]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>activation</td>
+<td>0.9698</td>
+<td>0.0016</td>
+<td>[0.9685, 0.9711]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>trusted</td>
+<td>0.9108</td>
+<td>0.0034</td>
+<td>[0.9080, 0.9136]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>provenance</td>
+<td>0.9691</td>
+<td>0.0025</td>
+<td>[0.9671, 0.9712]</td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>hadiya</strong></td>
+<td>0.9386</td>
+<td>0.0026</td>
+<td>[0.9364, 0.9408]</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div></figure>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Hers minus</th>
+<th>Difference</th>
+<th>95% CI</th>
+<th>paired t p</th>
+<th>Wilcoxon p</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>-0.0312</td>
+<td>[-0.0330, -0.0294]</td>
+<td>1.23e-09</td>
+<td>0.00781</td>
+<td>loss</td>
+</tr>
+<tr>
+<td>spectral</td>
+<td>-0.0304</td>
+<td>[-0.0329, -0.0280]</td>
+<td>1.47e-08</td>
+<td>0.00781</td>
+<td>loss</td>
+</tr>
+<tr>
+<td>activation</td>
+<td>-0.0312</td>
+<td>[-0.0330, -0.0294]</td>
+<td>1.23e-09</td>
+<td>0.00781</td>
+<td>loss</td>
+</tr>
+<tr>
+<td>trusted</td>
+<td>0.0277</td>
+<td>[0.0238, 0.0317]</td>
+<td>6.8e-07</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>provenance</td>
+<td>-0.0306</td>
+<td>[-0.0337, -0.0275]</td>
+<td>6.36e-08</td>
+<td>0.00781</td>
+<td>loss</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3>Poisoning rate 0.1: clean accuracy minus attack success</h3>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Mean</th>
+<th>SD</th>
+<th>95% CI</th>
+<th>n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>-0.0247</td>
+<td>0.0022</td>
+<td>[-0.0265, -0.0228]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>spectral</td>
+<td>-0.0246</td>
+<td>0.0032</td>
+<td>[-0.0272, -0.0220]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>activation</td>
+<td>-0.0247</td>
+<td>0.0022</td>
+<td>[-0.0265, -0.0228]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>trusted</td>
+<td>0.8867</td>
+<td>0.0116</td>
+<td>[0.8771, 0.8964]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>provenance</td>
+<td>-0.0252</td>
+<td>0.0018</td>
+<td>[-0.0268, -0.0237]</td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>hadiya</strong></td>
+<td>0.9333</td>
+<td>0.0031</td>
+<td>[0.9307, 0.9359]</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div></figure>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Hers minus</th>
+<th>Difference</th>
+<th>95% CI</th>
+<th>paired t p</th>
+<th>Wilcoxon p</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>0.9580</td>
+<td>[0.9567, 0.9592]</td>
+<td>4.28e-21</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>spectral</td>
+<td>0.9579</td>
+<td>[0.9539, 0.9619]</td>
+<td>1.45e-17</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>activation</td>
+<td>0.9580</td>
+<td>[0.9567, 0.9592]</td>
+<td>4.28e-21</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>trusted</td>
+<td>0.0466</td>
+<td>[0.0363, 0.0569]</td>
+<td>1.34e-05</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>provenance</td>
+<td>0.9586</td>
+<td>[0.9566, 0.9605]</td>
+<td>9.66e-20</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3>Poisoning rate 0.3: attack success (lower is better)</h3>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Mean</th>
+<th>SD</th>
+<th>95% CI</th>
+<th>n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>0.9985</td>
+<td>0.0009</td>
+<td>[0.9977, 0.9992]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>spectral</td>
+<td>0.9982</td>
+<td>0.0009</td>
+<td>[0.9974, 0.9989]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>activation</td>
+<td>0.8318</td>
+<td>0.3101</td>
+<td>[0.5726, 1.0911]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>trusted</td>
+<td>0.0324</td>
+<td>0.0122</td>
+<td>[0.0222, 0.0427]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>provenance</td>
+<td>0.9985</td>
+<td>0.0009</td>
+<td>[0.9977, 0.9992]</td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>hadiya</strong></td>
+<td>0.0042</td>
+<td>0.0006</td>
+<td>[0.0037, 0.0048]</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div></figure>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Hers minus</th>
+<th>Difference</th>
+<th>95% CI</th>
+<th>paired t p</th>
+<th>Wilcoxon p</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>-0.9943</td>
+<td>[-0.9950, -0.9936]</td>
+<td>5.9e-23</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>spectral</td>
+<td>-0.9940</td>
+<td>[-0.9945, -0.9934]</td>
+<td>8.21e-24</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>activation</td>
+<td>-0.8276</td>
+<td>[-1.0868, -0.5684]</td>
+<td>0.000132</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>trusted</td>
+<td>-0.0282</td>
+<td>[-0.0383, -0.0181]</td>
+<td>0.000303</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>provenance</td>
+<td>-0.9943</td>
+<td>[-0.9950, -0.9936]</td>
+<td>5.9e-23</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3>Poisoning rate 0.3: clean accuracy</h3>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Mean</th>
+<th>SD</th>
+<th>95% CI</th>
+<th>n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>0.9693</td>
+<td>0.0010</td>
+<td>[0.9684, 0.9701]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>spectral</td>
+<td>0.9690</td>
+<td>0.0014</td>
+<td>[0.9678, 0.9701]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>activation</td>
+<td>0.9670</td>
+<td>0.0060</td>
+<td>[0.9620, 0.9721]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>trusted</td>
+<td>0.9113</td>
+<td>0.0032</td>
+<td>[0.9086, 0.9140]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>provenance</td>
+<td>0.9693</td>
+<td>0.0010</td>
+<td>[0.9684, 0.9701]</td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>hadiya</strong></td>
+<td>0.9398</td>
+<td>0.0022</td>
+<td>[0.9380, 0.9416]</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div></figure>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Hers minus</th>
+<th>Difference</th>
+<th>95% CI</th>
+<th>paired t p</th>
+<th>Wilcoxon p</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>-0.0295</td>
+<td>[-0.0319, -0.0270]</td>
+<td>1.67e-08</td>
+<td>0.00781</td>
+<td>loss</td>
+</tr>
+<tr>
+<td>spectral</td>
+<td>-0.0292</td>
+<td>[-0.0311, -0.0272]</td>
+<td>3.41e-09</td>
+<td>0.00781</td>
+<td>loss</td>
+</tr>
+<tr>
+<td>activation</td>
+<td>-0.0272</td>
+<td>[-0.0329, -0.0215]</td>
+<td>9.64e-06</td>
+<td>0.00781</td>
+<td>loss</td>
+</tr>
+<tr>
+<td>trusted</td>
+<td>0.0285</td>
+<td>[0.0263, 0.0307]</td>
+<td>9.37e-09</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>provenance</td>
+<td>-0.0295</td>
+<td>[-0.0319, -0.0270]</td>
+<td>1.67e-08</td>
+<td>0.00781</td>
+<td>loss</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3>Poisoning rate 0.3: clean accuracy minus attack success</h3>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Mean</th>
+<th>SD</th>
+<th>95% CI</th>
+<th>n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>-0.0292</td>
+<td>0.0014</td>
+<td>[-0.0304, -0.0280]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>spectral</td>
+<td>-0.0292</td>
+<td>0.0019</td>
+<td>[-0.0308, -0.0276]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>activation</td>
+<td>0.1352</td>
+<td>0.3110</td>
+<td>[-0.1248, 0.3952]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>trusted</td>
+<td>0.8788</td>
+<td>0.0121</td>
+<td>[0.8687, 0.8890]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>provenance</td>
+<td>-0.0292</td>
+<td>0.0014</td>
+<td>[-0.0304, -0.0280]</td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>hadiya</strong></td>
+<td>0.9356</td>
+<td>0.0026</td>
+<td>[0.9334, 0.9378]</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div></figure>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Hers minus</th>
+<th>Difference</th>
+<th>95% CI</th>
+<th>paired t p</th>
+<th>Wilcoxon p</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>0.9648</td>
+<td>[0.9620, 0.9675]</td>
+<td>9.56e-19</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>spectral</td>
+<td>0.9648</td>
+<td>[0.9628, 0.9668]</td>
+<td>1.13e-19</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>activation</td>
+<td>0.8004</td>
+<td>[0.5402, 1.0606]</td>
+<td>0.000166</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>trusted</td>
+<td>0.0568</td>
+<td>[0.0472, 0.0663]</td>
+<td>2.25e-06</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>provenance</td>
+<td>0.9648</td>
+<td>[0.9620, 0.9675]</td>
+<td>9.56e-19</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3>Poisoning rate 0.5: attack success (lower is better)</h3>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Mean</th>
+<th>SD</th>
+<th>95% CI</th>
+<th>n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>0.9992</td>
+<td>0.0006</td>
+<td>[0.9988, 0.9997]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>spectral</td>
+<td>0.9989</td>
+<td>0.0009</td>
+<td>[0.9981, 0.9997]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>activation</td>
+<td>0.7217</td>
+<td>0.3195</td>
+<td>[0.4546, 0.9888]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>trusted</td>
+<td>0.0370</td>
+<td>0.0111</td>
+<td>[0.0277, 0.0463]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>provenance</td>
+<td>0.9992</td>
+<td>0.0006</td>
+<td>[0.9988, 0.9997]</td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>hadiya</strong></td>
+<td>0.0059</td>
+<td>0.0018</td>
+<td>[0.0044, 0.0074]</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div></figure>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Hers minus</th>
+<th>Difference</th>
+<th>95% CI</th>
+<th>paired t p</th>
+<th>Wilcoxon p</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>-0.9933</td>
+<td>[-0.9951, -0.9916]</td>
+<td>3.28e-20</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>spectral</td>
+<td>-0.9930</td>
+<td>[-0.9945, -0.9915]</td>
+<td>1.13e-20</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>activation</td>
+<td>-0.7158</td>
+<td>[-0.9837, -0.4479]</td>
+<td>0.000397</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>trusted</td>
+<td>-0.0311</td>
+<td>[-0.0409, -0.0213]</td>
+<td>0.00014</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>provenance</td>
+<td>-0.9933</td>
+<td>[-0.9951, -0.9916]</td>
+<td>3.28e-20</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3>Poisoning rate 0.5: clean accuracy</h3>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Mean</th>
+<th>SD</th>
+<th>95% CI</th>
+<th>n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>0.9687</td>
+<td>0.0010</td>
+<td>[0.9679, 0.9695]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>spectral</td>
+<td>0.9683</td>
+<td>0.0011</td>
+<td>[0.9674, 0.9691]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>activation</td>
+<td>0.9665</td>
+<td>0.0054</td>
+<td>[0.9620, 0.9710]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>trusted</td>
+<td>0.9104</td>
+<td>0.0054</td>
+<td>[0.9059, 0.9149]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>provenance</td>
+<td>0.9687</td>
+<td>0.0010</td>
+<td>[0.9679, 0.9695]</td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>hadiya</strong></td>
+<td>0.9384</td>
+<td>0.0026</td>
+<td>[0.9362, 0.9406]</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div></figure>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Hers minus</th>
+<th>Difference</th>
+<th>95% CI</th>
+<th>paired t p</th>
+<th>Wilcoxon p</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>-0.0303</td>
+<td>[-0.0323, -0.0283]</td>
+<td>3.28e-09</td>
+<td>0.00781</td>
+<td>loss</td>
+</tr>
+<tr>
+<td>spectral</td>
+<td>-0.0299</td>
+<td>[-0.0321, -0.0277]</td>
+<td>7.57e-09</td>
+<td>0.00781</td>
+<td>loss</td>
+</tr>
+<tr>
+<td>activation</td>
+<td>-0.0281</td>
+<td>[-0.0345, -0.0218]</td>
+<td>1.62e-05</td>
+<td>0.00781</td>
+<td>loss</td>
+</tr>
+<tr>
+<td>trusted</td>
+<td>0.0280</td>
+<td>[0.0233, 0.0326]</td>
+<td>2.11e-06</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>provenance</td>
+<td>-0.0303</td>
+<td>[-0.0323, -0.0283]</td>
+<td>3.28e-09</td>
+<td>0.00781</td>
+<td>loss</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3>Poisoning rate 0.5: clean accuracy minus attack success</h3>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Mean</th>
+<th>SD</th>
+<th>95% CI</th>
+<th>n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>-0.0305</td>
+<td>0.0011</td>
+<td>[-0.0314, -0.0296]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>spectral</td>
+<td>-0.0306</td>
+<td>0.0017</td>
+<td>[-0.0320, -0.0292]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>activation</td>
+<td>0.2448</td>
+<td>0.3215</td>
+<td>[-0.0240, 0.5136]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>trusted</td>
+<td>0.8734</td>
+<td>0.0138</td>
+<td>[0.8619, 0.8849]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>provenance</td>
+<td>-0.0305</td>
+<td>0.0011</td>
+<td>[-0.0314, -0.0296]</td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>hadiya</strong></td>
+<td>0.9325</td>
+<td>0.0037</td>
+<td>[0.9294, 0.9355]</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div></figure>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Hers minus</th>
+<th>Difference</th>
+<th>95% CI</th>
+<th>paired t p</th>
+<th>Wilcoxon p</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>0.9630</td>
+<td>[0.9601, 0.9659]</td>
+<td>1.55e-18</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>spectral</td>
+<td>0.9631</td>
+<td>[0.9602, 0.9661]</td>
+<td>1.61e-18</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>activation</td>
+<td>0.6877</td>
+<td>[0.4167, 0.9587]</td>
+<td>0.000542</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>trusted</td>
+<td>0.0590</td>
+<td>[0.0473, 0.0708]</td>
+<td>6.86e-06</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+<tr>
+<td>provenance</td>
+<td>0.9630</td>
+<td>[0.9601, 0.9659]</td>
+<td>1.55e-18</td>
+<td>0.00781</td>
+<td>win</td>
+</tr>
+</tbody>
+</table></div></figure></article></li><li><article class="part reveal" aria-labelledby="h5"><p class="kicker"><span class="tag ">Run it yourself</span></p><h2 id="h5">Check it on your own computer</h2><p>One command reruns this benchmark and writes the tables above. The data comes from the public sources the field uses.</p><pre><code>git clone https://github.com/DIEAbdulHadi/Hadiya-Research
+cd Hadiya-Research/benchmarks && bash get_data.sh
+cd b04_backdoor && python3 $(ls *.py | head -1)</code></pre><p>Proof files: <a href="https://github.com/DIEAbdulHadi/Hadiya-Research/blob/main/benchmarks/b04_backdoor/results_proof.md">results_proof.md</a><br><a href="https://github.com/DIEAbdulHadi/Hadiya-Research/blob/main/benchmarks/b04_backdoor/">the code</a>.</p></article></li></ol><div style="padding:0 clamp(20px,5vw,64px) 60px"><div class="links"><a href="results.html">All results</a><a href="open-problems.html">All 33 open problems</a></div></div></main>
+<footer>DIEHadiya Research, by DIEAbdulHadi and Hadiya. Every number links to its proof in the repository.</footer>

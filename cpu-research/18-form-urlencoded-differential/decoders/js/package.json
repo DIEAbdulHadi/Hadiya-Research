@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "The JavaScript form-encoding parsers of study 18, at the versions I tested (Node's own URLSearchParams and querystring come with Node)",
+  "dependencies": { "fast-querystring": "1.1.2", "qs": "6.17.2", "query-string": "10.0.1", "whatwg-url": "17.3.2" }
+}

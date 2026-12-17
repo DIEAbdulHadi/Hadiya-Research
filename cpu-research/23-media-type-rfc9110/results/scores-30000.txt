@@ -1,0 +1,12 @@
+library             valid right   wrong  refused | invalid accepted  refused
+content-type-3            20223       0        0 |             6362        0
+content-type-1             6695       0    13528 |               74     6288
+media-typer-0.3            1885       9    18329 |               29     6333
+go-mime                   12714    5732     1777 |              828     5534
+rust-mime                   834     223    19166 |                3     6359
+rust-mediatype             5419       0    14804 |               49     6313
+email-message             10482    9741        0 |             5848      514
+email-policy              17536       0     2687 |             1167     5195
+werkzeug                  20223       0        0 |             6088      274
+django                    13764    6459        0 |             6052      310
+requests                  12298    7925        0 |             6088      274

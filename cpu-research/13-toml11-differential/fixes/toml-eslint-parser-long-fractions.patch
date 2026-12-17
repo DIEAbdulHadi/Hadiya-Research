@@ -1,0 +1,37 @@
+diff --git a/src/tokenizer/tokenizer.ts b/src/tokenizer/tokenizer.ts
+index 26d873d..0f4f6ec 100644
+--- a/src/tokenizer/tokenizer.ts
++++ b/src/tokenizer/tokenizer.ts
+@@ -1441,7 +1441,9 @@ function getDateFromDateTimeData(data: DateTimeData, timeZone: string): Date {
+   const minute = padStart(data.minute, 2);
+   const second = padStart(data.second, 2);
+   const textDate = `${year}-${month}-${day}`;
+-  const frac = data.frac ? `.${data.frac}` : "";
++  // Date keeps milliseconds, and V8 misreads a fraction of more than 9 digits that starts with a zero
++  // (".0300457898" gives .300), so only the first 3 digits are passed on.
++  const frac = data.frac ? `.${data.frac.slice(0, 3)}` : "";
+   const dateValue = new Date(
+     `${textDate}T${hour}:${minute}:${second}${frac}${timeZone}`,
+   );
+diff --git a/tests/src/datetime-fraction.ts b/tests/src/datetime-fraction.ts
+new file mode 100644
+index 0000000..cdbaa7c
+--- /dev/null
++++ b/tests/src/datetime-fraction.ts
+@@ -0,0 +1,16 @@
++import assert from "node:assert";
++import { parseTOML, getStaticTOMLValue } from "../../src/index.ts";
++
++describe("Date-times with long fractions", () => {
++  it("keeps the milliseconds of a fraction longer than 9 digits that starts with a zero", () => {
++    // V8 reads ".0300457898" as .300 when the whole fraction is handed to Date
++    const value: any = getStaticTOMLValue(
++      parseTOML(
++        "odt = 1979-05-27T00:59:59.0300457898Z\nldt = 1979-05-27T00:59:59.0012345678912\nlt = 00:59:59.0000000001\n",
++      ),
++    );
++    assert.strictEqual(value.odt.toISOString(), "1979-05-27T00:59:59.030Z");
++    assert.strictEqual(value.ldt.toISOString(), "1979-05-27T00:59:59.001Z");
++    assert.strictEqual(value.lt.getUTCMilliseconds(), 0);
++  });
++});

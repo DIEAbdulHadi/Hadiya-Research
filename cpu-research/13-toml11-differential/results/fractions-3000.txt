@@ -1,0 +1,10 @@
+3,000 documents from tools/fracgen.py (seed 1): fractional seconds of 1 to 15 digits
+== Released
+3000 documents: all accept 3000, all reject 0, accept/reject split 0, accepted but values differ 1495
+crashes: {}
+== With my patches
+3000 documents: all accept 3000, all reject 0, accept/reject split 0, accepted but values differ 0
+crashes: {}
+smol-toml: 1495 documents changed: 1495 to the majority
+js-toml: 1119 documents changed: 1119 to the majority
+toml-eslint-parser: 1495 documents changed: 1495 to the majority

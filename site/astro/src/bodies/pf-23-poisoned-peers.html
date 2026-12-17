@@ -1,0 +1,124 @@
+<a class="skip" href="#main">Skip to the words</a>
+<header class="top"><a class="mark" href="index.html" aria-label="DIEHadiya Research, back to the beginning">DIE</a><span class="where">Problem first</span><nav aria-label="Pages"><a href="index.html">Research</a><a href="problem-first.html">Problem first</a><a href="results.html">Results</a><a href="open-problems.html">Open problems</a><a href="research.html">Studies</a><a href="theories.html">Theories</a><a href="documentaries.html">Documentaries</a><a href="bugs.html">Bugs found</a><a href="paper.html">Paper</a></nav></header>
+<main id="main"><section class="hero" aria-labelledby="title"><div><h1 id="title">Lying peers</h1><div class="lede"><p>Lying peers, solved on its own terms first: the field's best methods rebuilt and checked, then my own improvement on top.</p></div><p class="scroll">Scroll</p></div><div></div></section>
+<ol class="parts"><li><article class="part reveal" aria-labelledby="h0"><p class="kicker"><span class="tag ">The problem</span></p><h2 id="h0">Lying peers</h2><p>In federated learning many clients train one shared model without sending their data; the server combines their updates. Some clients may be malicious and send updates crafted to wreck the model or plant a backdoor. A Byzantine-robust combiner has to keep the model good anyway.</p><p><a href="https://github.com/DIEAbdulHadi/Hadiya-Research/blob/main/problem-first/23-poisoned-peers/SURVEY.md">Where the field stands, with the numbers from the papers</a></p><figure class="draw"><svg viewBox="0 0 640 117.85" role="img" aria-label="the field&#x27;s best, rebuilt from the papers then checked against the papers&#x27; numbers then my improvement, chosen on held-out data then then Hadiya" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><rect x="20.0" y="20.0" width="139.5" height="77.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="32.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">1</text><text x="89.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">the field&#x27;s best,</text><text x="89.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">rebuilt from the</text><text x="89.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">papers</text><line x1="160.5" y1="58.9" x2="172.5" y2="58.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="173.5" y="20.0" width="139.5" height="77.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="185.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">2</text><text x="243.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">checked against the</text><text x="243.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">papers&#x27; numbers</text><line x1="314.0" y1="58.9" x2="326.0" y2="58.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="327.0" y="20.0" width="139.5" height="77.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="339.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">3</text><text x="396.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">my improvement,</text><text x="396.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">chosen on held-out</text><text x="396.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">data</text><line x1="467.5" y1="58.9" x2="479.5" y2="58.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="480.5" y="20.0" width="139.5" height="77.8" rx="8" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="492.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">4</text><text x="550.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">then Hadiya</text></svg><figcaption>The three stages, in order.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h1"><p class="kicker"><span class="tag ">Stage 2: my improvement</span></p><h2 id="h1">My improvement</h2><p><strong>The idea.</strong> FLTrust trusts each client by how much its update points the same way as the server's own update, made from 100 clean examples. That server update is noisy from round to round. My change keeps a running average of the server's own updates, r = b·r + (1 − b)·g, and measures every client against r instead. With b = 0 it is exactly FLTrust (checked: 0.9057 = 0.9057 in a 15-round run).</p>
+<p><strong>How b was chosen.</strong> On 5,000 held-out training images (seed 100, never the test images), against the two attacks built to beat robust combiners (the Krum attack and the Trim attack), b in {0, 0.5, 0.9, 0.99}, 2,000 rounds each, the same setting as stage 1. Raw results: <code>select2.json</code>. Command: <code>python3 ../stage1-state-of-the-art/fed.py select2</code>.</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>b</th>
+<th>Held-out error, Krum attack</th>
+<th>Held-out error, Trim attack</th>
+<th>Mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 (FLTrust)</td>
+<td>0.0486</td>
+<td>0.0414</td>
+<td><strong>0.0450</strong></td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>0.0860</td>
+<td>0.0604</td>
+<td>0.0732</td>
+</tr>
+<tr>
+<td>0.9</td>
+<td>0.1490</td>
+<td>0.1062</td>
+<td>0.1276</td>
+</tr>
+<tr>
+<td>0.99</td>
+<td>0.1374</td>
+<td>0.1356</td>
+<td>0.1365</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p><strong>Verdict: no gain.</strong> Every amount of smoothing makes the model worse under both attacks, and the more smoothing the worse. Validation picks b = 0, which is FLTrust itself, so stage 2 adds nothing and is not run on the test images. My reading: an averaged reference lags behind the model as it learns, so honest updates from later rounds point away from it and lose trust, while the attackers lose little. One seed of held-out runs.</p>
+<p><strong>Left open.</strong> A variant that smooths only the reference's length and keeps this round's direction would avoid the lag; it is not run.</p><p><a href="https://github.com/DIEAbdulHadi/Hadiya-Research/blob/main/problem-first/23-poisoned-peers/stage2-our-improvement">The code and every raw result</a></p></article></li><li><article class="part reveal" aria-labelledby="h2"><p class="kicker"><span class="tag ">Stage 3: Hadiya&#x27;s way</span></p><h2 id="h2">Hadiya&#x27;s way</h2><p><strong>The idea.</strong> Hadiya remembers who she has trusted before. On top of FLTrust (stage 2 picked plain FLTrust), each client keeps a memory of how much it has agreed with the server, m = l·m + (1 − l)·max(0, cos), starting at 1, and its trust this round is FLTrust's trust times that memory. A peer that lied before has to agree for a while before it is fully trusted again.</p>
+<p><strong>How l was chosen.</strong> On 5,000 held-out training images (seed 100), against the Krum attack and the Trim attack, l in {0.5, 0.9, 0.99}. Raw results: <code>select3.json</code>.</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>l</th>
+<th>Krum attack</th>
+<th>Trim attack</th>
+<th>Mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5</td>
+<td>0.0556</td>
+<td>0.0436</td>
+<td>0.0496</td>
+</tr>
+<tr>
+<td>0.9</td>
+<td>0.0506</td>
+<td>0.0474</td>
+<td>0.0490</td>
+</tr>
+<tr>
+<td>0.99</td>
+<td>0.0512</td>
+<td>0.0404</td>
+<td><strong>0.0458</strong></td>
+</tr>
+<tr>
+<td>plain FLTrust (stage 2's held-out runs)</td>
+<td>0.0486</td>
+<td>0.0414</td>
+<td>0.0450</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>Validation chose l = 0.99, already a near tie with plain FLTrust on held-out data.</p>
+<p><strong>The test (seed 0, the test images).</strong> Raw results: <code>test.json</code>; FLTrust's numbers are stage 1's runs on the same seed.</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Attack</th>
+<th>FLTrust</th>
+<th>Hadiya's memory, l = 0.99</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No attack</td>
+<td><strong>0.0185</strong></td>
+<td>0.0361</td>
+</tr>
+<tr>
+<td>Krum attack</td>
+<td><strong>0.0307</strong></td>
+<td>0.0396</td>
+</tr>
+<tr>
+<td>Trim attack</td>
+<td>0.0296</td>
+<td><strong>0.0245</strong></td>
+</tr>
+<tr>
+<td>Scaling backdoor (error / attack success)</td>
+<td>0.0187 / 0.0021</td>
+<td>0.0188 / 0.0017</td>
+</tr>
+<tr>
+<td>Mean error</td>
+<td><strong>0.0244</strong></td>
+<td>0.0298</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p><strong>Verdict: no gain.</strong> Her memory helps against the Trim attack and changes nothing against the backdoor, but it costs accuracy with no attack and under the Krum attack, and on average it is worse. My reading: with non-IID data, honest clients whose data differs from the server's root set agree less, so the memory keeps their trust low for a long time, and the model learns less from them. One seed only, so this is a first look, not a measured gap.</p>
+<p><strong>Command.</strong> <code>EMA_CHOSEN=0 MEM_CHOSEN=0.99 SEEDS=1 python3 ../stage1-state-of-the-art/fed.py test</code> (the selection first: <code>EMA_CHOSEN=0 python3 ../stage1-state-of-the-art/fed.py select3</code>).</p><p><a href="https://github.com/DIEAbdulHadi/Hadiya-Research/blob/main/problem-first/23-poisoned-peers/stage3-hadiya">The code and every raw result</a></p></article></li><li><article class="part reveal" aria-labelledby="h3"><p class="kicker"><span class="tag ">Stage 1: the checked baseline</span></p><h2 id="h3">The checked baseline</h2><p><strong>What this is.</strong> FLTrust (Cao et al., NDSS 2021) and the combiners it was tested against (FedAvg, Krum, trimmed mean, median), rebuilt in PyTorch in FLTrust's MNIST-0.5 setting: 100 clients of which 20 lie, non-IID data with bias 0.5, its CNN, 2,000 rounds, a clean root set of 100 examples at the server, and its five attacks (none, label flipping, the Krum attack, the Trim attack, the scaling backdoor). The learning rate (0.1) was chosen on 5,000 held-out training images.</p>
+<p><strong>Result: the paper's picture holds.</strong> Krum collapses under the attack built for it (0.9108 error; the paper has 0.91). The Trim attack hurts FedAvg, trimmed mean and median. FLTrust stays between 0.0185 and 0.0307 error under every attack and keeps the scaling backdoor out (attack success 0.002). Most of my errors are lower than the paper's. <strong>One result differs:</strong> under the scaling attack FedAvg breaks (0.902 error) where the paper reports 0.02; the paper does not say what kept its FedAvg working.</p>
+<p>The full table, next to the paper's: <code>results.md</code>. Raw runs: <code>runs.json</code>. Seed 0 only so far.</p>
+<p><strong>Commands.</strong> <code>python3 fed.py lr</code> (chooses the learning rate on held-out images), <code>SEEDS=1 python3 fed.py run</code> (all 25 runs; finished runs are skipped), <code>python3 report.py</code> (the table). About an hour per run on 4 CPU cores.</p><p><a href="https://github.com/DIEAbdulHadi/Hadiya-Research/blob/main/problem-first/23-poisoned-peers/stage1-state-of-the-art">The code and every raw result</a></p></article></li></ol><div style="padding:0 clamp(20px,5vw,64px) 60px"><div class="links"><a href="problem-first.html">All problems, problem first</a><a href="index.html">Back to the beginning</a></div></div></main>
+<footer>DIEHadiya Research, by DIEAbdulHadi and Hadiya. Every number links to its proof in the repository.</footer>

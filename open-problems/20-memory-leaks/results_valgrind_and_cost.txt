@@ -1,0 +1,23 @@
+Valgrind memcheck at exit, 20,000 requests, seed 3 (plain build with -g):
+requests 20000  time 0.040 s  (2009 ns a request)  checksum 4665134
+ 896 bytes in 16 blocks are still reachable in loss record 1 of 7
+    by 0x109400: main (service.c:52)
+ 6,104 bytes in 109 blocks are still reachable in loss record 2 of 7
+    by 0x10929D: site_drip (service.c:43)
+ 8,192 bytes in 1 blocks are still reachable in loss record 3 of 7
+    by 0x109428: main (service.c:53)
+ 26,040 bytes in 465 blocks are still reachable in loss record 4 of 7
+    by 0x1094EE: main (service.c:67)
+ 53,312 bytes in 952 blocks are definitely lost in loss record 5 of 7
+    by 0x109288: site_lost (service.c:42)
+ 163,688 bytes in 2,923 blocks are still reachable in loss record 6 of 7
+    by 0x109486: main (service.c:63)
+ 373,296 bytes in 6,666 blocks are still reachable in loss record 7 of 7
+    by 0x109262: site_history (service.c:41)
+    definitely lost: 53,312 bytes in 952 blocks
+    still reachable: 578,216 bytes in 10,180 blocks
+
+Time per request, 200,000 requests, best of 3 (seed 3):
+  service_plain: 25 ns
+  service_track: 99 ns
+  valgrind (no leak check, 20,000 requests): 2021 ns

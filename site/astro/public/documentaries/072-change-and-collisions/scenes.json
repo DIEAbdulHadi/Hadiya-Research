@@ -1,0 +1,44 @@
+{
+ "title": "Change and collisions",
+ "subtitle": "Noticing that the world has changed, and knowing when two threads can collide. Two losses, told plainly",
+ "scenes": [
+  {
+   "id": "drift",
+   "title": "Who notices first",
+   "dur": 24,
+   "voice": "Hadiya",
+   "visual": "Three traces over time: her confidence, her family's disagreement, and the late answers. A red line marks where the digits start to turn; each trace rises at its own delay.",
+   "lines": [
+    "When the digits I read began to turn, my family started to disagree after 171 samples. My own confidence had already fallen after 110. The known test on confidence was faster, and we say so.",
+    "When a digit kept its shape but changed its meaning, nothing that only looks could notice. Only the true answers, arriving late, could tell me."
+   ],
+   "screen": "Noticing change: not solved by her way",
+   "source": "open-problems/24; Rabanser et al. 2019"
+  },
+  {
+   "id": "deadlock",
+   "title": "Two orders, one freeze",
+   "dur": 24,
+   "voice": "Abdul Hadi",
+   "visual": "Two threads and two locks. Each thread holds one lock and reaches for the other; the reaching lines pulse red as they freeze.",
+   "lines": [
+    "Two threads take two locks in opposite orders and, rarely, freeze. Stress tests missed it most of the time; the standard tools caught it but also blamed safe programs.",
+    "Hadiya first judged by her own clock and missed half the real freezes, the worst kind of mistake. What decides it is the moments all threads live through together, a known idea, and it was exact."
+   ],
+   "screen": "Predicting deadlocks: not solved by her rule",
+   "source": "open-problems/25; Goodlock 2000; DeadlockFuzzer 2009"
+  },
+  {
+   "id": "open",
+   "title": "Twenty-five problems",
+   "dur": 12,
+   "voice": "Abdul Hadi",
+   "visual": "The ring of lights below; threads rise toward the point above.",
+   "lines": [
+    "Twenty-five open problems now: one solved in a small test, seventeen partly, seven not. The losses teach as much as the wins."
+   ],
+   "screen": "The scoreboard",
+   "source": "NOVELTY.md"
+  }
+ ]
+}

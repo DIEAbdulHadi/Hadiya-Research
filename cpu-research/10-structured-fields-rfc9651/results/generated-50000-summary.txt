@@ -1,0 +1,71 @@
+50,000 generated fields (tools/gen.py 50000 1): valid values of every type with random whitespace,
+parameters and inner lists, and a small random change in about 15% of them.
+Go httpsfv and Rust sfv (both perfect on the suite) are the reference where they agree.
+
+== Released versions
+cases 50000 | Go and Rust agree 49611 | Go and Rust disagree 389
+  http_sfv                 differs from both  1513  (accepts what they refuse 31, refuses what they accept 1482, other 0)
+  structured-field-values  differs from both  6416  (accepts what they refuse 331, refuses what they accept 5941, other 144)
+  structured-headers       differs from both  5873  (accepts what they refuse 0, refuses what they accept 5848, other 25)
+
+All 389 Go/Rust disagreements: Go refuses base64 without = padding. RFC 9651 4.2.7 says parsers
+SHOULD NOT fail on missing padding, so Rust is right and Go takes the allowed exception (suite: can_fail).
+
+== http_sfv, by cause
+ 1440  refuses: ValueError: 
+         [" @-62135596800;y1=@-62135596800"]  ->  4, "fail": "ValueError: "} | ref 4, "ser": "@-62135596800;y1=@-62135596800", "value": [{"__typ
+   41  refuses: ValueError: year N is out of range
+         ["  ( Ag;c21-=-90202320024573;y0 \"-\" ) \t,(z/hLX;b--=\"')\  ->  28, "fail": "ValueError: year 0 is out of range"} | ref 28, "ser": "(Ag;c21-=-90202320024573;y0 \"-\"), (z/hLX;b--=
+    5  accepts what Go and Rust refuse (trailing decimal point at index 2)
+         ["-1."]  ->  22, "value": [{"__decimal": "-1"}, []], "ser": "-1.0"} | ref "trailing decimal point at index 2", "id": 1922}
+    3  accepts what Go and Rust refuse (trailing decimal point at index 4)
+         ["  -0.,\t(  );a-;  z-9=Ai", "@1659578233;  cc=\")|.\",(bdf;  ->  064, "value": [[{"__decimal": "-0"}, []], [[], [["a-", true], | ref "trailing decimal point at index 4", "id": 1906
+    2  accepts what Go and Rust refuse (trailing decimal point at index 3)
+         ["127.  "]  ->  5, "value": [[{"__decimal": "127"}, []]], "ser": "127.0"} | ref "trailing decimal point at index 3", "id": 515}
+    2  accepts what Go and Rust refuse (too many digits at index 16)
+         [" 0147201749349309"]  ->  556, "value": [147201749349309, []], "ser": "147201749349309" | ref "too many digits at index 16", "id": 13556}
+    2  accepts what Go and Rust refuse (invalid byte sequence at index 7)
+         [":CXhvYj=DvCMs=:; c_=6460034541.1 "]  ->  176, "value": [{"__type": "binary", "value": "BF4G6YRQ54EMW== | ref "invalid byte sequence at index 7", "id": 36176}
+    1  refuses: ValueError: year -N is out of range
+         ["  %\"\",\"'$\\\\>}\",( ?0 \"\" z);z.=\"\\\\#*,\";  y22*=@-  ->  3, "fail": "ValueError: year -22261532 is out of range"} | ref 3, "ser": "%\"\", \"'$\\\\>}\", (?0 \"\" z);z.=\"\\\
+    1  accepts what Go and Rust refuse (too many digits at index 43)
+         ["  (?1 a),?1;y=aViA~k,\".=c,\",0878786769528391"]  ->  94, "value": [[[[true, []], [{"__type": "token", "value": "a" | ref "too many digits at index 43", "id": 2894}
+    1  accepts what Go and Rust refuse (trailing decimal point at index 12)
+         ["999999999999.  "]  ->  38, "value": [[{"__decimal": "999999999999"}, []]], "ser": "9 | ref "trailing decimal point at index 12", "id": 6938}
+    1  accepts what Go and Rust refuse (invalid byte sequence at index 88)
+         ["  (   ) \t,( :rZ4YDVs=:;b2 521006456903907 azRTDX;c=::;  b  ->  588, "value": [[[], []], [[[{"__type": "binary", "value": "VW | ref "invalid byte sequence at index 88", "id": 1058
+    1  accepts what Go and Rust refuse (too many digits at index 48)
+         [" %\"%c3%bc!$@%f0%9f%98%80\";  a0-.=0708287674808089"]  ->  133, "value": [{"__type": "displaystring", "value": "ü!$@😀"}, | ref "too many digits at index 48", "id": 11133}
+
+== structured-headers, by cause
+ 5848  refuses: Error: Parse error: Expected a digit (N-N), whitespace or EOL at offse
+         [":/Q==:;  *b=@0;x9=42  "]  ->   "fail": "Error: Parse error: Expected a digit (0-9), whitesp | ref  "ser": ":/Q==:;*b=@0;x9=42", "value": [{"__type": "binary", 
+   25  different value
+         ["  @216414927204590"]  ->  9, "value": [[{"__type": "date", "value": null}, []]], "ser": | ref 9, "ser": "@216414927204590", "value": [[{"__type": "date", "
+
+== structured-field-values, by cause
+  269  refuses: Error: failed to parse XX as Item
+         [":mfDP+e6H:;  y.0.=@0; z=%\"\""]  ->  3, "fail": "Error: failed to parse \":mfDP+e6H:;  y.0.=@0; z= | ref 3, "ser": ":mfDP+e6H:;y.0.=@0;z=%\"\"", "value": [{"__type": 
+  144  different value
+         ["  @216414927204590"]  ->  9, "value": [[{"__type": "date", "value": null}, []]], "ser": | ref 9, "ser": "@216414927204590", "value": [[{"__type": "date", "
+  141  refuses: Error: failed to parse XX as Dict
+         ["  x*00=(  %\"\";c1_=zYcct7  );ca=9999999999 "]  ->  3, "fail": "Error: failed to parse \"  x*00=(  %\"\";c1_=zYcc | ref 3, "ser": "x*00=(%\"\";c1_=zYcct7);ca=9999999999", "value":
+  140  refuses: Error: failed to parse XX as List
+         ["  %\"\" "]  ->  0, "fail": "Error: failed to parse \"  %\"\" \" as List"} | ref 0, "ser": "%\"\"", "value": [[{"__type": "displaystring", "va
+   47  accepts what Go and Rust refuse (date must be an integer number of second)
+         ["  bT|;  ba=353999498610173;  bb=@772084875763.0"]  ->  3, "value": [{"__type": "token", "value": "bT|"}, [["ba", 353 | ref "date must be an integer number of seconds at index 32",
+   25  refuses: Error: failed to parse XXX as List
+         ["631642981679319;x11=%\"\";c900=\"\" "]  ->  2, "fail": "Error: failed to parse \"631642981679319;x11=%\"\ | ref 2, "ser": "631642981679319;x11=%\"\";c900=\"\"", "value": [[6
+   16  refuses: Error: failed to parse X%NX as List
+         ["AI ,%\"%41\";x_=0;  b900=?0"]  ->  1, "fail": "Error: failed to parse \"AI ,%\"%41\";x_=0;  b900 | ref 1, "ser": "AI, %\"A\";x_=0;b900=?0", "value": [[{"__type": "t
+   16  refuses: Error: failed to parse XNX as Item
+         [" %\"9\""]  ->  3, "fail": "Error: failed to parse \" %\"9\"\" as Item"} | ref 3, "ser": "%\"9\"", "value": [{"__type": "displaystring", "va
+   16  refuses: Error: failed to parse XXX as Item
+         [" %\"\";  y-2=%\"\";xc1=5"]  ->  57, "fail": "Error: failed to parse \" %\"\";  y-2=%\"\";xc1= | ref 57, "ser": "%\"\";y-2=%\"\";xc1=5", "value": [{"__type": "dis
+   16  accepts what Go and Rust refuse (invalid string character at index 4)
+         [" (\"|é$\";b*b=:nA==:; y=?0  ),A;  z9=@-62135596800,:CZA=:"  ->  22, "value": [[[["|é$", [["b*b", {"__type": "binary", "value" | ref "invalid string character at index 4", "id": 
+   13  accepts what Go and Rust refuse (invalid string character at index 3)
+         ["\"\\\\éc>\\\\\";a2=\"\\\\=a\"; b=512473483164884"]  ->  13, "value": ["\\éc>\\", [["a2", "\\=a"], ["b", 5124734831648 | ref "invalid string character at index 3", "id": 2413}
+   12  accepts what Go and Rust refuse (invalid string character at index 2)
+         [" \"é\\\"\"  "]  ->  07, "value": ["é\"", []], "ser": "\"é\\\"\""} | ref "invalid string character at index 2", "id": 2007}
+

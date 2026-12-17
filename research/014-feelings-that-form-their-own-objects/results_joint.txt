@@ -1,0 +1,12 @@
+014c: joint search of main settings, world A (new kinds appear); held-out seeds 10-39
+one-at-a-time results from forming.py for comparison: designed timers 16,155; designed worries 18,243;
+forming worries 14,542; forming timers 13,623
+
+designed timers    joint search: held-out 16,155   settings {'n': 80, 'base': 0.1}
+forming timers     joint search: held-out 13,623   settings {'T': 25, 'a': 0.25, 'n': 5, 'base': 0.15}
+designed worries   joint search: held-out 17,377   settings {'hl': 20, 'k': 0.03, 'base': 0.2}
+forming worries    joint search: held-out 13,786   settings {'T': 25, 'a': 0.06, 'hl': 80, 'k': 0.03, 'base': 0.15}
+
+widened beyond the grid edge (k down to 0.004, hl down to 5):
+designed worries   widened: held-out 17,113   settings {'hl': 20, 'k': 0.015, 'base': 0.2}
+forming worries    widened: held-out 13,694   settings {'T': 25, 'a': 0.06, 'hl': 40, 'k': 0.004, 'base': 0.15}

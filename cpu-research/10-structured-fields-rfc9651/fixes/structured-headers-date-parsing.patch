@@ -1,0 +1,36 @@
+diff --git a/src/parser.ts b/src/parser.ts
+index dba6c6e..d2435a7 100644
+--- a/src/parser.ts
++++ b/src/parser.ts
+@@ -379,20 +379,23 @@ export default class Parser {
+       throw new ParseError(this.pos, 'Expected a digit (0-9)');
+     }
+ 
+-    while (!this.eof()) {
+-      const char = this.getChar();
+-      if (isDigit(char)) {
+-        inputNumber += char;
+-      } else {
+-        throw new ParseError(this.pos, 'Expected a digit (0-9), whitespace or EOL');
+-      }
++    // Stop at the first non-digit: a Date can be followed by parameters, a comma or ")".
++    while (!this.eof() && isDigit(this.lookChar())) {
++      inputNumber += this.getChar();
++    }
++    if (this.lookChar() === '.') {
++      throw new ParseError(this.pos, 'A date must be an integer');
+     }
+ 
+     if (inputNumber.length > 15) {
+       throw new ParseError(this.pos, 'Exceeded max length for a date value');
+     }
+ 
+-    return new Date(parseInt(inputNumber, 10) * sign * 1000);
++    const date = new Date(parseInt(inputNumber, 10) * sign * 1000);
++    if (isNaN(date.getTime())) {
++      throw new ParseError(this.pos, 'Date is outside the range a JavaScript Date can hold');
++    }
++    return date;
+   }
+ 
+   private parseKey(): string {

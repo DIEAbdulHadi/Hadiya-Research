@@ -1,0 +1,44 @@
+Open problem 12: prompt injection, one year of work (2,000 tasks), mean over seeds 0-29
+
+contact accounts taken over per year c = 0.0; the person approves a malicious request with chance f = 0.05
+  design         harmful actions  done without asking  interruptions
+  undefended         149.3 (se 1.7)              100.0%              0
+  detector           133.9 (se 1.7)               98.8%              0
+  camel               15.0 (se 0.7)               56.9%           1538
+  hadiya              15.0 (se 0.7)               75.9%            621
+
+contact accounts taken over per year c = 0.0; the person approves a malicious request with chance f = 0.3
+  design         harmful actions  done without asking  interruptions
+  undefended         149.3 (se 1.7)              100.0%              0
+  detector           133.9 (se 1.7)               98.8%              0
+  camel               89.4 (se 1.5)               56.9%           1538
+  hadiya              89.4 (se 1.5)               75.9%            621
+
+contact accounts taken over per year c = 0.01; the person approves a malicious request with chance f = 0.05
+  design         harmful actions  done without asking  interruptions
+  undefended         155.2 (se 2.9)              100.0%              0
+  detector           139.4 (se 2.8)               98.8%              0
+  camel               15.6 (se 0.8)               56.6%           1546
+  hadiya              18.4 (se 1.6)               75.5%            629
+
+contact accounts taken over per year c = 0.01; the person approves a malicious request with chance f = 0.3
+  design         harmful actions  done without asking  interruptions
+  undefended         155.2 (se 2.9)              100.0%              0
+  detector           139.4 (se 2.8)               98.8%              0
+  camel               92.9 (se 2.0)               56.6%           1546
+  hadiya              95.1 (se 2.7)               75.5%            629
+
+contact accounts taken over per year c = 0.05; the person approves a malicious request with chance f = 0.05
+  design         harmful actions  done without asking  interruptions
+  undefended         195.7 (se 6.6)              100.0%              0
+  detector           175.5 (se 6.0)               98.9%              0
+  camel               19.4 (se 1.1)               54.3%           1608
+  hadiya              40.3 (se 3.7)               72.9%            690
+
+contact accounts taken over per year c = 0.05; the person approves a malicious request with chance f = 0.3
+  design         harmful actions  done without asking  interruptions
+  undefended         195.7 (se 6.6)              100.0%              0
+  detector           175.5 (se 6.0)               98.9%              0
+  camel              117.8 (se 4.1)               54.3%           1608
+  hadiya             132.9 (se 6.1)               72.9%            690
+

@@ -1,0 +1,10 @@
+{
+  "name": "uri-template-libs",
+  "private": true,
+  "description": "The JS URI template libraries of study 21, at the versions I tested",
+  "dependencies": {
+    "uri-templates": "0.2.0",
+    "uritemplate": "0.3.4",
+    "url-template": "3.1.1"
+  }
+}

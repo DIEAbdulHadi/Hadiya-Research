@@ -1,0 +1,5 @@
+{
+  "name": "svdec",
+  "private": true,
+  "dependencies": { "semver": "7.8.6" }
+}

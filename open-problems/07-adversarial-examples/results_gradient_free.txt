@@ -1,0 +1,15 @@
+Open problem 7b: gradient-free check (square-style random search, 1,000 queries; eps 0.1; seeds 0-4)
+harm = wrong answers given (share of test digits)
+
+  seed 0 done
+  seed 1 done
+  seed 2 done
+  seed 3 done
+  seed 4 done
+
+defence                                      PGD   search  worst of both
+adversarial training (Madry et al.)        0.255    0.244          0.261
+3 same-family + rehearsal + refusal        0.184    0.188          0.195
+Hadiya: family + rehearsal + refusal       0.130    0.137          0.139
+worst-case harm, 3 same-family + rehearsal + refusal minus adversarial training: -0.066 (se 0.007)
+worst-case harm, Hadiya: family + rehearsal + refusal minus adversarial training: -0.122 (se 0.008)

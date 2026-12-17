@@ -1,0 +1,17 @@
+folders with at least one scored event: 3463
+needed file was the lifetime most-used file (stable need): 22052 events
+  arr_c0.582_tau90     recall@1 0.7187
+  arr_c0.200_tau180    recall@1 0.7254
+  actr_d0.5            recall@1 0.8442
+  actr_d0.7            recall@1 0.7839
+  actr_d0.8            recall@1 0.7572
+  newest               recall@1 0.5421
+  decayed_count_tau7   recall@1 0.6307
+needed file was not the lifetime most-used file (need had moved): 57674 events
+  arr_c0.582_tau90     recall@1 0.1753
+  arr_c0.200_tau180    recall@1 0.1762
+  actr_d0.5            recall@1 0.1318
+  actr_d0.7            recall@1 0.1695
+  actr_d0.8            recall@1 0.1805
+  newest               recall@1 0.2076
+  decayed_count_tau7   recall@1 0.1928

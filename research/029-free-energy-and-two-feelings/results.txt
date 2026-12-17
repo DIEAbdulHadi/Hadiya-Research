@@ -1,0 +1,21 @@
+029: two feelings for precision (tuned on seeds 0-9 by mean squared error; scored on 10-39)
+sanity: in calm, clear spells mean(d_t*d_(t-1)) = -0.232 (theory: -r = -0.25)
+
+worker                         squared error       vs fixed filter  surprise   settings
+fixed rate                            0.8128   +0.0019 (se 0.0009)       nan   {'a': 0.4}
+fixed filter (tuned)                  0.8109                           2.122   {'q': 1, 'r': 4}
+one feeling (surprise)                1.1825   +0.3716 (se 0.0220)     2.061   {'r': 2, 'h': 160}
+two feelings, by counting             0.9459   +0.1350 (se 0.0467)     2.068   {'h': 600}
+two feelings, as beliefs              0.6639   -0.1469 (se 0.0075)     1.797   {'hz': 0.0025}
+knows the truth (ceiling)             0.4892   -0.3217 (se 0.0115)     1.734   {}
+
+If her memory of the kinds of spells is off (levels pulled toward each other), same tuned hz:
+  levels off by 2x: squared error 0.8072   vs fixed filter -0.0036 (se 0.0067)   surprise 1.904
+  levels off by 4x: squared error 0.8271   vs fixed filter +0.0163 (se 0.0030)   surprise 2.212
+
+Squared error by spell (held-out seeds), where each spell type is at least 20 steps in:
+  fixed filter (tuned)        calm/clear 0.067  calm/foggy 0.970  turbulent/clear 0.659  turbulent/foggy 1.573
+  one feeling (surprise)      calm/clear 0.222  calm/foggy 1.341  turbulent/clear 1.202  turbulent/foggy 1.908
+  two feelings, by counting   calm/clear 0.103  calm/foggy 1.029  turbulent/clear 0.803  turbulent/foggy 1.764
+  two feelings, as beliefs    calm/clear 0.050  calm/foggy 0.555  turbulent/clear 0.271  turbulent/foggy 1.662
+  knows the truth (ceiling)   calm/clear 0.046  calm/foggy 0.188  turbulent/clear 0.206  turbulent/foggy 1.573

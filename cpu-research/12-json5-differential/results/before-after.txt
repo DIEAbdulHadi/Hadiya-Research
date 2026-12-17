@@ -1,0 +1,2 @@
+json-five: 4562 documents changed: 108 away from the majority, 159 no clear majority, 4295 to the majority
+108 of the moves away are documents with a lone escaped surrogate (\udc00 and similar): json-five now gives the same value as json5 (JavaScript, the reference implementation) and dpranke's json5, while pyjson5 rejects lone surrogates with a clear error and the Go and Rust parsers cannot hold them in a string.

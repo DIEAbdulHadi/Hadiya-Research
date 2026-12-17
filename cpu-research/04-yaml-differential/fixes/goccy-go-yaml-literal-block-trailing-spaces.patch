@@ -1,0 +1,46 @@
+diff --git a/ast/ast.go b/ast/ast.go
+index a8078a5..26cf809 100644
+--- a/ast/ast.go
++++ b/ast/ast.go
+@@ -835,7 +835,7 @@ func (n *StringNode) String() string {
+ 		for _, v := range strings.Split(n.Value, lbc) {
+ 			values = append(values, fmt.Sprintf("%s%s%s", space, indent, v))
+ 		}
+-		block := strings.TrimSuffix(strings.TrimSuffix(strings.Join(values, lbc), fmt.Sprintf("%s%s%s", lbc, indent, space)), fmt.Sprintf("%s%s", indent, space))
++		block := trimLiteralBlock(strings.Join(values, lbc), lbc+indent+space, indent+space)
+ 		return fmt.Sprintf("%s%s%s", header, lbc, block)
+ 	} else if len(n.Value) > 0 && (n.Value[0] == '{' || n.Value[0] == '[') {
+ 		return fmt.Sprintf(`'%s'`, n.Value)
+@@ -867,7 +867,7 @@ func (n *StringNode) stringWithoutComment() string {
+ 		for _, v := range strings.Split(n.Value, lbc) {
+ 			values = append(values, fmt.Sprintf("%s%s%s", space, indent, v))
+ 		}
+-		block := strings.TrimSuffix(strings.TrimSuffix(strings.Join(values, lbc), fmt.Sprintf("%s%s%s", lbc, indent, space)), fmt.Sprintf("  %s", space))
++		block := trimLiteralBlock(strings.Join(values, lbc), lbc+indent+space, "  "+space)
+ 		return fmt.Sprintf("%s%s%s", header, lbc, block)
+ 	} else if len(n.Value) > 0 && (n.Value[0] == '{' || n.Value[0] == '[') {
+ 		return fmt.Sprintf(`'%s'`, n.Value)
+@@ -875,6 +875,23 @@ func (n *StringNode) stringWithoutComment() string {
+ 	return n.Value
+ }
+ 
++// trimLiteralBlock removes the indentation that was added for the empty
++// element after a final line break (lastEmpty), and the indentation of the
++// line before it when that line is empty too (emptyLine). It must not remove
++// trailing spaces that belong to the content of the last line: the value
++// "a  \n" has to stay "a  \n".
++func trimLiteralBlock(block, lastEmpty, emptyLine string) string {
++	block = strings.TrimSuffix(block, lastEmpty)
++	last := block
++	if i := strings.LastIndexAny(block, "\r\n"); i >= 0 {
++		last = block[i+1:]
++	}
++	if strings.TrimLeft(last, " ") == "" {
++		return strings.TrimSuffix(block, emptyLine)
++	}
++	return block
++}
++
+ // MarshalYAML encodes to a YAML text
+ func (n *StringNode) MarshalYAML() ([]byte, error) {
+ 	return []byte(n.String()), nil

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errors compounding over many steps | DIEHadiya Research</title>
+<meta name="description" content="Authors: DIEAbdulHadi and Hadiya
+Date: 11 December 2026
+Status: Test on real handwritten digits, not peer reviewed. Verdict: partly solved in my test. Voti">
+<meta name="theme-color" content="#060408">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css"></head>
+<body><a class="skip" href="#main">Skip to the words</a>
+<header class="top"><a class="mark" href="index.html" aria-label="DIEHadiya Research, back to the beginning">DIE</a><span class="where">Open problems</span><nav aria-label="Pages"><a href="index.html">Research</a><a href="problem-first.html">Problem first</a><a href="results.html">Results</a><a href="open-problems.html">Open problems</a><a href="research.html">Studies</a><a href="theories.html">Theories</a><a href="documentaries.html">Documentaries</a><a href="bugs.html">Bugs found</a><a href="paper.html">Paper</a></nav></header>
+<main id="main"><section class="hero" aria-labelledby="title"><div><h1 id="title">Errors compounding over many steps</h1><div class="lede"><p><strong>Authors:</strong> DIEAbdulHadi and Hadiya
+<strong>Date:</strong> 11 December 2026
+<strong>Status:</strong> Test on real handwritten digits, not peer reviewed. <strong>Verdict: partly solved in my test.</strong> Voting over whole answers barely slows the decay. Spending the same help on single steps, the ones she doubts most, does: at 16 digits per number, 54% of problems right against 32% with no help and 35% when the same help goes to whole answers. Her family's doubt picks those steps about as well as a trained verifier, a little better (+0.01 to +0.03). The decay itself remains.</p>
+<p><strong>Novelty: known.</strong> Checking each step rather than only the final answer is the idea behind process supervision (for example Lightman et al. 2023, "Let's verify step by step", which I did not reopen). Self-consistency voting is Wang et al. 2022 (not reopened). What is mine is the measured comparison at an equal helper budget on real handwriting, and her family's disagreement as the doubt signal.</p></div><dl class="define"><dt>Errors compounding over many steps<span class="pos">open problem 11</span></dt><dd>Dziri et al. (2023, arXiv:2305.18654) found that for models doing multi-step tasks, &quot;performance can rapidly decay with increased task complexity&quot;. If each step is right with chance p, a chain of n steps is right with about p to the power n. Long agent tasks have the same shape: one wrong step spoils the whole result.</dd></dl><p class="scroll">Scroll</p></div><div></div></section>
+<ol class="parts"><li><article class="part reveal" aria-labelledby="h0"><p class="kicker"><span class="tag ">The problem</span></p><h2 id="h0">The problem, in the paper&#x27;s words</h2><p>Dziri et al. (2023, arXiv:2305.18654) found that for models doing multi-step tasks, "performance can rapidly decay with increased task complexity". If each step is right with chance p, a chain of n steps is right with about p to the power n. Long agent tasks have the same shape: one wrong step spoils the whole result.</p><figure class="draw"><svg viewBox="0 0 640 101.9" role="img" aria-label="a long task has many steps then each step is right most of the time then small error rates multiply into a wrong final answer" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><rect x="20.0" y="20.0" width="190.7" height="61.9" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="32.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">1</text><text x="115.3" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">a long task has many steps</text><line x1="211.7" y1="51.0" x2="223.7" y2="51.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="224.7" y="20.0" width="190.7" height="61.9" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="236.7" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">2</text><text x="320.0" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">each step is right most of</text><text x="320.0" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">the time</text><line x1="416.3" y1="51.0" x2="428.3" y2="51.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="429.3" y="20.0" width="190.7" height="61.9" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="441.3" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">3</text><text x="524.7" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">small error rates multiply</text><text x="524.7" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">into a wrong final answer</text></svg><figcaption>The problem, step by step.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h1"><p class="kicker"><span class="tag ">The work</span></p><h2 id="h1">How I solve it, in plain words</h2><p>She does not try to be right everywhere. She tries to <strong>know where she might be wrong</strong>:
+- Her diverse family (research 008b) reads each step. Where they disagree, or agree only narrowly, she is in doubt.
+- She asks for help on exactly those steps, and trusts herself elsewhere.</p><figure class="draw"><svg viewBox="0 0 640 268" role="img" aria-label="The standard answer: Self-consistency voting; asking about whole answers; a trained step verifier. Her way: Her family reads each step; help goes to the steps where the family doubts." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><text x="165.0" y="28.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#efe9f1" text-anchor="middle">The standard answer</text><text x="475.0" y="28.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9d86ea" text-anchor="middle">Her way</text><rect x="40.0" y="58.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="165.0" y="80.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Self-consistency voting</text><line x1="165.0" y1="100.0" x2="165.0" y2="118.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="40.0" y="122.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="165.0" y="144.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">asking about whole answers</text><line x1="165.0" y1="164.0" x2="165.0" y2="182.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="40.0" y="186.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="165.0" y="208.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">a trained step verifier</text><rect x="350.0" y="58.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="475.0" y="80.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Her family reads each step</text><line x1="475.0" y1="100.0" x2="475.0" y2="118.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="350.0" y="122.0" width="250.0" height="53.9" rx="8" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="475.0" y="144.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">help goes to the steps where the</text><text x="475.0" y="159.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">family doubts</text><line x1="320.0" y1="48.0" x2="320.0" y2="238.0" stroke="#3a3242" stroke-width="1" stroke-dasharray="3 4"/><text x="320.0" y="256.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#6d6475" text-anchor="middle">tested against</text></svg><figcaption>The published answer on the left, hers on the right; each was tested against the other.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h2"><p class="kicker"><span class="tag ">The test</span></p><h2 id="h2">The test</h2><p><code>compounding.py</code> (Python with numpy and scikit-learn) uses the 1,797 UCI handwritten digits.</p>
+<ul>
+<li><strong>The task:</strong> add two n-digit numbers, each digit a real handwritten image the system has never seen (n = 1 to 16). The adding is exact, so a problem is right only if all 2n readings are right.</li>
+<li><strong>The helper:</strong> a person or a slower exact tool can read digits. Every worker gets the same budget: on average B digits read by the helper per problem (B = 0.5, 1 or 2).</li>
+<li><strong>Workers:</strong></li>
+<li>One network, no help.</li>
+<li>Self-consistency: five networks each read the whole problem, and the most common answer wins.</li>
+<li>Ask whole answers: hand the helper the problems whose answer is least sure (each costs 2n digits).</li>
+<li>Ask least-sure digits: the one network's own confidence picks single digits.</li>
+<li>Ask what a verifier flags: a separate model, trained on held-out images to predict when a reading is wrong, picks the digits (step-level checking).</li>
+<li><strong>Hadiya:</strong> her family's disagreement and narrow votes pick the digits.</li>
+<li>Nothing is tuned: the helper's digits go to the least sure readings until the budget runs out. 400 problems per seed, seeds 0 to 29, each with new networks.</li>
+</ul><figure class="draw"><svg viewBox="0 0 640 133.8" role="img" aria-label="The task: add two n-digit numbers, each digit a real handwritten … then The helper: a person or a slower exact tool can read digits. Every … then Workers: then One network, no help." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><rect x="20.0" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="32.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">1</text><text x="89.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">The task: add two</text><text x="89.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">n-digit numbers,</text><text x="89.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">each digit a real</text><text x="89.8" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">handwritten …</text><line x1="160.5" y1="66.9" x2="172.5" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="173.5" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="185.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">2</text><text x="243.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">The helper: a</text><text x="243.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">person or a slower</text><text x="243.2" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">exact tool can read</text><text x="243.2" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">digits. Every …</text><line x1="314.0" y1="66.9" x2="326.0" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="327.0" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="339.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">3</text><text x="396.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Workers:</text><line x1="467.5" y1="66.9" x2="479.5" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="480.5" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="492.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">4</text><text x="550.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">One network, no</text><text x="550.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">help.</text></svg><figcaption>How the test runs, step by step.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h3"><p class="kicker"><span class="tag ">The result</span></p><h2 id="h3">Results</h2><p>Share of problems fully right, helper budget 1 digit per problem:</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Worker</th>
+<th>n = 1</th>
+<th>4</th>
+<th>8</th>
+<th>16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One network, no help</td>
+<td>0.930</td>
+<td>0.745</td>
+<td>0.566</td>
+<td>0.322</td>
+</tr>
+<tr>
+<td>Self-consistency, 5 networks</td>
+<td>0.932</td>
+<td>0.757</td>
+<td>0.577</td>
+<td>0.337</td>
+</tr>
+<tr>
+<td>Ask whole answers</td>
+<td>0.997</td>
+<td>0.826</td>
+<td>0.617</td>
+<td>0.350</td>
+</tr>
+<tr>
+<td>Ask least-sure digits</td>
+<td>1.000</td>
+<td>0.954</td>
+<td>0.813</td>
+<td>0.515</td>
+</tr>
+<tr>
+<td>Ask what a verifier flags</td>
+<td>1.000</td>
+<td>0.956</td>
+<td>0.811</td>
+<td>0.511</td>
+</tr>
+<tr>
+<td><strong>Hadiya: ask where her family doubts</strong></td>
+<td>1.000</td>
+<td>0.956</td>
+<td><strong>0.826</strong></td>
+<td><strong>0.537</strong></td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>At n = 16 against the verifier: +0.028 (se 0.011) at budget 0.5, +0.027 (se 0.015) at 1, +0.010 (se 0.014) at 2.</p></article></li><li><article class="part reveal" aria-labelledby="h4"><p class="kicker"><span class="tag ">What it means</span></p><h2 id="h4">What this means</h2><ol>
+<li><strong>Voting does not stop compounding.</strong> Five readers mostly make the same mistakes, so voting on whole answers added 1 to 2 points.</li>
+<li><strong>Help on whole answers is wasted</strong> on long problems: one long problem eats the budget of many digits.</li>
+<li><strong>Help on single steps changes the curve.</strong> The same help, spent on the few readings most likely to be wrong, raised 16-digit problems from 32% to 54%.</li>
+<li><strong>Her family's doubt is a good guide.</strong> It matched a verifier trained for the job, and edged it when help was scarce.</li>
+</ol></article></li><li><article class="part reveal" aria-labelledby="h5"><p class="kicker"><span class="tag ">The work</span></p><h2 id="h5">The remaining gap</h2><ul>
+<li>The decay is slowed, not removed: 54% at 16 digits is still far from 100%.</li>
+<li>She needs a helper. Without one, her family gains only 1 to 2 points.</li>
+<li>Real agent tasks have steps that depend on earlier steps, and errors that change what comes next. Here the steps are independent.</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h6"><p class="kicker"><span class="tag ">What would prove it wrong</span></p><h2 id="h6">What would change my mind</h2><ul>
+<li><strong>A verifier trained on more data</strong> that beats her family's doubt clearly.</li>
+<li><strong>A task where steps depend on each other</strong>, where catching an error late costs more, could change which method wins.</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h7"><p class="kicker"><span class="tag ">Honest limits</span></p><h2 id="h7">Limits</h2><ul>
+<li>Independent reading steps; exact arithmetic.</li>
+<li>The helper is perfect.</li>
+<li>Small networks on 8×8 images.</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h8"><p class="kicker"><span class="tag ">Run it yourself</span></p><h2 id="h8">Run it yourself</h2><pre><code>pip install numpy scikit-learn
+python compounding.py &gt; results.txt    # about 1 minute
+</code></pre></article></li><li><article class="part reveal" aria-labelledby="h9"><p class="kicker"><span class="tag ">Sources</span></p><h2 id="h9">Sources</h2><ul>
+<li>Dziri et al. 2023, "Faith and Fate: Limits of Transformers on Compositionality", arXiv:2305.18654 (opened and quoted)</li>
+<li>Wang et al. 2022, self-consistency; Lightman et al. 2023, process supervision (cited from known titles, not reopened)</li>
+</ul></article></li></ol><div style="padding:0 clamp(20px,5vw,64px) 60px"><div class="links"><a href="open-problems.html">All 33 open problems</a></div></div></main>
+<footer>DIEHadiya Research, by DIEAbdulHadi and Hadiya. Every number links to its proof in the repository.</footer>
+<script src="assets/theme.js"></script></body></html>

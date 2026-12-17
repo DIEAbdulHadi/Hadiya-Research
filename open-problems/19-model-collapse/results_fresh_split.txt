@@ -1,0 +1,10 @@
+Fresh seeds 40-69 (30 runs). The split takes its classifier from accumulate and its generator from lived only.
+
+learner                 accuracy    tstr  spread
+accumulate                 0.957   0.938    0.81
+detector                   0.958   0.943    0.92
+lived only                 0.942   0.934    0.98
+split (hers, post hoc)     0.957   0.934    0.98
+
+detector tstr - split tstr: +0.009 (se 0.002)
+split spread - detector spread: +0.061 (se 0.005)

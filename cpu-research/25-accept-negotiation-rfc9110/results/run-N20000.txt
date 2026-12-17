@@ -1,0 +1,10 @@
+
+added 6 packages in 584ms
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: ./cpu-research/25-accept-negotiation-rfc9110/work/venv/bin/python3 -m pip install --upgrade pip
+== Agreement with the RFC 9110 reference (right / scored)
+library                 all      valid-q    unambiguous
+negotiator      19602/20000  16446/16615    15727/15727
+webob           17436/20000  16615/16615    15727/15727
+werkzeug        19068/20000  16185/16615    15727/15727

@@ -1,0 +1,121 @@
+diff --git a/src/scanners.re b/src/scanners.re
+index ca315e1..30ffed5 100644
+--- a/src/scanners.re
++++ b/src/scanners.re
+@@ -44,7 +44,7 @@
+ 
+     processinginstruction = ([^?>\xff]+ | [?][^>\xff] | [>])+;
+ 
+-    declaration = [A-Z]+ spacechar+ [^>\xff]*;
++    declaration = [A-Za-z] [^>\xff]*;
+ 
+     cdata = "CDATA[" ([^\]\xff]+ | "]" [^\]\xff] | "]]" [^>\xff])*;
+ 
+diff --git a/src/scanners.rs b/src/scanners.rs
+index 43f3e0e..ddcca11 100644
+--- a/src/scanners.rs
++++ b/src/scanners.rs
+@@ -14401,8 +14401,8 @@ pub fn html_declaration(s: &str) -> Option<usize> {
+                     };
+                     cursor += 1;
+                     match yych {
+-                        0x41..=0x5A => {
+-                            yystate = 3;
++                        0x41..=0x5A | 0x61..=0x7A => {
++                            yystate = 2;
+                             continue 'yyl;
+                         }
+                         _ => {
+@@ -14412,39 +14412,9 @@ pub fn html_declaration(s: &str) -> Option<usize> {
+                     }
+                 }
+                 1 => {
+-                    yystate = 2;
+-                    continue 'yyl;
+-                }
+-                2 => {
+                     return None;
+                 }
+-                3 => {
+-                    marker = cursor;
+-                    yych = unsafe {
+-                        if cursor < len {
+-                            *s.as_bytes().get_unchecked(cursor)
+-                        } else {
+-                            255
+-                        }
+-                    };
+-                    match yych {
+-                        0x09..=0x0D | 0x20 => {
+-                            cursor += 1;
+-                            yystate = 4;
+-                            continue 'yyl;
+-                        }
+-                        0x41..=0x5A => {
+-                            cursor += 1;
+-                            yystate = 6;
+-                            continue 'yyl;
+-                        }
+-                        _ => {
+-                            yystate = 2;
+-                            continue 'yyl;
+-                        }
+-                    }
+-                }
+-                4 => {
++                2 => {
+                     yych = unsafe {
+                         if cursor < len {
+                             *s.as_bytes().get_unchecked(cursor)
+@@ -14455,48 +14425,18 @@ pub fn html_declaration(s: &str) -> Option<usize> {
+                     match yych {
+                         0x00..=0x3D | 0x3F..=0xFE => {
+                             cursor += 1;
+-                            yystate = 4;
++                            yystate = 2;
+                             continue 'yyl;
+                         }
+                         _ => {
+-                            yystate = 5;
++                            yystate = 3;
+                             continue 'yyl;
+                         }
+                     }
+                 }
+-                5 => {
++                3 => {
+                     return Some(cursor);
+                 }
+-                6 => {
+-                    yych = unsafe {
+-                        if cursor < len {
+-                            *s.as_bytes().get_unchecked(cursor)
+-                        } else {
+-                            255
+-                        }
+-                    };
+-                    match yych {
+-                        0x09..=0x0D | 0x20 => {
+-                            cursor += 1;
+-                            yystate = 4;
+-                            continue 'yyl;
+-                        }
+-                        0x41..=0x5A => {
+-                            cursor += 1;
+-                            yystate = 6;
+-                            continue 'yyl;
+-                        }
+-                        _ => {
+-                            yystate = 7;
+-                            continue 'yyl;
+-                        }
+-                    }
+-                }
+-                7 => {
+-                    cursor = marker;
+-                    yystate = 2;
+-                    continue 'yyl;
+-                }
+                 _ => panic!("internal lexer error"),
+             }
+         }

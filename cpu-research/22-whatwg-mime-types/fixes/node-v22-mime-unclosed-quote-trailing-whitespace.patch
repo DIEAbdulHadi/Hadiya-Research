@@ -1,0 +1,42 @@
+diff -ruN a/lib/internal/mime.js b/lib/internal/mime.js
+--- a/lib/internal/mime.js	2026-12-16 10:16:04.520528243 +0000
++++ b/lib/internal/mime.js	2026-12-16 10:16:04.522169805 +0000
+@@ -263,9 +263,11 @@
+         //   use $1 to see if we terminated on unmatched '\'
+         //   use $2 to see if we terminated on a matching '"'
+         //   so we can skip the last char in either case
++        // Stop at endOfSource: the input's trailing HTTP whitespace was
++        // removed, so it must not end up in an unterminated quoted value.
+         const insideMatch = RegExpPrototypeExec(
+           QUOTED_VALUE_PATTERN,
+-          StringPrototypeSlice(str, position));
++          StringPrototypeSlice(str, position, endOfSource));
+         position += insideMatch[0].length;
+         // Skip including last character if an unmatched '\' or '"' during
+         // unescape
+diff -ruN a/test/parallel/test-mime-trailing-whitespace.js b/test/parallel/test-mime-trailing-whitespace.js
+--- a/test/parallel/test-mime-trailing-whitespace.js	1970-01-01 00:00:00.000000000 +0000
++++ b/test/parallel/test-mime-trailing-whitespace.js	2026-12-16 10:16:04.523837179 +0000
+@@ -0,0 +1,22 @@
++'use strict';
++
++require('../common');
++const assert = require('assert');
++const { MIMEType } = require('util');
++
++// The MIME Sniffing Standard removes leading and trailing HTTP whitespace from
++// the input before parsing, so it must not end up inside a quoted parameter
++// value that is still open at the end of the input.
++const cases = [
++  ['a/b;x="y  ', 'a/b;x=y'],
++  ['a/b;x="y \t', 'a/b;x=y'],
++  ['a/b;x="y\n', 'a/b;x=y'],
++  ['a/b;x="y\r\n', 'a/b;x=y'],
++  ['a/b;x="y z ', 'a/b;x="y z"'],
++  ['a/b;x="\\y  ', 'a/b;x=y'],
++  ['a/b;x="  ', 'a/b;x=""'],
++  ['a/b;x=";y\n', 'a/b;x=";y"'],
++];
++for (const [input, output] of cases) {
++  assert.strictEqual(`${new MIMEType(input)}`, output, JSON.stringify(input));
++}

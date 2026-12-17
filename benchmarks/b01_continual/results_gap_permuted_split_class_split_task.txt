@@ -1,0 +1,6 @@
+permuted hadiya2  chose {"sleep": 0, "anchor": 100}      validation 0.9592  test 0.9518 (SD 0.0020, 95% CI 0.9493-0.9543)
+permuted er_ewc   chose {"anchor": 100}                  validation 0.9565  test 0.9504 (SD 0.0013, 95% CI 0.9488-0.9520)
+split_class hadiya2  chose {"sleep": 200, "anchor": 0}      validation 0.9167  test 0.8935 (SD 0.0043, 95% CI 0.8881-0.8989)
+split_class er_ewc   chose {"anchor": 100}                  validation 0.8835  test 0.8659 (SD 0.0054, 95% CI 0.8593-0.8726)
+split_task hadiya2  chose {"sleep": 200, "anchor": 1000}   validation 0.9952  test 0.9948 (SD 0.0009, 95% CI 0.9937-0.9959)
+split_task er_ewc   chose {"anchor": 10}                   validation 0.9946  test 0.9949 (SD 0.0004, 95% CI 0.9943-0.9954)

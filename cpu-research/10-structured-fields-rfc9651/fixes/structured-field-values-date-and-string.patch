@@ -1,0 +1,33 @@
+diff --git a/index.js b/index.js
+index f911812..4584996 100644
+--- a/index.js
++++ b/index.js
+@@ -1568,7 +1568,7 @@ export function parseString(input_string) {
+         value: output_string,
+         input_string: input_string.substring(++i)
+       }
+-    } else if (/[\x00-\x1f\x7f]+/.test(input_string[i])) {
++    } else if (/[^\x20-\x7e]/.test(input_string[i])) {
+       throw new Error(err`failed to parse "${input_string}" as String`)
+     } else {
+       output_string += input_string[i]
+@@ -1780,12 +1780,17 @@ export function parseDate(input_string) {
+ 
+   // 3.  Let output_date be the result of running Parsing an Integer or Decimal (Section 4.2.4) with input_string.
+   const output_date = parseIntegerOrDecimal(input_string.substring(i))
+-  if (Number.isInteger(output_date.value) === false) {
++  const consumed = input_string.substring(i, input_string.length - output_date.input_string.length)
++  if (Number.isInteger(output_date.value) === false || consumed.includes(`.`)) {
+     // 4.  If output_date is a Decimal, fail parsing.
+     throw new Error(err`failed to parse "${input_string}" as Date`)
+   }
++  const date = new Date(output_date.value * 1000)
++  if (Number.isNaN(date.getTime())) {
++    throw new Error(err`failed to parse "${input_string}" as Date`)
++  }
+   return {
+-    value: new Date(output_date.value * 1000),
++    value: date,
+     input_string: output_date.input_string
+   }
+ }

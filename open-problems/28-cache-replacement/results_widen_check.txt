@@ -1,0 +1,3 @@
+28, her memory widened; best on seeds 0-4: {'H': 100000, 'adm': 1.0}
+  zipf 1%: 0.443  zipf 5%: 0.586  shift 1%: 0.328  shift 5%: 0.474  scan 1%: 0.291  scan 5%: 0.375  loop 1%: 0.609  loop 5%: 0.603
+  mean over all traces and sizes: 0.464

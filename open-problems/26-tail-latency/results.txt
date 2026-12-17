@@ -1,0 +1,18 @@
+26: tail latency across 10 replicas with slow spells (ms; tuned on seeds 0-9 for the 99.9th percentile, scored on 10-39)
+
+rule         p99   p99.9   mean  extra work   settings
+random    293.37  410.67  24.31        0.0%   {}
+two        14.02   39.33   1.92        0.0%   {}
+least2     28.53   72.35   2.40        0.0%   {}
+c3         63.25  141.86  10.64        0.0%   {}
+peak       20.02   71.68   2.44        0.0%   {'tau': 2}
+hedge     359.15  494.11  72.18       21.3%   {'d': 80}
+hadiya     26.72   60.96   3.36        1.0%   {'h': 1280, 'k': 3, 'm': 2}
+  hadiya - two   p99    +12.69 ms (se 2.59)
+  hadiya - two   p99.9  +21.63 ms (se 4.69)
+  hadiya - least2 p99    -1.81 ms (se 2.81)
+  hadiya - least2 p99.9  -11.39 ms (se 2.43)
+  hadiya - peak  p99    +6.69 ms (se 2.60)
+  hadiya - peak  p99.9  -10.72 ms (se 2.93)
+  hadiya - c3    p99    -36.54 ms (se 10.60)
+  hadiya - c3    p99.9  -80.90 ms (se 18.52)

@@ -1,0 +1,12 @@
+[package]
+name = "cbordec"
+version = "0.1.0"
+edition = "2021"
+
+# The same decoder as ../rust, built against the git checkouts in ../src (ciborium main, and minicbor with or
+# without my patch).
+[dependencies]
+ciborium = { path = "../src/ciborium/ciborium" }
+minicbor = { path = "../src/minicbor/minicbor", features = ["std", "half"] }
+serde_json = "1"
+hex = "0.4"

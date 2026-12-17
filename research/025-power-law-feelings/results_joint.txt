@@ -1,0 +1,3 @@
+025b: joint search of t0, nu and k for the power-law feeling (link settings from power_law.py)
+one timescale: best on training 13457 with {'base': 0.15, 'T': 50, 'a': 0.5, 't0': 80, 'nu': 2, 'k': 0.03}; held-out mean cost 13861
+many timescales: best on training 12174 with {'base': 0.15, 'T': 10, 'a': 0.25, 't0': 80, 'nu': 2, 'k': 0.03}; held-out mean cost 13235

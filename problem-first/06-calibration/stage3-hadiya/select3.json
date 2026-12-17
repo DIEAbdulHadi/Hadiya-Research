@@ -1,0 +1,18 @@
+{
+ "one": {
+  "val_all_angles_ece": {
+   "ats_shift": 14.413571424344278,
+   "odd_shift": 10.563934078948336,
+   "both_shift": 10.368757442556754
+  },
+  "chosen": "both_shift"
+ },
+ "ens": {
+  "val_all_angles_ece": {
+   "ats_shift": 14.26487620830483,
+   "odd_shift": 11.064378027485088,
+   "both_shift": 10.82113931447256
+  },
+  "chosen": "both_shift"
+ }
+}

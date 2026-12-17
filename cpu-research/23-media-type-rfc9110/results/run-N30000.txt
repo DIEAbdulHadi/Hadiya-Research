@@ -1,0 +1,87 @@
+
+added 3 packages in 413ms
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: ./cpu-research/23-media-type-rfc9110/work/venv/bin/python3 -m pip install --upgrade pip
+== Scores (valid cases with a repeated name or an RFC 2231 "*" name are not scored)
+library             valid right   wrong  refused | invalid accepted  refused
+content-type-3            20223       0        0 |             6362        0
+content-type-1             6695       0    13528 |               74     6288
+media-typer-0.3            1885       9    18329 |               29     6333
+go-mime                   12714    5732     1777 |              828     5534
+rust-mime                   834     223    19166 |                3     6359
+rust-mediatype             5419       0    14804 |               49     6313
+email-message             10482    9741        0 |             5848      514
+email-policy              17536       0     2687 |             1167     5195
+werkzeug                  20223       0        0 |             6088      274
+django                    13764    6459        0 |             6052      310
+requests                  12298    7925        0 |             6088      274
+
+== What each difference is
+== go-mime
+   5732  backslash kept unless before a tspecial (MSIE paths; Go, Django)
+   1777  refuses an empty parameter (";;" or a trailing ";", allowed since RFC 9110)
+
+== rust-mime
+  12066  refuses a tab (OWS)
+   4658  refuses an empty parameter (";;" or a trailing ";", allowed since RFC 9110)
+   2027  refuses leading or trailing whitespace
+    377  refuses whitespace before ";"
+    157  backslash kept unless before a tspecial (MSIE paths; Go, Django)
+     51  OTHER wrong
+     19  OTHER refused
+     16  refuses a type or subtype not starting with a letter or digit (RFC 6838 names)
+     15  quoted pairs not unescaped
+      3  refuses obs-text (0x80-0xFF) in a value
+
+== rust-mediatype
+   9021  refuses a tab (OWS)
+   3861  refuses an empty parameter (";;" or a trailing ";", allowed since RFC 9110)
+   1564  refuses leading or trailing whitespace
+    144  refuses a type or subtype not starting with a letter or digit (RFC 6838 names)
+    129  refuses whitespace before ";"
+     79  OTHER refused
+      6  refuses obs-text (0x80-0xFF) in a value
+
+== content-type-1
+   8759  refuses a tab (OWS)
+   4769  refuses an empty parameter (";;" or a trailing ";", allowed since RFC 9110)
+
+== media-typer-0.3
+  12066  refuses a tab (OWS)
+   4781  refuses an empty parameter (";;" or a trailing ";", allowed since RFC 9110)
+    929  refuses leading or trailing whitespace
+    225  refuses a type or subtype not starting with a letter or digit (RFC 6838 names)
+    187  refuses whitespace before ";"
+    132  OTHER refused
+      9  refuses obs-text (0x80-0xFF) in a value
+      9  type or subtype differs
+
+== email-policy
+   1895  refuses an empty parameter (";;" or a trailing ";", allowed since RFC 9110)
+    689  refuses a tab (OWS)
+     66  refuses leading or trailing whitespace
+     22  refuses whitespace before ";"
+      7  refuses a type or subtype not starting with a letter or digit (RFC 6838 names)
+      5  OTHER refused
+      3  refuses obs-text (0x80-0xFF) in a value
+
+== email-message
+   4785  backslash kept unless before a tspecial (MSIE paths; Go, Django)
+   3282  empty parameter reported as name ""
+   1442  OTHER wrong
+    223  quoted pairs not unescaped
+      9  only \\ and \" unescaped (cgi.parse_header)
+
+== django
+   6149  backslash kept unless before a tspecial (MSIE paths; Go, Django)
+    283  quoted pairs not unescaped
+     18  OTHER wrong
+      9  only \\ and \" unescaped (cgi.parse_header)
+
+== requests
+   4064  backslash kept unless before a tspecial (MSIE paths; Go, Django)
+   2440  OTHER wrong
+   1172  quotes and spaces stripped, nothing unescaped (requests)
+    249  quoted pairs not unescaped
+

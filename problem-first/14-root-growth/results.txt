@@ -1,0 +1,11 @@
+dense   test_acc mean 0.8932 sd 0.0020 [0.8895, 0.8962] over 10 seeds  {'weights': 1794000, 'best_epochs': [39, 38, 36, 27, 32, 32, 36, 39, 33, 40], 'mean_training_minutes': 5.5}
+static  test_acc mean 0.8674 sd 0.0022 [0.8643, 0.8710] over 10 seeds  {'weights': 85773, 'best_epochs': [39, 40, 40, 39, 38, 40, 39, 40, 38, 39], 'mean_training_minutes': 6.0}
+set     test_acc mean 0.8659 sd 0.0009 [0.8639, 0.8671] over 10 seeds  {'weights': 85773, 'best_epochs': [40, 40, 40, 38, 40, 40, 40, 39, 39, 38], 'mean_training_minutes': 5.8}
+rigl    test_acc mean 0.8662 sd 0.0014 [0.8643, 0.8684] over 10 seeds  {'weights': 85773, 'best_epochs': [37, 40, 40, 40, 40, 39, 39, 40, 39, 40], 'mean_training_minutes': 5.9}
+roots   test_acc mean 0.8658 sd 0.0011 [0.8640, 0.8676] over 10 seeds  {'weights': 85773, 'best_epochs': [35, 33, 38, 40, 40, 35, 39, 40, 40, 40], 'mean_training_minutes': 8.1}
+roots - rigl (test_acc): -0.0004 over 10 seeds, roots higher in 3, lower in 7, paired t p 0.411, Wilcoxon p 0.359; accuracy difference over test images 95% CI -0.0019 to +0.0011
+roots - set (test_acc): -0.0002 over 10 seeds, roots higher in 5, lower in 5, paired t p 0.71, Wilcoxon p 0.846; accuracy difference over test images 95% CI -0.0019 to +0.0016
+roots - static (test_acc): -0.0016 over 10 seeds, roots higher in 2, lower in 8, paired t p 0.113, Wilcoxon p 0.0996; accuracy difference over test images 95% CI -0.0034 to +0.0001
+rigl - static (test_acc): -0.0013 over 10 seeds, rigl higher in 2, lower in 8, paired t p 0.212, Wilcoxon p 0.16; accuracy difference over test images 95% CI -0.0027 to +0.0002
+set - static (test_acc): -0.0015 over 10 seeds, set higher in 3, lower in 7, paired t p 0.0692, Wilcoxon p 0.109; accuracy difference over test images 95% CI -0.0026 to -0.0003
+roots - dense (test_acc): -0.0274 over 10 seeds, roots higher in 0, lower in 10, paired t p 1.3e-10, Wilcoxon p 0.00195; accuracy difference over test images 95% CI -0.0310 to -0.0238

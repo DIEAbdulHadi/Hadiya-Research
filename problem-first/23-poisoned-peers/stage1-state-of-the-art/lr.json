@@ -1,0 +1,35 @@
+[
+{
+"method": "mean",
+"attack": "none",
+"seed": 100,
+"lr": 0.1,
+"hold": true,
+"err": 0.018799999728798866,
+"asr": null,
+"rounds": 2000,
+"secs": 5217.346179962158
+},
+{
+"method": "mean",
+"attack": "none",
+"seed": 100,
+"lr": 0.01,
+"hold": true,
+"err": 0.062199998646974564,
+"asr": null,
+"rounds": 2000,
+"secs": 5225.161016702652
+},
+{
+"method": "mean",
+"attack": "none",
+"seed": 100,
+"lr": 0.03,
+"hold": true,
+"err": 0.02879999950528145,
+"asr": null,
+"rounds": 2000,
+"secs": 5233.448566436768
+}
+]

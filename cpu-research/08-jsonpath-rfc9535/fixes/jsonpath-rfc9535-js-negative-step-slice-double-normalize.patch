@@ -1,0 +1,19 @@
+diff --git a/src/core/visitors/slice-selector.ts b/src/core/visitors/slice-selector.ts
+index defd7fd..d1b7742 100644
+--- a/src/core/visitors/slice-selector.ts
++++ b/src/core/visitors/slice-selector.ts
+@@ -36,10 +36,10 @@ export default function visitSliceSelector(
+ 	const defaultStart = step >= 0 ? 0 : value.length - 1;
+ 	const defaultEnd = step >= 0 ? value.length : -value.length - 1;
+ 
+-	const nStart =
+-		node.start === null ? defaultStart : normalize(node.start, value.length);
+-	const nEnd =
+-		node.end === null ? defaultEnd : normalize(node.end, value.length);
++	// bounds() normalizes negative indices itself, so pass them as written:
++	// normalizing here as well would add value.length twice.
++	const nStart = node.start === null ? defaultStart : node.start;
++	const nEnd = node.end === null ? defaultEnd : node.end;
+ 	const [lower, upper] = bounds(nStart, nEnd, step, value.length);
+ 
+ 	if (step > 0) {

@@ -1,0 +1,18 @@
+20000 mutated items, 4437 still well-formed
+  cbor2           accepted though not well-formed  3837   refused though well-formed   520   crashes 0
+  cbor2-pure      accepted though not well-formed  3837   refused though well-formed   520   crashes 0
+  cbor-x          accepted though not well-formed     3   refused though well-formed   952   crashes 1199
+  cbor-x-main     accepted though not well-formed     3   refused though well-formed   952   crashes 1199
+  cbor-x-fixed    accepted though not well-formed     0   refused though well-formed   952   crashes 1199
+  cbor            accepted though not well-formed     0   refused though well-formed   459   crashes 14
+  cbor-main       accepted though not well-formed     0   refused though well-formed   459   crashes 14
+  cbor-fixed      accepted though not well-formed     0   refused though well-formed   366   crashes 14
+  cborg           accepted though not well-formed     0   refused though well-formed  1175   crashes 0
+  fxamacker       accepted though not well-formed     0   refused though well-formed   614   crashes 0
+  ciborium        accepted though not well-formed     3   refused though well-formed   804   crashes 0
+  ciborium-main   accepted though not well-formed     3   refused though well-formed   810   crashes 0
+  minicbor        accepted though not well-formed   310   refused though well-formed   366   crashes 0
+  minicbor-fixed  accepted though not well-formed     0   refused though well-formed   366   crashes 0
+  ruby-cbor       accepted though not well-formed    24   refused though well-formed    43   crashes 0
+  ruby-main       accepted though not well-formed    24   refused though well-formed    43   crashes 0
+  ruby-fixed      accepted though not well-formed     0   refused though well-formed    43   crashes 0

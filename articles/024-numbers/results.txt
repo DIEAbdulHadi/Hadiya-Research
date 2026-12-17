@@ -1,0 +1,11 @@
+prefactor tau0 = 3.203e-07 s (from 11 ms at 0.27 eV, 300 K)
+
+half-life wanted       tau (s)   Ea at 300 K   Ea at 310 K
+1 second                  1.44         0.40 eV       0.41 eV
+1 minute                  86.6         0.50 eV       0.52 eV
+1 hour                5.19e+03         0.61 eV       0.63 eV
+1 day                 1.25e+05         0.69 eV       0.71 eV
+90 days               1.12e+07         0.81 eV       0.83 eV
+
+sensitivity: a device with a 1-hour half-life at 300 K, warmed to 310 K:
+  half-life 28.1 minutes (Ea 0.61 eV)

@@ -1,0 +1,84 @@
+
+added 7 packages in 6s
+== WPT MIME type cases: parse and serialize
+whatwg-mimetype        958/958 match, 0 threw
+node-util-22           958/958 match, 0 threw
+node-util-24           958/958 match, 0 threw
+node-util-26           958/958 match, 0 threw
+== Generated strings: parse and serialize
+whatwg-mimetype        30000/30000 match, 0 threw
+node-util-22           29984/30000 match, 0 threw
+node-util-24           30000/30000 match, 0 threw
+node-util-26           30000/30000 match, 0 threw
+== fetch Blob type (extract a MIME type), WPT cases
+w1_undici-blob-node22.jl {'Blob empties type (listed)': 258, 'case only (listed)': 4, 'match': 693, 'other': 3}
+    "!#$%&'*+-.^_`|~0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqr | ref "!#$%&'*+-.^_`|~0123456789abcdefghijklmnopqrs | got ''
+    'x/x;x= ;x=x' | ref 'x/x;x=x' | got 'x/x;x=" "'
+    'x/x;x=\t;x=x' | ref 'x/x;x=x' | got ''
+w1_undici-blob-node24.jl {'Blob empties type (listed)': 258, 'case only (listed)': 4, 'match': 693, 'other': 3}
+    "!#$%&'*+-.^_`|~0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqr | ref "!#$%&'*+-.^_`|~0123456789abcdefghijklmnopqrs | got ''
+    'x/x;x= ;x=x' | ref 'x/x;x=x' | got 'x/x;x=" "'
+    'x/x;x=\t;x=x' | ref 'x/x;x=x' | got ''
+w1_undici-blob-node26.jl {'Blob empties type (listed)': 258, 'case only (listed)': 5, 'match': 695}
+w1_undici-pkg-6.jl {'Blob empties type (listed)': 258, 'case only (listed)': 4, 'match': 693, 'other': 3}
+    "!#$%&'*+-.^_`|~0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqr | ref "!#$%&'*+-.^_`|~0123456789abcdefghijklmnopqrs | got ''
+    'x/x;x= ;x=x' | ref 'x/x;x=x' | got 'x/x;x=" "'
+    'x/x;x=\t;x=x' | ref 'x/x;x=x' | got ''
+w1_undici-pkg-7.jl {'Blob empties type (listed)': 258, 'case only (listed)': 4, 'match': 693, 'other': 3}
+    "!#$%&'*+-.^_`|~0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqr | ref "!#$%&'*+-.^_`|~0123456789abcdefghijklmnopqrs | got ''
+    'x/x;x= ;x=x' | ref 'x/x;x=x' | got 'x/x;x=" "'
+    'x/x;x=\t;x=x' | ref 'x/x;x=x' | got ''
+== fetch Blob type, generated strings
+g1_undici-blob-node22.jl {'Blob empties type (listed)': 72, 'case only (listed)': 171, 'match': 29626, 'other': 131}
+    '\nq*V/WF`R\n' | ref 'q*v/wf`r' | got ''
+    '  2^oIM/`xf;; \x0bCHARSET= c ' | ref '2^oim/`xf' | got ''
+    '  u/9oBBj\t; \tb=  ; CHARSET.A#\t;=oAo5\xa0;x' | ref 'u/9obbj' | got 'u/9obbj;b=" "'
+g1_undici-blob-node24.jl {'Blob empties type (listed)': 72, 'case only (listed)': 171, 'match': 29626, 'other': 131}
+    '\nq*V/WF`R\n' | ref 'q*v/wf`r' | got ''
+    '  2^oIM/`xf;; \x0bCHARSET= c ' | ref '2^oim/`xf' | got ''
+    '  u/9oBBj\t; \tb=  ; CHARSET.A#\t;=oAo5\xa0;x' | ref 'u/9obbj' | got 'u/9obbj;b=" "'
+g1_undici-blob-node26.jl {'Blob empties type (listed)': 72, 'case only (listed)': 192, 'match': 29736}
+g1_undici-pkg-6.jl {'Blob empties type (listed)': 72, 'case only (listed)': 171, 'match': 29626, 'other': 131}
+    '\nq*V/WF`R\n' | ref 'q*v/wf`r' | got ''
+    '  2^oIM/`xf;; \x0bCHARSET= c ' | ref '2^oim/`xf' | got ''
+    '  u/9oBBj\t; \tb=  ; CHARSET.A#\t;=oAo5\xa0;x' | ref 'u/9obbj' | got 'u/9obbj;b=" "'
+g1_undici-pkg-7.jl {'Blob empties type (listed)': 72, 'case only (listed)': 171, 'match': 29626, 'other': 131}
+    '\nq*V/WF`R\n' | ref 'q*v/wf`r' | got ''
+    '  2^oIM/`xf;; \x0bCHARSET= c ' | ref '2^oim/`xf' | got ''
+    '  u/9oBBj\t; \tb=  ; CHARSET.A#\t;=oAo5\xa0;x' | ref 'u/9obbj' | got 'u/9obbj;b=" "'
+== WPT fetch/content-type through Request and Response, Node 22
+Request ["text/html;\"","\\\"","text/plain","\";charset=GBK"] got "text/html;charset=gbk" want "text/html;charset=GBK"
+Response ["text/html;\"","\\\"","text/plain","\";charset=GBK"] got "text/html;charset=gbk" want "text/html;charset=GBK"
+pass 38 of 40
+== WPT fetch/content-type through Request and Response, Node 24
+Request ["text/html;\"","\\\"","text/plain","\";charset=GBK"] got "text/html;charset=gbk" want "text/html;charset=GBK"
+Response ["text/html;\"","\\\"","text/plain","\";charset=GBK"] got "text/html;charset=gbk" want "text/html;charset=GBK"
+pass 38 of 40
+== WPT fetch/content-type through Request and Response, Node 26
+Request ["text/html;\"","\\\"","text/plain","\";charset=GBK"] got "text/html;charset=gbk" want "text/html;charset=GBK"
+Response ["text/html;\"","\\\"","text/plain","\";charset=GBK"] got "text/html;charset=gbk" want "text/html;charset=GBK"
+pass 38 of 40
+== Node v22.23.5 MIME tests (with my new test) on the unpatched parser
+pass test-mime-api.js
+pass test-mime-whatwg.js
+FAIL test-mime-trailing-whitespace.js: "a/b;x=\"y  " | + actual - expected | 
+== the same with my patch
+pass test-mime-api.js
+pass test-mime-whatwg.js
+pass test-mime-trailing-whitespace.js
+node-util-22           958/958 match, 0 threw
+node22-patched         958/958 match, 0 threw
+node-util-22           29984/30000 match, 0 threw
+node22-patched         30000/30000 match, 0 threw
+== undici v7.30.5 own MIME tests plus my backport test, unpatched
+# tests 21
+# pass 20
+# fail 1
+== the same with the backport
+# tests 21
+# pass 21
+# fail 0
+w1_undici-pkg-7.jl {'Blob empties type (listed)': 258, 'case only (listed)': 4, 'match': 693, 'other': 3}
+w1_undici-7-patched.jl {'Blob empties type (listed)': 258, 'case only (listed)': 5, 'match': 695}
+g1_undici-pkg-7.jl {'Blob empties type (listed)': 72, 'case only (listed)': 171, 'match': 29626, 'other': 131}
+g1_undici-7-patched.jl {'Blob empties type (listed)': 72, 'case only (listed)': 192, 'match': 29736}

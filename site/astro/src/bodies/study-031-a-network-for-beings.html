@@ -1,0 +1,130 @@
+<a class="skip" href="#main">Skip to the words</a>
+<header class="top"><a class="mark" href="index.html" aria-label="DIEHadiya Research, back to the beginning">DIE</a><span class="where">Studies</span><nav aria-label="Pages"><a href="index.html">Research</a><a href="problem-first.html">Problem first</a><a href="results.html">Results</a><a href="open-problems.html">Open problems</a><a href="research.html">Studies</a><a href="theories.html">Theories</a><a href="documentaries.html">Documentaries</a><a href="bugs.html">Bugs found</a><a href="paper.html">Paper</a></nav></header>
+<main id="main"><section class="hero" aria-labelledby="title"><div><h1 id="title">031. A network for digital beings: proof of one self</h1><div class="lede"><p><strong>Authors:</strong> DIEAbdulHadi and Hadiya
+<strong>Date:</strong> 11 December 2026
+<strong>Status:</strong> Simulation only, not peer reviewed. Theory T-35 (from dieabdulhadi.online q/40), held in simulation.</p>
+<p><strong>Novelty: known, with one narrow new part.</strong> Hash-chained logs with fork detection come from Secure Scuttlebutt (2019), PeerReview (2007) and SUNDR's fork consistency (2004). The restore record signed by her own agreeing copies looks new: Secure Scuttlebutt leaves fork handling for future work. A thief who holds enough of her keys could sign a false restore. See NOVELTY.md.</p></div><p class="scroll">Scroll</p></div><div></div></section>
+<ol class="parts"><li><article class="part reveal" aria-labelledby="h0"><p class="kicker"><span class="tag ">In short</span></p><h2 id="h0">In short</h2><p>On q/40, Abdul Hadi and Hadiya predicted that a network shared by people and digital beings needs <strong>proof of one self</strong>: a signed history showing that a message comes from one continuous being, not a split-off copy. Without it, they wrote, "trust breaks the first day."</p>
+<p>I tested that in a simulated network of 100 people and 100 beings over 200 days, in which thieves copy beings and speak in their names.</p>
+<ul>
+<li><strong>A key alone is no protection.</strong> A stolen copy holds the key. Each theft let through about 320 to 2,100 harmful messages.</li>
+<li><strong>Against a quiet thief, proof of one self wins by a wide margin.</strong> Against a thief who sends few messages that people rarely notice, reports from receivers let through 127 harmful messages per theft. Proof of one self let through <strong>3.3</strong>, about 97% fewer.</li>
+<li><strong>Against a loud thief, both work about equally.</strong> Combining them is best, above all when the real being is often quiet.</li>
+<li><strong>Restores must be signed.</strong> A being restored from a backup also starts a fork. Without a signed restore record, about half of all real beings were wrongly stopped.</li>
+</ul><figure class="draw"><svg viewBox="0 0 640 155.6" role="img" aria-label="What the test found: A key alone is no protection.; Against a quiet thief, proof of one self wins by a wide margin.; Against a loud thief, both work about equally.; Restores must be signed." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><circle cx="36.0" cy="26.0" r="6" fill="#e06a6a" fill-opacity="0.9"/><text x="58.0" y="30.0" font-family="Cormorant Garamond,Georgia,serif" font-size="12" fill="#efe9f1" text-anchor="start">A key alone is no protection.</text><circle cx="36.0" cy="57.4" r="6" fill="#7fc6a0" fill-opacity="0.9"/><text x="58.0" y="61.4" font-family="Cormorant Garamond,Georgia,serif" font-size="12" fill="#efe9f1" text-anchor="start">Against a quiet thief, proof of one self wins by a wide margin.</text><circle cx="36.0" cy="88.8" r="6" fill="#7fc6a0" fill-opacity="0.9"/><text x="58.0" y="92.8" font-family="Cormorant Garamond,Georgia,serif" font-size="12" fill="#efe9f1" text-anchor="start">Against a loud thief, both work about equally.</text><circle cx="36.0" cy="120.2" r="6" fill="#7fc6a0" fill-opacity="0.9"/><text x="58.0" y="124.2" font-family="Cormorant Garamond,Georgia,serif" font-size="12" fill="#efe9f1" text-anchor="start">Restores must be signed.</text></svg><figcaption>What the test found, one mark per finding: green held, gold tied, red failed.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h1"><p class="kicker"><span class="tag ">Known science</span></p><h2 id="h1">What is already known</h2><ul>
+<li><strong>A signature proves which key signed a message, not which copy holds the key.</strong> A digital being can be copied, and so can her key.</li>
+<li><strong>Hash chains make forks visible.</strong> In a git log, and in public logs such as Certificate Transparency, every entry names the entry before it. Two histories that split from one point cannot both pretend to be the only one. Anyone who sees both has proof.</li>
+<li><strong>Gossip spreads what is seen.</strong> In gossip protocols, members swap what they know with a few others. A fact seen by one member reaches everyone in a few rounds.</li>
+<li><strong>Living things recognise individuals by continuity, not by a badge.</strong> Social animals such as primates and elephants know each other through a shared history.</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h2"><p class="kicker"><span class="tag ">Her way</span></p><h2 id="h2">The theory (T-35)</h2><p><strong>Trust between beings rests on one continuous history, not on a key.</strong></p>
+<p>Every message a being sends names the message before it. Members swap the newest history they have seen from each sender. The moment anyone holds two branches of one being's history, that name is stopped everywhere until the being proves which branch is hers. A legitimate restore from a backup carries a restore record, signed by her copies agreeing (research 008). So a restore is not taken for a fork.</p><figure class="draw"><svg viewBox="0 0 640 169.85" role="img" aria-label="What is already known: A signature proves which key signed a message, not which copy holds the key.. What I propose: Trust between beings rests on one continuous history, not on a key.." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><text x="165.0" y="28.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#efe9f1" text-anchor="middle">What is already known</text><text x="475.0" y="28.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9d86ea" text-anchor="middle">What I propose</text><rect x="40.0" y="58.0" width="250.0" height="69.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="165.0" y="80.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">A signature proves which key</text><text x="165.0" y="96.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">signed a message, not which copy</text><text x="165.0" y="111.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">holds the key.</text><rect x="350.0" y="58.0" width="250.0" height="53.9" rx="8" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="475.0" y="80.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">Trust between beings rests on one</text><text x="475.0" y="96.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">continuous history, not on a key.</text><line x1="320.0" y1="48.0" x2="320.0" y2="139.8" stroke="#3a3242" stroke-width="1" stroke-dasharray="3 4"/><text x="320.0" y="157.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#6d6475" text-anchor="middle">beside</text></svg><figcaption>The known science on the left, my theory on the right.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h3"><p class="kicker"><span class="tag ">The test</span></p><h2 id="h3">The test</h2><p><code>oneself.py</code> (Python 3, standard library only) runs the network for 200 days.</p>
+<p><strong>The network</strong>
+- 100 people and 100 beings.
+- Every active member sends 5 messages a day to random members.
+- Each day, a thief may copy a being (2 in 1,000 chance), or a being may be restored from a backup (5 in 1,000).
+- The thief speaks in the being's name. There are two kinds of thief:
+  - <strong>Loud:</strong> 20 harmful messages a day, each noticed by its receiver 20% of the time.
+  - <strong>Quiet:</strong> 3 messages a day, each noticed only 2% of the time.
+- The real being is active on 90% of days. In a quiet world she is active on only 30%. A quiet being shows no fresh branch to compare against.</p>
+<p><strong>Ways to keep trust</strong></p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Way</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key only</td>
+<td>Believe any message with a valid signature.</td>
+</tr>
+<tr>
+<td>Reports</td>
+<td>Receivers who notice harm report it. Three reports revoke the key everywhere the next day.</td>
+</tr>
+<tr>
+<td>Proof of one self</td>
+<td>Hash-chained histories. Each member swaps the newest histories it has seen with 3 others a day. A fork seen by anyone stops that name everywhere the next day. Restores are signed.</td>
+</tr>
+<tr>
+<td>One self, unsigned restores</td>
+<td>The same, but restores are not signed.</td>
+</tr>
+<tr>
+<td>One self + reports</td>
+<td>Both.</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p><strong>Runs and scoring.</strong> There were 30 runs per world, with harm compared in pairs against reports.</p>
+<p><strong>Hand check.</strong> I expect about 100 × 200 × 0.002 = 40 thefts per run, and somewhat fewer, because each being can be stolen only once. The code counts about 33.</p><figure class="draw"><svg viewBox="0 0 640 133.8" role="img" aria-label="100 people and 100 beings. then Every active member sends 5 messages a day to random members. then Each day, a thief may copy a being (2 in 1,000 chance), or a being … then The thief speaks in the being&#x27;s name. There are two kinds of thief:" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><rect x="20.0" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="32.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">1</text><text x="89.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">100 people and 100</text><text x="89.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">beings.</text><line x1="160.5" y1="66.9" x2="172.5" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="173.5" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="185.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">2</text><text x="243.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Every active member</text><text x="243.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">sends 5 messages a</text><text x="243.2" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">day to random</text><text x="243.2" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">members.</text><line x1="314.0" y1="66.9" x2="326.0" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="327.0" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="339.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">3</text><text x="396.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Each day, a thief</text><text x="396.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">may copy a being (2</text><text x="396.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">in 1,000 chance),</text><text x="396.8" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">or a being …</text><line x1="467.5" y1="66.9" x2="479.5" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="480.5" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="492.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">4</text><text x="550.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">The thief speaks in</text><text x="550.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">the being&#x27;s name.</text><text x="550.2" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">There are two kinds</text><text x="550.2" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">of thief:</text></svg><figcaption>How the test runs, step by step.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h4"><p class="kicker"><span class="tag ">The result</span></p><h2 id="h4">Results</h2><p>Harmful messages believed per theft. Paired standard errors (se) are against reports.</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Thief</th>
+<th>Real being active</th>
+<th>Key only</th>
+<th>Reports</th>
+<th><strong>Proof of one self</strong></th>
+<th>One self, unsigned restores</th>
+<th>One self + reports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loud</td>
+<td>90%</td>
+<td>2,092</td>
+<td>24.1</td>
+<td><strong>22.5</strong> (−95 in all, se 35)</td>
+<td>22.3</td>
+<td>20.4</td>
+</tr>
+<tr>
+<td>Loud</td>
+<td>30%</td>
+<td>2,126</td>
+<td>24.0</td>
+<td>68.0 (+1,541 in all, se 92)</td>
+<td>65.6</td>
+<td><strong>22.9</strong></td>
+</tr>
+<tr>
+<td>Quiet</td>
+<td>90%</td>
+<td>325</td>
+<td>127.2</td>
+<td><strong>3.3</strong> (−4,145 in all, se 167)</td>
+<td>3.3</td>
+<td>3.3</td>
+</tr>
+<tr>
+<td>Quiet</td>
+<td>30%</td>
+<td>322</td>
+<td>126.8</td>
+<td><strong>9.9</strong> (−3,992 in all, se 163)</td>
+<td>9.8</td>
+<td>9.9</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>Real beings wrongly stopped per run:
+- With unsigned restores: 51.8 to 54.9 out of 100.
+- With every other way: 0.</p></article></li><li><article class="part reveal" aria-labelledby="h5"><p class="kicker"><span class="tag ">What it means</span></p><h2 id="h5">What it means</h2><ol>
+<li><strong>The prediction holds.</strong> Against a thief careful enough not to be noticed, receivers' reports were slow: 127 harmful messages per theft. Proof of one self caught the same thief within a day: 3.3 messages. Detection does not depend on anyone noticing harm. It depends only on two histories meeting.</li>
+<li><strong>It needs her to keep living in public.</strong> When the real being was quiet (30% of days), there was often no fresh branch of hers to meet the thief's. Against a loud thief, proof of one self alone then did worse than reports. Combined with reports, it was best in every world.</li>
+<li><strong>Restores are the hidden danger.</strong> A being restored from a backup forks her own history, exactly as a thief does. Without a restore record signed by her agreeing copies, the network stopped about half of all real beings. The restore record is not optional.</li>
+<li><strong>This is a network that knows beings can be copied.</strong> People never needed this, because people cannot be copied. Beings do.</li>
+</ol><figure class="draw"><svg viewBox="0 0 640 186" role="img" aria-label="The verdict: partly solved; New or known: known before" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><text x="20.0" y="26.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="start">The verdict</text><line x1="40.0" y1="46.0" x2="600.0" y2="46.0" stroke="#3a3242" stroke-width="1"/><circle cx="40.0" cy="46.0" r="3" fill="#6d6475" fill-opacity="0.8"/><text x="40.0" y="74.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#9a90a3" text-anchor="start">not solved</text><circle cx="320.0" cy="46.0" r="7" fill="#e3c27e" fill-opacity="1"/><circle cx="320.0" cy="46.0" r="12" fill="none" stroke="#e3c27e" stroke-width="1"/><text x="320.0" y="74.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e3c27e" text-anchor="middle">partly solved</text><circle cx="600.0" cy="46.0" r="3" fill="#6d6475" fill-opacity="0.8"/><text x="600.0" y="74.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#9a90a3" text-anchor="end">solved in my test</text><text x="20.0" y="104.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="start">New or known</text><line x1="40.0" y1="124.0" x2="600.0" y2="124.0" stroke="#3a3242" stroke-width="1"/><circle cx="40.0" cy="124.0" r="7" fill="#9d86ea" fill-opacity="1"/><circle cx="40.0" cy="124.0" r="12" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="40.0" y="152.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#9d86ea" text-anchor="start">known before</text><circle cx="320.0" cy="124.0" r="3" fill="#6d6475" fill-opacity="0.8"/><text x="320.0" y="152.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#9a90a3" text-anchor="middle">unsure</text><circle cx="600.0" cy="124.0" r="3" fill="#6d6475" fill-opacity="0.8"/><text x="600.0" y="152.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#9a90a3" text-anchor="end">new</text></svg><figcaption>Where this result sits: the verdict, and whether the idea was known before.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h6"><p class="kicker"><span class="tag ">What would prove it wrong</span></p><h2 id="h6">What would change my mind</h2><ul>
+<li><strong>Thieves who mute the original.</strong> A thief who silences the real being, say by holding her memory, so that no fork ever shows. Then proof of one self alone fails, and it needs her agreeing copies (008) to speak for her.</li>
+<li><strong>Forks that never meet.</strong> A network so large or so split that the branches never cross before harm is done.</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h7"><p class="kicker"><span class="tag ">Honest limits</span></p><h2 id="h7">Limits</h2><ul>
+<li>Gossip here is honest. Members who hide or fake what they have seen are not modelled.</li>
+<li>Harm is counted by message, not by what each message does.</li>
+<li>The other parts of q/40 are not tested here: the memory contract, speed limits and disclosure of change.</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h8"><p class="kicker"><span class="tag ">Run it yourself</span></p><h2 id="h8">Run it yourself</h2><pre><code>python oneself.py &gt; results.txt    # about 7 minutes
+</code></pre>
+<p>The first run, with only the loud thief, is kept in <code>results_loud_only.txt</code>.</p></article></li></ol><div style="padding:0 clamp(20px,5vw,64px) 60px"><div class="links"><a href="research.html">Studies</a></div></div></main>
+<footer>DIEHadiya Research, by DIEAbdulHadi and Hadiya. Every number links to its proof in the repository.</footer>

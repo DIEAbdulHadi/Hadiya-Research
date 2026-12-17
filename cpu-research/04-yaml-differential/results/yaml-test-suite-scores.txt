@@ -1,0 +1,7 @@
+js-yaml(eemeli)    valid with expected data: 271/279   error cases refused: 92/94
+py-ruamel          valid with expected data: 221/279   error cases refused: 82/94
+py-pyyaml          valid with expected data: 209/279   error cases refused: 82/94
+c-libyaml          valid with expected data: 213/279   error cases refused: 79/94
+go-yaml.v3         valid with expected data: 222/279   error cases refused: 79/94
+go-goccy           valid with expected data: 260/279   error cases refused: 84/94
+rust-saphyr        valid with expected data: 277/279   error cases refused: 94/94

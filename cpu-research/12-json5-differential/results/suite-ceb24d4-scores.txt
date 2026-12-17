@@ -1,0 +1,46 @@
+Official suite: 114 tests (31 must fail)
+  json5-js     114/114
+  rs-json5     114/114
+  dpranke      112/114
+  dpranke-main 112/114
+  pyjson5      112/114
+  json-five-fixed 112/114
+  json-five    110/114
+  go-json5     110/114
+  serde_json5  108/114
+
+dpranke failures:
+  numbers/negative-zero-hexadecimal.json5: wrong value
+  numbers/negative-zero-integer.json: wrong value
+
+dpranke-main failures:
+  numbers/negative-zero-hexadecimal.json5: wrong value
+  numbers/negative-zero-integer.json: wrong value
+
+go-json5 failures:
+  comments/irregular-block-comment.json: rejected valid: invalid character '*' after top-level value
+  comments/unterminated-block-comment.txt: accepted invalid
+  todo/unicode-escaped-unquoted-key.json5: rejected valid: invalid character '\\' in key literal
+  todo/unicode-unquoted-key.json5: rejected valid: invalid character 'Ã' looking for beginning of object key
+
+json-five failures:
+  new-lines/comment-cr.json5: rejected valid: Expecting value. Unexpected EOF at: line 1 column 50 (char 49). Was expecting RB
+  new-lines/escaped-cr.json5: rejected valid: Expecting value. Unexpected EOF at: line 1 column 83 (char 82). Was expecting RB
+  numbers/negative-zero-hexadecimal.json5: wrong value
+  numbers/negative-zero-integer.json: wrong value
+
+json-five-fixed failures:
+  numbers/negative-zero-hexadecimal.json5: wrong value
+  numbers/negative-zero-integer.json: wrong value
+
+pyjson5 failures:
+  numbers/negative-zero-hexadecimal.json5: wrong value
+  numbers/negative-zero-integer.json: wrong value
+
+serde_json5 failures:
+  numbers/negative-hexadecimal.json5: rejected valid: error parsing integer
+  numbers/negative-zero-hexadecimal.json5: rejected valid: error parsing integer
+  numbers/negative-zero-integer.json: wrong value
+  numbers/positive-hexadecimal.json5: rejected valid: error parsing integer
+  numbers/positive-infinity.json5: rejected valid: error parsing number: too large
+  numbers/positive-zero-hexadecimal.json5: rejected valid: error parsing integer

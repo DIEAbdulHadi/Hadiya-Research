@@ -1,0 +1,100 @@
+20,000 cases with one pattern each (tools/gen.py 20000 7 1), 137,461 paths.
+Reference: git 2.56.1 built from source, git check-ignore --no-index -v -n on a real tree.
+
+cases 20000, paths 137461, git ignores 10619
+pathspec-1.1.1 cases wrong   208 | whole file refused  483 | paths ignored but git keeps   312 | paths kept but git ignores   154
+pathspec-main cases wrong    44 | whole file refused    0 | paths ignored but git keeps    91 | paths kept but git ignores     0
+ignore-js  cases wrong    44 | whole file refused    0 | paths ignored but git keeps    91 | paths kept but git ignores     0
+go-git-v5  cases wrong   620 | whole file refused    0 | paths ignored but git keeps   255 | paths kept but git ignores  2534
+go-git-main cases wrong    71 | whole file refused    0 | paths ignored but git keeps    88 | paths kept but git ignores     8
+sabhiram   cases wrong   768 | whole file refused    0 | paths ignored but git keeps  1399 | paths kept but git ignores   983
+ignore-rs  cases wrong    70 | whole file refused    0 | paths ignored but git keeps     6 | paths kept but git ignores   187
+
+===== pathspec-1.1.1
+set aside (git differs from its own docs): {'git-triple-star': 189, 'git-bytes': 88} | whole file refused: 483
+left: 189 wrong paths, 69 distinct patterns
+  31  '**\t'                 e.g. 'a.log'                  git keeps
+  10  '**/**\t'              e.g. '!a'                     git keeps
+   9  '/*.*\t'               e.g. 'b.log/'                 git keeps
+   8  '/**\t'                e.g. 'A'                      git keeps
+   8  '**a\t'                e.g. 'a b/a'                  git keeps
+   6  'a*\t'                 e.g. 'a /'                    git keeps
+   6  'a**/**'               e.g. 'a.log/'                 git keeps
+   6  'a**/**\t'             e.g. 'a.log/'                 git keeps
+   5  '*.*\t'                e.g. 'build/a.log/'           git keeps
+   5  '?/\t'                 e.g. 'logs/a/'                git keeps
+   5  '*a\t'                 e.g. ' a'                     git keeps
+   4  'a**/**/'              e.g. 'a/'                     git keeps
+   4  '*/**'                 e.g. '.a/'                    git keeps
+   3  'a**\t'                e.g. 'a?'                     git keeps
+   3  '**a/**\t'             e.g. 'ba/'                    git keeps
+
+===== pathspec-main
+set aside (git differs from its own docs): {'git-bytes': 91} | whole file refused: 0
+left: 0 wrong paths, 0 distinct patterns
+
+===== ignore-js
+set aside (git differs from its own docs): {'git-bytes': 91} | whole file refused: 0
+left: 0 wrong paths, 0 distinct patterns
+
+===== go-git-v5
+set aside (git differs from its own docs): {'git-bytes': 61, 'git-triple-star': 920} | whole file refused: 0
+left: 1808 wrong paths, 152 distinct patterns
+ 482  '/**'                  e.g. '#a'                     git ignores
+ 228  '**/**'                e.g. '.log/'                  git ignores
+ 107  '/**/'                 e.g. 'a/'                     git ignores
+  69  '[!a]'                 e.g. 'a  /a.b.c/*/'           git ignores
+  66  '**/**/**'             e.g. '#a'                     git ignores
+  58  '[!]a]'                e.g. '#a/*'                   git ignores
+  56  '**/**a'               e.g. '!a'                     git ignores
+  55  '/a**'                 e.g. 'a b'                    git ignores
+  39  '**/**/'               e.g. '#a/'                    git ignores
+  38  '**/**  '              e.g. ' a/'                    git ignores
+  35  '/a**/'                e.g. 'a\\/'                   git ignores
+  25  '/**a'                 e.g. 'ba'                     git ignores
+  22  '**/[!a]'              e.g. 'Build/a?/ a/a'          git keeps
+  22  '[!a]/'                e.g. 'c/'                     git ignores
+  21  '/a**  '               e.g. 'a b/'                   git ignores
+
+===== go-git-main
+set aside (git differs from its own docs): {'git-triple-star': 17} | whole file refused: 0
+left: 79 wrong paths, 47 distinct patterns
+   6  'a**/**'               e.g. 'a.log/'                 git keeps
+   6  '/a\\  '               e.g. 'a /'                    git ignores
+   4  'a**/**/'              e.g. 'a/'                     git keeps
+   4  '*/**'                 e.g. '.a/'                    git keeps
+   3  '/*/**/'               e.g. ' a/'                    git keeps
+   3  '**/**a/**'            e.g. 'a?/a.b.c/\\a/'          git keeps
+   3  '[^a]/**/'             e.g. 'c/'                     git keeps
+   2  '/*a/**'               e.g. ' a/'                    git keeps
+   2  'a.log/**'             e.g. 'a.log/'                 git keeps
+   2  'a*/**'                e.g. 'a/'                     git keeps
+   2  '*/**/'                e.g. 'Build/'                 git keeps
+   2  '**a/**'               e.g. '.a/'                    git keeps
+   2  'a*/a*/**'             e.g. 'a/a*/'                  git keeps
+   2  '/a**/**/**/'          e.g. 'a*/'                    git keeps
+   2  '/ab/**/ '             e.g. 'ab/'                    git keeps
+
+===== sabhiram
+set aside (git differs from its own docs): {'git-triple-star': 419, 'git-bytes': 122} | whole file refused: 0
+left: 1841 wrong paths, 237 distinct patterns
+ 163  'a?'                   e.g. 'A/a*'                   git ignores
+ 154  '\\?'                  e.g. '!a/'                    git keeps
+ 100  '/**'                  e.g. '#a'                     git ignores
+  69  '[!a]'                 e.g. 'a  /a.b.c/*/'           git ignores
+  67  '?'                    e.g. 'a b/a'                  git ignores
+  58  '[!]a]'                e.g. '#a/*'                   git ignores
+  46  '**//**'               e.g. 'é/'                     git keeps
+  32  ' **/'                 e.g. 'Build/'                 git keeps
+  27  '/**a'                 e.g. 'ba'                     git ignores
+  27  '?b'                   e.g. 'ab'                     git ignores
+  27  ' **/**'               e.g. '\\a'                    git keeps
+  27  ' **'                  e.g. 'ab/'                    git keeps
+  26  'a*/**'                e.g. 'a/'                     git keeps
+  25  'a?/'                  e.g. 'a*/'                    git ignores
+  22  ' a'                   e.g. ' a/'                    git ignores
+
+===== ignore-rs
+set aside (git differs from its own docs): {'git-triple-star': 186, 'git-bytes': 1} | whole file refused: 0
+left: 6 wrong paths, 1 distinct patterns
+   6  'a\\/'                 e.g. 'é/a/'                   git keeps

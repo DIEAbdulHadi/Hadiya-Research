@@ -1,0 +1,11 @@
+{
+  "name": "ip-parsers",
+  "private": true,
+  "description": "The JS IP address parsers of study 20, at the versions I tested",
+  "dependencies": {
+    "ip": "2.0.1",
+    "ip-address": "10.7.7",
+    "ipaddr.js": "2.5.0",
+    "is-ip": "5.0.1"
+  }
+}

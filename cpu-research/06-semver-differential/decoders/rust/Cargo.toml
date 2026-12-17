@@ -1,0 +1,8 @@
+[package]
+name = "svdec"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+semver = "1.0.28"
+serde_json = "1"

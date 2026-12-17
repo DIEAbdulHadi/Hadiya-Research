@@ -1,0 +1,51 @@
+diff --git a/src/index.js b/src/index.js
+index 061ade1..e7cfce0 100644
+--- a/src/index.js
++++ b/src/index.js
+@@ -69,7 +69,10 @@ const parseDate = (cfg) => {
+     const d = date.match(C.REGEX_PARSE)
+     if (d) {
+       const m = d[2] - 1 || 0
+-      const ms = (d[7] || '0').substring(0, 3)
++      // a fraction after '.' is a decimal fraction: '.5' is 500 ms, not 5 (#1923)
++      const frac = d[7] || '0'
++      const isDecimal = date.charAt(date.length - frac.length - 1) === '.'
++      const ms = (isDecimal ? frac.padEnd(3, '0') : frac).substring(0, 3)
+       if (utc) {
+         return new Date(Date.UTC(d[1], m, d[3]
+           || 1, d[4] || 0, d[5] || 0, d[6] || 0, ms))
+@@ -79,6 +82,11 @@ const parseDate = (cfg) => {
+     }
+   }
+ 
++  if (typeof date === 'string') {
++    // Date keeps milliseconds, and V8 misreads a fraction of 10 or more digits that starts
++    // with a zero ('.0300457898Z' gives .300), so only the first 3 digits are passed on
++    return new Date(date.replace(/(\d:\d{2}\.\d{3})\d+/, '$1'))
++  }
+   return new Date(date) // everything else
+ }
+ 
+diff --git a/test/parse.test.js b/test/parse.test.js
+index 9f2dedf..fff9c21 100644
+--- a/test/parse.test.js
++++ b/test/parse.test.js
+@@ -213,3 +213,18 @@ describe('REGEX_PARSE', () => {
+     expect(d).toBe(null)
+   })
+ })
++
++describe('Fractional seconds', () => {
++  it('reads a fraction after a dot as a decimal fraction (#1923)', () => {
++    expect(dayjs('2000-01-01T00:00:00.5').millisecond()).toBe(500)
++    expect(dayjs('2000-01-01T00:00:00.05').millisecond()).toBe(50)
++    expect(dayjs('2000-01-01T00:00:00.123').millisecond()).toBe(123)
++    expect(dayjs('2000-01-01T00:00:00.1234').millisecond()).toBe(123)
++  })
++
++  it('keeps the milliseconds of a long fraction that starts with a zero', () => {
++    expect(dayjs('1979-05-27T00:59:59.0300457898Z').toISOString()).toBe('1979-05-27T00:59:59.030Z')
++    expect(dayjs('1979-05-27T00:59:59.0012345678912+05:30').toISOString()).toBe('1979-05-26T19:29:59.001Z')
++    expect(dayjs('1979-05-27T00:59:59.0300457898').millisecond()).toBe(30)
++  })
++})

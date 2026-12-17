@@ -1,0 +1,14 @@
+diff --git a/src/jsonpath_rfc9535/exceptions.py b/src/jsonpath_rfc9535/exceptions.py
+index bd92270..713e63d 100644
+--- a/src/jsonpath_rfc9535/exceptions.py
++++ b/src/jsonpath_rfc9535/exceptions.py
+@@ -54,6 +54,9 @@ class DetailedJSONPathError(JSONPathError):
+                 break
+ 
+         if target_line_index == -1:
++            if not lines:
++                # An empty query has no lines to point into.
++                return 1, 0, ""
+             # Point to end of input
+             return len(lines), len(lines[-1]), lines[-1].rstrip()
+ 

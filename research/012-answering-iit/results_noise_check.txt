@@ -1,0 +1,3 @@
+IIT4 det XOR3 0.0 None
+IIT4 noisy XOR3 (10% noise) 0.45600928033514976
+IIT3 det XOR3 1.875

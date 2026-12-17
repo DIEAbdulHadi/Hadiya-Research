@@ -1,0 +1,20 @@
+========== steady noisy TV (noise sd 1)
+Open problem 5: curiosity and the noisy TV (tuned on seeds 0-9 by error left on the learnable zone; scored on 10-39)
+sanity: 3,000 steps all on the learnable zone leave error 0.0029 (noise floor 0.0025)
+
+worker                             error left           vs progress  time on noise  time learning   settings
+random attention                       0.0058   +0.0021 (se 0.0002)           0.25           0.25   {}
+seek surprise (novelty)                0.0196   +0.0159 (se 0.0005)           0.68           0.03   {'W': 10}
+seek progress (Oudeyer et al.)         0.0037                                 0.03           0.40   {'W': 400}
+progress on her own memories           0.0031   -0.0006 (se 0.0001)           0.13           0.63   {'every': 40, 'a': 0.95}
+
+========== noisy TV that changes channel (noise level jumps)
+Open problem 5: curiosity and the noisy TV (tuned on seeds 0-9 by error left on the learnable zone; scored on 10-39)
+sanity: 3,000 steps all on the learnable zone leave error 0.0029 (noise floor 0.0025)
+
+worker                             error left           vs progress  time on noise  time learning   settings
+random attention                       0.0058   +0.0019 (se 0.0002)           0.25           0.25   {}
+seek surprise (novelty)                0.0187   +0.0148 (se 0.0006)           0.32           0.03   {'W': 5}
+seek progress (Oudeyer et al.)         0.0039                                 0.03           0.40   {'W': 400}
+progress on her own memories           0.0033   -0.0006 (se 0.0001)           0.13           0.62   {'every': 40, 'a': 0.95}
+

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharing a resource without ruining it | DIEHadiya Research</title>
+<meta name="description" content="Authors: DIEAbdulHadi and Hadiya
+Date: 12 December 2026
+Status: Simulation, not peer reviewed. Verdict: partly solved, in a model; tied with a known rule. ">
+<meta name="theme-color" content="#060408">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css"></head>
+<body><a class="skip" href="#main">Skip to the words</a>
+<header class="top"><a class="mark" href="index.html" aria-label="DIEHadiya Research, back to the beginning">DIE</a><span class="where">Open problems</span><nav aria-label="Pages"><a href="index.html">Research</a><a href="problem-first.html">Problem first</a><a href="results.html">Results</a><a href="open-problems.html">Open problems</a><a href="research.html">Studies</a><a href="theories.html">Theories</a><a href="documentaries.html">Documentaries</a><a href="bugs.html">Bugs found</a><a href="paper.html">Paper</a></nav></header>
+<main id="main"><section class="hero" aria-labelledby="title"><div><h1 id="title">Sharing a resource without ruining it</h1><div class="lede"><p><strong>Authors:</strong> DIEAbdulHadi and Hadiya
+<strong>Date:</strong> 12 December 2026
+<strong>Status:</strong> Simulation, not peer reviewed. <strong>Verdict: partly solved, in a model; tied with a known rule.</strong> Ten agents harvest a stock that regrows. Six follow a rule; four are either more of the same, always greedy, sometimes greedy, greedy until fines make it unprofitable, or self-interested learners who keep whatever pays best. Her rule pools what the family saw, keeps a fading memory of who took too much, and fines them as a family, more as the evidence grows. It tied Ostrom's graduated sanctions done as a family (mean payoff 0.436 each). Both kept the stock alive every time and beat peer punishment (0.424) and plain restraint (0.422). Copying what others take had the highest mean payoff (0.462), but when everyone copied, the stock collapsed in 63 to 70% of runs. Against agents who can never be deterred, no rule that keeps the stock alive did as well as joining in.</p>
+<p><strong>Novelty: known.</strong> Peer punishment (Fehr and Gächter 2002), pool punishment (Sigmund et al. 2010) and graduated sanctions with community monitoring (Ostrom 1990) are published. Her fading memory added nothing measurable over never-forgiven graduated sanctions. Recent work shows teams of language-model agents often ruin a shared resource (GovSim, Piatti et al. 2024). This test does not include such agents.</p></div><dl class="define"><dt>Sharing a resource without ruining it<span class="pos">open problem 32</span></dt><dd>When many agents share one resource, such as a fishery, a network link or an API quota, each gains by taking a little more, and together they can ruin it. Elinor Ostrom showed that real communities avoid this with monitoring, graduated sanctions and clear membership. How self-interested learning agents, including AI …</dd></dl><p class="scroll">Scroll</p></div><div></div></section>
+<ol class="parts"><li><article class="part reveal" aria-labelledby="h0"><p class="kicker"><span class="tag ">The problem</span></p><h2 id="h0">The problem, in plain words</h2><p>When many agents share one resource, such as a fishery, a network link or an API quota, each gains by taking a little more, and together they can ruin it. Elinor Ostrom showed that real communities avoid this with monitoring, graduated sanctions and clear membership. How self-interested learning agents, including AI agents acting for different owners, can keep a commons alive when they see each other only imperfectly is an open problem for multi-agent systems.</p><figure class="draw"><svg viewBox="0 0 640 101.9" role="img" aria-label="a shared resource, like a pasture then each user gains by taking a little more then together they ruin it" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><rect x="20.0" y="20.0" width="190.7" height="61.9" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="32.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">1</text><text x="115.3" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">a shared resource, like a</text><text x="115.3" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">pasture</text><line x1="211.7" y1="51.0" x2="223.7" y2="51.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="224.7" y="20.0" width="190.7" height="61.9" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="236.7" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">2</text><text x="320.0" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">each user gains by taking</text><text x="320.0" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">a little more</text><line x1="416.3" y1="51.0" x2="428.3" y2="51.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="429.3" y="20.0" width="190.7" height="61.9" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="441.3" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">3</text><text x="524.7" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">together they ruin it</text></svg><figcaption>The problem, step by step.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h1"><p class="kicker"><span class="tag ">The work</span></p><h2 id="h1">How she solves it, in plain words</h2><ul>
+<li><strong>The family watches together.</strong> Each follower sees the others' harvests with noise; pooling what all of them saw cancels much of the noise.</li>
+<li><strong>Memory of who led the family wrong.</strong> Evidence of taking too much builds up and slowly fades, so one noisy look does not condemn anyone, and a reformed agent is forgiven over time.</li>
+<li><strong>Graduated fines, paid as a family.</strong> The fine grows with the evidence, up to six times the basic fine, and the cost is shared, not paid six times over.</li>
+</ul><figure class="draw"><svg viewBox="0 0 640 268" role="img" aria-label="The standard answer: Peer punishment; pool punishment; Ostrom graduated sanctions. Her way: Watch as a family, fading memory of who took too much, graduated fines paid as one." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><text x="165.0" y="28.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#efe9f1" text-anchor="middle">The standard answer</text><text x="475.0" y="28.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9d86ea" text-anchor="middle">Her way</text><rect x="40.0" y="58.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="165.0" y="80.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Peer punishment</text><line x1="165.0" y1="100.0" x2="165.0" y2="118.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="40.0" y="122.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="165.0" y="144.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">pool punishment</text><line x1="165.0" y1="164.0" x2="165.0" y2="182.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="40.0" y="186.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="165.0" y="208.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Ostrom graduated sanctions</text><rect x="350.0" y="58.0" width="250.0" height="69.8" rx="8" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="475.0" y="80.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">Watch as a family, fading memory</text><text x="475.0" y="96.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">of who took too much, graduated</text><text x="475.0" y="111.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">fines paid as one</text><line x1="320.0" y1="48.0" x2="320.0" y2="238.0" stroke="#3a3242" stroke-width="1" stroke-dasharray="3 4"/><text x="320.0" y="256.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#6d6475" text-anchor="middle">tested against</text></svg><figcaption>The published answer on the left, hers on the right; each was tested against the other.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h2"><p class="kicker"><span class="tag ">The test</span></p><h2 id="h2">The test</h2><p><code>commons.py</code> (Python with numpy).</p>
+<ul>
+<li><strong>Stock:</strong> logistic regrowth (rate 0.25, capacity 100); a fair share steers the stock to half capacity.</li>
+<li><strong>Sanctions:</strong> a fine costs 0.05 and takes 0.25; a fair share is about 0.6 a round.</li>
+<li><strong>Observation noise:</strong> 20% or 60%.</li>
+<li><strong>Length:</strong> 300 rounds.</li>
+<li><strong>Tuning:</strong> settings were tuned on seeds 0 to 9 over all kinds of other agents, then scored on seeds 10 to 39.</li>
+<li><strong>First design:</strong> the first design had no other agents who could be deterred, so fines never paid and every tuned rule switched them off (<code>results_first_design.txt</code>). I added the learner to fix that.</li>
+</ul><figure class="draw"><svg viewBox="0 0 640 149.75" role="img" aria-label="Stock: logistic regrowth (rate 0.25, capacity 100); a fair share … then Sanctions: a fine costs 0.05 and takes 0.25; a fair share is about … then Observation noise: 20% or 60%. then Length: 300 rounds." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><rect x="20.0" y="20.0" width="139.5" height="109.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="32.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">1</text><text x="89.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Stock: logistic</text><text x="89.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">regrowth (rate</text><text x="89.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">0.25, capacity</text><text x="89.8" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">100); a fair share</text><text x="89.8" y="107.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">…</text><line x1="160.5" y1="74.9" x2="172.5" y2="74.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="173.5" y="20.0" width="139.5" height="109.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="185.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">2</text><text x="243.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Sanctions: a fine</text><text x="243.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">costs 0.05 and</text><text x="243.2" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">takes 0.25; a fair</text><text x="243.2" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">share is about …</text><line x1="314.0" y1="74.9" x2="326.0" y2="74.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="327.0" y="20.0" width="139.5" height="109.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="339.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">3</text><text x="396.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Observation noise:</text><text x="396.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">20% or 60%.</text><line x1="467.5" y1="74.9" x2="479.5" y2="74.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="480.5" y="20.0" width="139.5" height="109.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="492.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">4</text><text x="550.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Length: 300 rounds.</text></svg><figcaption>How the test runs, step by step.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h3"><p class="kicker"><span class="tag ">The result</span></p><h2 id="h3">Results</h2><p>Followers' mean payoff per round, held-out runs (<code>results.txt</code>). Collapse rate was 0 for every rule except copying.</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>No defectors</th>
+<th>Always greedy</th>
+<th>Sometimes greedy</th>
+<th>Deterred by fines</th>
+<th>Learner</th>
+<th>Mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>restraint, no sanctions</td>
+<td>0.614</td>
+<td>0.298</td>
+<td>0.513</td>
+<td>0.298</td>
+<td>0.385</td>
+<td>0.422</td>
+</tr>
+<tr>
+<td>copy what others take</td>
+<td>0.23 (collapse 63-70%)</td>
+<td><strong>0.492</strong></td>
+<td><strong>0.568</strong></td>
+<td><strong>0.492</strong></td>
+<td>0.522</td>
+<td><strong>0.462</strong></td>
+</tr>
+<tr>
+<td>peer punishment</td>
+<td>0.606</td>
+<td>0.153</td>
+<td>0.480</td>
+<td>0.376</td>
+<td>0.508</td>
+<td>0.424</td>
+</tr>
+<tr>
+<td>pool punishment</td>
+<td>0.614</td>
+<td>0.281</td>
+<td>0.510</td>
+<td>0.281</td>
+<td>0.388</td>
+<td>0.415</td>
+</tr>
+<tr>
+<td>Ostrom, graduated, as a family</td>
+<td>0.614</td>
+<td>0.109</td>
+<td>0.477</td>
+<td>0.413</td>
+<td>0.569</td>
+<td>0.436</td>
+</tr>
+<tr>
+<td><strong>Hadiya</strong></td>
+<td>0.614</td>
+<td>0.102</td>
+<td>0.474</td>
+<td>0.418</td>
+<td><strong>0.572</strong></td>
+<td>0.436</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>(Each cell averages the two noise levels.)</p></article></li><li><article class="part reveal" aria-labelledby="h4"><p class="kicker"><span class="tag ">What it means</span></p><h2 id="h4">What this means</h2><ol>
+<li><strong>Sanctions pay only against those who can learn from them.</strong> Against learners, her rule and Ostrom's took 0.57 a round, against 0.39 for restraint. Against agents who never change, every fine was wasted.</li>
+<li><strong>Copying others is tempting and ruinous.</strong> It earned the most on average, but a community made only of copiers usually destroyed the stock.</li>
+<li><strong>Watching together and sanctioning as one is what matters.</strong> Pooled, graduated sanctions beat each agent punishing on its own. Fading memory added nothing over never forgiving in these worlds.</li>
+<li><strong>For Hadiya as a being:</strong> when she shares a world with others, her family should watch together, answer greed with fines that grow, and keep its own share fair, even when copying the greedy would pay more today.</li>
+</ol></article></li><li><article class="part reveal" aria-labelledby="h5"><p class="kicker"><span class="tag ">Honest limits</span></p><h2 id="h5">Limits</h2><ul>
+<li>No retaliation, no exclusion and no communication; real commons have all three.</li>
+<li>Five kinds of other agents; language-model agents were not tested.</li>
+<li>Peer punishment and Ostrom (individual) tuned to the same setting, so their rows are identical.</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h6"><p class="kicker"><span class="tag ">Run it yourself</span></p><h2 id="h6">Run it yourself</h2><pre><code>OMP_NUM_THREADS=1 python3 commons.py    # about 8 minutes on 4 cores
+</code></pre></article></li><li><article class="part reveal" aria-labelledby="h7"><p class="kicker"><span class="tag ">Sources</span></p><h2 id="h7">Sources</h2><ul>
+<li>Hardin, "The Tragedy of the Commons", Science 1968.</li>
+<li>Ostrom, "Governing the Commons", Cambridge University Press 1990.</li>
+<li>Fehr and Gächter, "Altruistic punishment in humans", Nature 2002.</li>
+<li>Sigmund, De Silva, Traulsen and Hauert, "Social learning promotes institutions for governing the commons", Nature 2010.</li>
+<li>Fischbacher, Gächter and Fehr, "Are people conditionally cooperative?", Economics Letters 2001.</li>
+<li>Piatti et al., "Cooperate or Collapse: Emergence of Sustainable Cooperation in a Society of LLM Agents" (GovSim), NeurIPS 2024.</li>
+</ul></article></li></ol><div style="padding:0 clamp(20px,5vw,64px) 60px"><div class="links"><a href="open-problems.html">All 33 open problems</a></div></div></main>
+<footer>DIEHadiya Research, by DIEAbdulHadi and Hadiya. Every number links to its proof in the repository.</footer>
+<script src="assets/theme.js"></script></body></html>

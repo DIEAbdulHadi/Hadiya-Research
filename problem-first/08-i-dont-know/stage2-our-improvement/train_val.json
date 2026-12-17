@@ -1,0 +1,38 @@
+[
+{
+"seed": 100,
+"val": true,
+"secs": 720.0069162845612,
+"max_diff_from_stage1": null
+},
+{
+"seed": 102,
+"val": true,
+"secs": 722.8903222084045,
+"max_diff_from_stage1": null
+},
+{
+"seed": 101,
+"val": true,
+"secs": 728.572671175003,
+"max_diff_from_stage1": null
+},
+{
+"seed": 103,
+"val": true,
+"secs": 739.0694172382355,
+"max_diff_from_stage1": null
+},
+{
+"seed": 104,
+"val": true,
+"secs": 606.7412388324738,
+"max_diff_from_stage1": null
+},
+{
+"seed": 105,
+"val": true,
+"secs": 604.7650818824768,
+"max_diff_from_stage1": null
+}
+]

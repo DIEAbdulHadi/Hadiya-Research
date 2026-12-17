@@ -1,0 +1,309 @@
+diff --git a/lib/kdl/kdl.yy b/lib/kdl/kdl.yy
+index 6ff8b09..0385be0 100644
+--- a/lib/kdl/kdl.yy
++++ b/lib/kdl/kdl.yy
+@@ -27,6 +27,11 @@ rule
+                  | node_decl ws_star empty_childrens node_children                 { val[0].tap { |x| x.children = val[3] } }
+                  | node_decl ws_star node_children empty_childrens                 { val[0].tap { |x| x.children = val[2] } }
+                  | node_decl ws_star empty_childrens node_children empty_childrens { val[0].tap { |x| x.children = val[3] } }
++                 | node_decl ws_star node_children ws_plus                         { val[0].tap { |x| x.children = val[2] } }
++                 | node_decl ws_star empty_childrens ws_plus                       { val[0].tap { |x| x.children = [] } }
++                 | node_decl ws_star empty_childrens node_children ws_plus         { val[0].tap { |x| x.children = val[3] } }
++                 | node_decl ws_star node_children empty_childrens ws_plus         { val[0].tap { |x| x.children = val[2] } }
++                 | node_decl ws_star empty_childrens node_children empty_childrens ws_plus { val[0].tap { |x| x.children = val[3] } }
+   node_decl      : identifier                           { @output_module::Node.new(val[0]) }
+                  | node_decl ws_plus value              { val[0].tap { |x| x.arguments << val[2] } }
+                  | node_decl ws_star slashdash value    { val[0] }
+diff --git a/lib/kdl/tokenizer.rb b/lib/kdl/tokenizer.rb
+index 7af226f..7b8a200 100644
+--- a/lib/kdl/tokenizer.rb
++++ b/lib/kdl/tokenizer.rb
+@@ -49,7 +49,7 @@ module KDL
+ 
+     OTHER_NON_IDENTIFIER_CHARS = ("\x0".."\x20").to_a - WHITESPACE
+ 
+-    NON_IDENTIFIER_CHARS = Regexp.escape "#{SYMBOLS.keys.join}()[]/\\\"##{WHITESPACE.join}#{OTHER_NON_IDENTIFIER_CHARS.join}"
++    NON_IDENTIFIER_CHARS = Regexp.escape "#{SYMBOLS.keys.join}()[]/\\\"##{WHITESPACE.join}#{NEWLINES.join}#{OTHER_NON_IDENTIFIER_CHARS.join}"
+     IDENTIFIER_CHARS = /[^#{NON_IDENTIFIER_CHARS}]/
+     INITIAL_IDENTIFIER_CHARS = /[^#{NON_IDENTIFIER_CHARS}0-9]/
+ 
+@@ -167,7 +167,7 @@ module KDL
+             self.context = :keyword
+             @buffer = +c
+             traverse(1)
+-          when '-'
++          when '-', '+'
+             n = self[@index + 1]
+             if n =~ /[0-9]/
+               n2 = self[@index + 2]
+@@ -183,7 +183,7 @@ module KDL
+               traverse(1)
+             end
+             @buffer = +c
+-          when /[0-9+]/
++          when /[0-9]/
+             n = self[@index + 1]
+             if c == '0' && n =~ /[box]/
+               traverse(2)
+@@ -221,15 +221,16 @@ module KDL
+               self.context = :single_line_comment
+               traverse(2)
+             elsif self[@index + 1] == '*'
++              # a block comment is whitespace, so it ends in a WS token like any other
++              self.context = :whitespace
++              @buffer = +''
+               self.context = :multi_line_comment
+               @comment_nesting = 1
+               traverse(2)
+             elsif self[@index + 1] == '-'
+               return token(:SLASHDASH, '/-').tap { traverse(2) }
+             else
+-              self.context = :ident
+-              @buffer = +c
+-              traverse(1)
++              raise_error "Unexpected character \"/\""
+             end
+           when *WHITESPACE
+             self.context = :whitespace
+@@ -262,7 +263,7 @@ module KDL
+             case @buffer
+             when 'true', 'false', 'null', 'inf', '-inf', 'nan'
+               raise_error "Identifier cannot be a literal"
+-            when /\A\.\d/
++            when /\A[+-]?\.\d/
+               raise_error "Identifier cannot look like an illegal float"
+             else
+               return token(:IDENT, -@buffer)
+@@ -290,9 +291,9 @@ module KDL
+             @buffer << c
+             c2 = self[@index + 1]
+             @buffer << c2
+-            if c2.match?(NEWLINES_PATTERN)
++            if c2.match?(NEWLINES_PATTERN) || WHITESPACE.include?(c2)
+               i = 2
+-              while self[@index + i]&.match?(NEWLINES_PATTERN)
++              while self[@index + i]&.match?(NEWLINES_PATTERN) || WHITESPACE.include?(self[@index + i])
+                 @buffer << self[@index + i]
+                 i+=1
+               end
+@@ -411,6 +412,8 @@ module KDL
+             if @comment_nesting == 0
+               revert_context
+             end
++          elsif c.nil?
++            raise_error "Unterminated multi-line comment"
+           else
+             traverse(1)
+           end
+@@ -541,7 +544,7 @@ module KDL
+ 
+       token(:INTEGER, Integer(munch_underscores(s), 10), format: '%d')
+     rescue => e
+-      if s[0] =~ INITIAL_IDENTIFIER_CHARS && s[1..-1].each_char.all? { |c| c =~ IDENTIFIER_CHARS }
++      if s !~ /\A[+-]?\.?\d/ && s[0] =~ INITIAL_IDENTIFIER_CHARS && s[1..-1].each_char.all? { |c| c =~ IDENTIFIER_CHARS }
+         token(:IDENT, -s)
+       else
+         raise_error(e)
+@@ -565,7 +568,7 @@ module KDL
+     end
+ 
+     def parse_hexadecimal(s)
+-      token(:INTEGER, Integer(munch_underscores(s), 16))
++      token(:INTEGER, Integer(munch_underscores(s, '0-9a-fA-F'), 16))
+     rescue ArgumentError => e
+       raise_error(e)
+     end
+@@ -582,8 +585,8 @@ module KDL
+       raise_error(e)
+     end
+ 
+-    def munch_underscores(s)
+-      s.chomp('_').squeeze('_')
++    def munch_underscores(s, digits = '0-9')
++      s.gsub(/(?<=[#{digits}])_+/, '')
+     end
+ 
+     def unescape_ws(string)
+@@ -595,25 +598,28 @@ module KDL
+       end
+     end
+ 
+-    UNESCAPE        = /\\(?:[#{WHITESPACE.join}#{NEWLINES.join}\r]+|[^u])/
+-    UNESCAPE_NON_WS = /\\(?:[^u])/
++    # One pass over the string, so that the result of one escape is never read as another
++    # (an escaped backslash followed by "u{41}" stays as the text \u{41}).
++    UNESCAPE        = /\\(?:u(?:\{([^}]*)\})?|[#{WHITESPACE.join}#{NEWLINES.join}\r]+|.)/m
++    UNESCAPE_NON_WS = /\\(?:u(?:\{([^}]*)\})?|.)/m
+ 
+     def unescape_non_ws(string)
+       unescape(string, UNESCAPE_NON_WS)
+     end
+ 
+     def unescape(string, rgx = UNESCAPE)
+-      string
+-        .gsub(rgx) { |m| replace_esc(m) }
+-        .gsub(/\\u\{[0-9a-fA-F]+\}/) do |m|
+-          digits = m[3..-2]
+-          raise_error "Invalid code point #{m}" if digits.length > 6
+-          i = Integer(digits, 16)
+-          if i < 0 || i > 0x10FFFF || (0xD800..0xDFFF).include?(i)
+-            raise_error "Invalid code point #{m}"
+-          end
+-          i.chr(Encoding::UTF_8)
+-        end
++      string.gsub(rgx) do |m|
++        m.start_with?('\\u') ? unescape_unicode(m, Regexp.last_match(1)) : replace_esc(m)
++      end
++    end
++
++    def unescape_unicode(m, digits)
++      raise_error "Invalid unicode escape #{m.inspect}" unless digits&.match?(/\A[0-9a-fA-F]{1,6}\z/)
++      i = Integer(digits, 16)
++      if i > 0x10FFFF || (0xD800..0xDFFF).include?(i)
++        raise_error "Invalid code point #{m}"
++      end
++      i.chr(Encoding::UTF_8)
+     end
+ 
+     def replace_esc(m)
+@@ -626,7 +632,7 @@ module KDL
+       when '\b'   then "\b"
+       when '\f'   then "\f"
+       when '\s'   then ' '
+-      when /\\[#{WHITESPACE.join}#{NEWLINES.join}]+/ then ''
++      when /\\[#{WHITESPACE.join}#{NEWLINES.join}\r]+/ then ''
+       else raise_error "Unexpected escape #{m.inspect}"
+       end
+     end
+@@ -641,8 +647,8 @@ module KDL
+       else
+         *lines, indent = lines
+       end
+-      return "" if lines.empty?
+       raise_error "Invalid multiline string final line" unless indent.match?(WS_STAR)
++      return "" if lines.empty?
+       valid = /\A#{Regexp.escape(indent)}(.*)/
+ 
+       lines.map do |line|
+diff --git a/lib/kdl/v1/tokenizer.rb b/lib/kdl/v1/tokenizer.rb
+index 6c88445..e1b1353 100644
+--- a/lib/kdl/v1/tokenizer.rb
++++ b/lib/kdl/v1/tokenizer.rb
+@@ -230,6 +230,8 @@ module KDL
+               if @comment_nesting == 0
+                 revert_context
+               end
++            elsif c.nil?
++              raise_error "Unterminated multi-line comment"
+             else
+               traverse(1)
+             end
+diff --git a/test/parser_test.rb b/test/parser_test.rb
+index e2c6705..bb5aa24 100644
+--- a/test/parser_test.rb
++++ b/test/parser_test.rb
+@@ -528,6 +528,64 @@ class ParserTest < Minitest::Test
+     assert_equal nodes, doc
+   end
+ 
++  def test_escaped_backslash_before_unicode_escape
++    doc = @parser.parse('n1 "\\\\u{41}" "\\\\\\u{41}"')
++    nodes = KDL.build { n1 "\\u{41}", "\\A" }
++    assert_equal nodes, doc
++  end
++
++  def test_malformed_unicode_escapes
++    ['"\\u0041"', '"\\u{}"', '"\\u{zz}"', '"\\u{ 41}"', '"\\u{0000041}"'].each do |s|
++      assert_raises(::KDL::ParseError) { @parser.parse("n1 #{s}") }
++    end
++  end
++
++  def test_whitespace_escape_before_newline
++    assert_equal KDL.build { n1 "ab" }, @parser.parse("n1 \"a\\   \n  b\"")
++  end
++
++  def test_newline_code_points_end_identifiers
++    ["\u0085", "\u2028", "\u2029"].each do |nl|
++      assert_equal KDL.build { n1 "a"; b }, @parser.parse("n1 a#{nl}b")
++    end
++  end
++
++  def test_plus_sign_identifiers
++    assert_equal KDL.build { n1 "+y", "+.y" }, @parser.parse("n1 +y +.y")
++    assert_equal KDL.build { n1 5 }, @parser.parse("n1 +5")
++  end
++
++  def test_identifiers_that_look_like_numbers
++    ["-.5", "+.5x", "-4+9", "-4x"].each do |s|
++      assert_raises(::KDL::ParseError) { @parser.parse("n1 #{s}") }
++    end
++  end
++
++  def test_trailing_underscores_in_numbers
++    assert_equal KDL.build { n1 1, 1, 7, 1, 100.0 }, @parser.parse("n1 1__ 0x1__ 0o7__ 0b1__ 1__e2")
++  end
++
++  def test_space_and_comment_after_children
++    assert_equal KDL.build { a; b }, @parser.parse("a {} \nb {} // c\n")
++  end
++
++  def test_block_comment_is_whitespace
++    assert_equal KDL.build { n1 1, 2 }, @parser.parse("n1/* c */1/* c */2")
++  end
++
++  def test_lone_slash
++    assert_raises(::KDL::ParseError) { @parser.parse("/ x") }
++    assert_raises(::KDL::ParseError) { @parser.parse("n1 /") }
++  end
++
++  def test_multiline_string_final_line_must_be_whitespace
++    assert_raises(::KDL::ParseError) { @parser.parse("n1 \"\"\"\nx y\"\"\"") }
++  end
++
++  def test_whitespace_escape_before_crlf
++    assert_equal KDL.build { n1 "ab" }, @parser.parse("n1 \"a\\\r\n  b\"")
++  end
++
+   def test_node_type
+     doc = @parser.parse <<~KDL
+       (foo)node
+diff --git a/test/tokenizer_test.rb b/test/tokenizer_test.rb
+index 1d463cf..4fc619b 100644
+--- a/test/tokenizer_test.rb
++++ b/test/tokenizer_test.rb
+@@ -133,6 +133,15 @@ class TokenizerTest < Minitest::Test
+     assert_equal eof(1, 20), tokenizer.next_token
+   end
+ 
++  def test_unterminated_multiline_comment
++    ["/*", "foo /*bar", "foo /* /* bar */", "foo {/*"].each do |input|
++      tokenizer = ::KDL::Tokenizer.new(input)
++      assert_raises(::KDL::ParseError) do
++        loop { break if tokenizer.next_token[0] == false }
++      end
++    end
++  end
++
+   def test_utf8
+     assert_equal t(:IDENT, '😁'), ::KDL::Tokenizer.new("😁").next_token
+     assert_equal t(:STRING, '😁'), ::KDL::Tokenizer.new('"😁"').next_token
+diff --git a/test/v1/tokenizer_test.rb b/test/v1/tokenizer_test.rb
+index b5349eb..d5c933e 100644
+--- a/test/v1/tokenizer_test.rb
++++ b/test/v1/tokenizer_test.rb
+@@ -120,6 +120,15 @@ class KDL::V1::TokenizerTest < Minitest::Test
+     assert_equal eof(1, 20), tokenizer.next_token
+   end
+ 
++  def test_unterminated_multiline_comment
++    ["/*", "foo /*bar", "foo /* /* bar */", "foo {/*"].each do |input|
++      tokenizer = ::KDL::V1::Tokenizer.new(input)
++      assert_raises(::KDL::ParseError) do
++        loop { break if tokenizer.next_token[0] == false }
++      end
++    end
++  end
++
+   def test_utf8
+     assert_equal t(:IDENT, '😁'), ::KDL::V1::Tokenizer.new("😁").next_token
+     assert_equal t(:STRING, '😁'), ::KDL::V1::Tokenizer.new('"😁"').next_token

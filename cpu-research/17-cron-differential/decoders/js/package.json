@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "The three JavaScript cron libraries of study 17, at the versions I tested",
+  "dependencies": { "cron": "4.4.2", "cron-parser": "5.10.7", "croner": "11.1.0" }
+}

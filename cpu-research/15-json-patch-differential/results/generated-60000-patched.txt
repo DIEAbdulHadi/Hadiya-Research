@@ -1,0 +1,22 @@
+60,000 generated patches (seed 1), with my fast-json-patch and rfc6902 patches
+60000 cases: accept/reject split 15220, accepted but results differ 1512
+crashes (incl. circular results): {'bruth': 248, 'go-jsonpatch': 89}
+  python-jsonpatch   alone accepting     0  alone rejecting     0  alone on value     0
+  fjp                alone accepting   209  alone rejecting     0  alone on value     0
+  rfc6902            alone accepting     0  alone rejecting     0  alone on value     0
+  jsonjoy            alone accepting   116  alone rejecting     0  alone on value     0
+  dharmafly          alone accepting   787  alone rejecting    27  alone on value     0
+  bruth              alone accepting   864  alone rejecting   577  alone on value    60
+  immutable          alone accepting  8192  alone rejecting   130  alone on value   602
+  go-jsonpatch       alone accepting   213  alone rejecting   681  alone on value   243
+  rust-json-patch    alone accepting     0  alone rejecting     0  alone on value     0
+
+Each patched library against only python-jsonpatch and the Rust json-patch (the two that never stand alone):
+  fjp      released  60000 cases: accept/reject split 1446, accepted but results differ 0
+                     crashes (incl. circular results): {'fjp': 106}
+  fjp      patched   60000 cases: accept/reject split 746, accepted but results differ 0
+                     crashes (incl. circular results): {}
+  rfc6902  released  60000 cases: accept/reject split 585, accepted but results differ 0
+                     crashes (incl. circular results): {}
+  rfc6902  patched   60000 cases: accept/reject split 137, accepted but results differ 0
+                     crashes (incl. circular results): {}

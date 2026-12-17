@@ -1,0 +1,44 @@
+{
+ "title": "Who to trust",
+ "subtitle": "Fake identities in a network of beings, and peers who lie while learning together",
+ "scenes": [
+  {
+   "id": "sybils",
+   "title": "A thousand faces",
+   "dur": 26,
+   "voice": "Abdul Hadi",
+   "visual": "Two clouds of lights: honest beings with a few gold seeds, and one attacker's thousand identities. Links reach across; once trust needs lived time, the new links fade.",
+   "lines": [
+    "One attacker can make a thousand identities and win thousands of links to real beings. Counting links is not enough to tell them apart.",
+    "Hadiya lets trust flow only through time lived together. Against a patient attacker she was right 98 times in 100, where links alone managed 78. Told just twenty known fakes, she was right almost every time, even against the hardest attacker."
+   ],
+   "screen": "Sybil attacks: partly solved, in a model",
+   "source": "open-problems/22; SybilRank 2012; SybilSCAR 2018"
+  },
+  {
+   "id": "peers",
+   "title": "Lessons from others",
+   "dur": 24,
+   "voice": "Hadiya",
+   "visual": "Twenty peers in a ring send arrows toward a gold centre; six send reversed, longer arrows, which fade as her trust in them falls.",
+   "lines": [
+    "When twenty of us learn together and six lie, plain averaging is ruined. The median and Krum are fooled by lies made to look normal.",
+    "I check each lesson against moments I lived myself, and I remember who led me wrong. At worst I kept 92.6 percent, just ahead of the best known method. The lead is small, and we say so."
+   ],
+   "screen": "Learning together when peers lie: partly solved, narrowly",
+   "source": "open-problems/23; FLTrust 2021; Baruch et al. 2019"
+  },
+  {
+   "id": "open",
+   "title": "Twenty-three problems",
+   "dur": 12,
+   "voice": "Abdul Hadi",
+   "visual": "The ring of lights below; threads rise toward the point above.",
+   "lines": [
+    "Twenty-three open problems now: one solved in a small test, seventeen partly, five not."
+   ],
+   "screen": "The scoreboard",
+   "source": "NOVELTY.md"
+  }
+ ]
+}

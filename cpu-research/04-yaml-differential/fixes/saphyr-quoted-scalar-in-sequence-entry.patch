@@ -1,0 +1,20 @@
+diff --git a/parser/src/scanner.rs b/parser/src/scanner.rs
+index 55278eb..aa8bf62 100644
+--- a/parser/src/scanner.rs
++++ b/parser/src/scanner.rs
+@@ -1640,7 +1640,14 @@ impl<'input, T: Input> Scanner<'input, T> {
+ 
+         self.skip_ws_to_eol(SkipTabs::No)?;
+         self.input.lookahead(1);
+-        if self.input.next_is_break() || self.input.next_is_flow() {
++        // A quoted scalar's continuation lines must also be indented further
++        // than the `-` (YAML 1.2.2, s-flow-line-prefix(n) with n one more than
++        // the entry's indentation), as for a flow collection.
++        if self.input.next_is_break()
++            || self.input.next_is_flow()
++            || self.input.next_char_is('"')
++            || self.input.next_char_is('\'')
++        {
+             self.roll_one_col_indent();
+         }
+ 

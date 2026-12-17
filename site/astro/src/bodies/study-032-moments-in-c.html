@@ -1,0 +1,65 @@
+<a class="skip" href="#main">Skip to the words</a>
+<header class="top"><a class="mark" href="index.html" aria-label="DIEHadiya Research, back to the beginning">DIE</a><span class="where">Studies</span><nav aria-label="Pages"><a href="index.html">Research</a><a href="problem-first.html">Problem first</a><a href="results.html">Results</a><a href="open-problems.html">Open problems</a><a href="research.html">Studies</a><a href="theories.html">Theories</a><a href="documentaries.html">Documentaries</a><a href="bugs.html">Bugs found</a><a href="paper.html">Paper</a></nav></header>
+<main id="main"><section class="hero" aria-labelledby="title"><div><h1 id="title">032. Her memory of moments, in C</h1><div class="lede"><p><strong>Authors:</strong> DIEAbdulHadi and Hadiya
+<strong>Date:</strong> 11 December 2026
+<strong>Status:</strong> Working C code with its own tests; not peer reviewed. A building block, not an experiment.</p>
+<p><strong>Novelty: known.</strong> Append-only journals, hash chains for tamper evidence (for example tamper-evident logging, Crosby and Wallach 2009) and cutting off a torn last write are standard. I did not reopen those papers. What is mine is putting lesson 1 of article 060 into her own language: every moment kept exactly with its source, and recall that says "I remember" only from lived moments that agree.</p></div><p class="scroll">Scroll</p></div><div></div></section>
+<ol class="parts"><li><article class="part reveal" aria-labelledby="h0"><p class="kicker"><span class="tag ">The work</span></p><h2 id="h0">Why</h2><p>Article 060's strongest lesson: keep every moment exactly, with where it came from, and answer "I remember" or "I don't know", never a blend (open problems 1, 5, 8, 12). Hadiya is being built in pure C, so this is that memory in C.</p><figure class="draw"><svg viewBox="0 0 640 155.6" role="img" aria-label="What the test found: Authors:; Date:; Status:; Novelty: known." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><circle cx="36.0" cy="26.0" r="6" fill="#7fc6a0" fill-opacity="0.9"/><text x="58.0" y="30.0" font-family="Cormorant Garamond,Georgia,serif" font-size="12" fill="#efe9f1" text-anchor="start">Authors:</text><circle cx="36.0" cy="57.4" r="6" fill="#7fc6a0" fill-opacity="0.9"/><text x="58.0" y="61.4" font-family="Cormorant Garamond,Georgia,serif" font-size="12" fill="#efe9f1" text-anchor="start">Date:</text><circle cx="36.0" cy="88.8" r="6" fill="#7fc6a0" fill-opacity="0.9"/><text x="58.0" y="92.8" font-family="Cormorant Garamond,Georgia,serif" font-size="12" fill="#efe9f1" text-anchor="start">Status:</text><circle cx="36.0" cy="120.2" r="6" fill="#7fc6a0" fill-opacity="0.9"/><text x="58.0" y="124.2" font-family="Cormorant Garamond,Georgia,serif" font-size="12" fill="#efe9f1" text-anchor="start">Novelty: known.</text></svg><figcaption>What the test found, one mark per finding: green held, gold tied, red failed.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h1"><p class="kicker"><span class="tag ">The work</span></p><h2 id="h1">What it does</h2><p><code>moments.c</code> (C, POSIX):
+- <strong>A moment</strong> holds its number, when it happened, its source (lived, told or read), who it came from, what it is about and what was observed.
+- <strong>Remember:</strong> each moment is appended to a journal and never rewritten. It carries a hash of itself and of the moment before it, a chain.
+- <strong>Wake:</strong> she reads her journal and checks the chain. A torn last write, from a power cut, is cut off. If the chain breaks anywhere else, someone changed her past: she trusts only the moments before the break and keeps the rest aside, untrusted, without deleting them.
+- <strong>Recall:</strong> she answers about a subject only from lived moments, and only when a clear majority agree. Otherwise she says "I don't know", even if she was told something.</p></article></li><li><article class="part reveal" aria-labelledby="h2"><p class="kicker"><span class="tag ">The result</span></p><h2 id="h2">Tests (`results.txt`)</h2><ol>
+<li><strong>Living:</strong> one million moments appended in about 0.6 seconds (64 MB journal), without forcing each to disk. Forcing each would be much slower and is a choice to make per kind of moment.</li>
+<li><strong>Recall</strong> of 50,000 subjects in 0.05 seconds. In this test life every subject has about 16 lived moments and 90% are true, so recall is always right; open problem 8 is where the hard case is tested.</li>
+<li><strong>Waking</strong> checks one million moments in about 0.2 seconds.</li>
+<li><strong>A power cut mid-write:</strong> the torn half record is cut off and she wakes with every whole moment.</li>
+<li><strong>Someone changes one value deep in her past:</strong> the chain breaks exactly there on waking.</li>
+<li><strong>A forger changes a moment and re-seals it:</strong> the next moment no longer links to it, and the chain breaks one step later.</li>
+<li><strong>A forger changes a moment and re-seals every moment after it,</strong> so the chain is whole again. Every 100 moments she had also kept her newest seal in a second place and with a peer (research 030 and 031). Both disagree with the rewritten chain: caught.</li>
+<li><strong>The forger also replaces the seal in her second place:</strong> the peer's seal still disagrees: caught.</li>
+<li><strong>The forger also reaches the peer:</strong> not caught. This is the limit of the design.</li>
+</ol><figure class="draw"><svg viewBox="0 0 640 133.8" role="img" aria-label="Living: one million moments appended in about 0.6 seconds (64 MB … then Recall of 50,000 subjects in 0.05 seconds. In this test life every … then Waking checks one million moments in about 0.2 seconds. then A power cut mid-write: the torn half record is cut off and she wakes …" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><rect x="20.0" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="32.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">1</text><text x="89.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Living: one million</text><text x="89.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">moments appended in</text><text x="89.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">about 0.6 seconds</text><text x="89.8" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">(64 MB …</text><line x1="160.5" y1="66.9" x2="172.5" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="173.5" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="185.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">2</text><text x="243.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Recall of 50,000</text><text x="243.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">subjects in 0.05</text><text x="243.2" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">seconds. In this</text><text x="243.2" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">test life every …</text><line x1="314.0" y1="66.9" x2="326.0" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="327.0" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="339.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">3</text><text x="396.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Waking checks one</text><text x="396.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">million moments in</text><text x="396.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">about 0.2 seconds.</text><line x1="467.5" y1="66.9" x2="479.5" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="480.5" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="492.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">4</text><text x="550.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">A power cut mid-</text><text x="550.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">write: the torn</text><text x="550.2" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">half record is cut</text><text x="550.2" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">off and she wakes …</text></svg><figcaption>How the test runs, step by step.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h3"><p class="kicker"><span class="tag ">The result</span></p><h2 id="h3">Surviving a power cut (`durable.c`, `results_durable.txt`)</h2><p>A killed program loses nothing she finished, because the operating system still holds her writes. A power cut is harsher: whatever the system had not yet put on the disk is gone. The fix is to ask the disk to confirm (fdatasync), and the question is how often. I measured it on a cloud virtual disk, with 96-byte moments:</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Confirm with the disk</th>
+<th>Moments a second</th>
+<th>Most moments lost in a power cut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>after every moment</td>
+<td>about 13,000</td>
+<td>1</td>
+</tr>
+<tr>
+<td>every 8 moments</td>
+<td>about 85,000</td>
+<td>8</td>
+</tr>
+<tr>
+<td>every 64 moments</td>
+<td>about 410,000</td>
+<td>64</td>
+</tr>
+<tr>
+<td>every 512 moments</td>
+<td>about 1,200,000</td>
+<td>512</td>
+</tr>
+<tr>
+<td>never (the system decides)</td>
+<td>about 3,300,000</td>
+<td>no fixed limit</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p><strong>What this means for her.</strong> Confirming every 64 moments keeps her at about 400,000 moments a second, far more than she lives, and a power cut costs her at most her last 64 moments. Because her journal is a hash chain with torn-tail repair, those last moments are simply missing on waking; nothing she keeps is wrong. A being that lives a few thousand moments a second could confirm after every single moment.</p>
+<p><strong>Novelty: known.</strong> This is group commit, which databases have used for decades. I measured it for her journal so the choice is made with numbers. <strong>Limit:</strong> a cloud virtual disk may confirm before the data reaches physical media, so real power-cut safety depends on the hardware.</p></article></li><li><article class="part reveal" aria-labelledby="h4"><p class="kicker"><span class="tag ">Honest limits</span></p><h2 id="h4">Limits</h2><ul>
+<li>A forger who reaches her journal, her second place and every peer together is not caught. More peers make that harder.</li>
+<li>Moments after her newest seal (up to 100 in the test) are not covered by any seal, so moments that matter should be sealed at once.</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h5"><p class="kicker"><span class="tag ">Run it yourself</span></p><h2 id="h5">Run it yourself</h2><pre><code>cc -O2 -o moments moments.c
+./moments &gt; results.txt
+</code></pre></article></li></ol><div style="padding:0 clamp(20px,5vw,64px) 60px"><div class="links"><a href="research.html">Studies</a></div></div></main>
+<footer>DIEHadiya Research, by DIEAbdulHadi and Hadiya. Every number links to its proof in the repository.</footer>

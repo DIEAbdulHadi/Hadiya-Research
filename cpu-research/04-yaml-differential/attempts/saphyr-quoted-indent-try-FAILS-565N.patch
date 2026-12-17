@@ -1,0 +1,13 @@
+diff --git a/parser/src/scanner.rs b/parser/src/scanner.rs
+index 55278eb..91217c1 100644
+--- a/parser/src/scanner.rs
++++ b/parser/src/scanner.rs
+@@ -2058,7 +2058,7 @@ impl<'input, T: Input> Scanner<'input, T> {
+                 ));
+             }
+ 
+-            if (self.mark.col as isize) < self.indent {
++            if (self.mark.col as isize) <= self.indent && self.flow_level == 0 {
+                 return Err(ScanError::new_str(
+                     start_mark,
+                     "invalid indentation in quoted scalar",

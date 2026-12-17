@@ -1,0 +1,21 @@
+19: model collapse on real digits (12 generations; each gets 30 lived real moments and 300 web items, 30% -> 90% made by the public chain of models). Settings tuned on seeds 0-9, scored on 10-39.
+accuracy: its classifier on real digits; tstr: a classifier trained only on its generator's samples; spread: its generator's within-digit spread / the real digits' (1.0 = same)
+
+learner        accuracy    tstr  spread   setting
+public chain      0.907   0.906    0.64   public chain
+replace           0.907   0.905    0.64   replace
+accumulate        0.960   0.940    0.81   accumulate
+detector          0.960   0.946    0.91   detector@0.7
+lived only        0.942   0.937    0.98   lived
+hadiya v1         0.939   0.935    0.98   hadiya@25,100
+hadiya v2         0.940   0.934    0.98   hadiya@25,50
+  hadiya@25,100   - replace    accuracy +0.032 (se 0.003)
+  hadiya@25,50    - replace    accuracy +0.033 (se 0.002)
+  hadiya@25,100   - accumulate accuracy -0.022 (se 0.002)
+  hadiya@25,50    - accumulate accuracy -0.020 (se 0.002)
+  hadiya@25,100   - detector   accuracy -0.022 (se 0.002)
+  hadiya@25,50    - detector   accuracy -0.020 (se 0.002)
+  hadiya@25,100   - lived only accuracy -0.003 (se 0.001)
+  hadiya@25,50    - lived only accuracy -0.002 (se 0.001)
+last generation, web items hadiya@25,100 kept: 19 of 300 (6 of the 255 model-made ones)
+last generation, web items hadiya@25,50 kept: 11 of 300 (5 of the 255 model-made ones)

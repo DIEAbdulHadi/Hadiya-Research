@@ -1,0 +1,7 @@
+---
+import Page from '../layouts/Page.astro';
+import body from '../bodies/bugs.html?raw';
+const title = "Bugs found | DIEHadiya Research";
+const description = "Bugs in widely used open-source libraries, found by testing them against each other and against their standards, each with a repro and a tested fix.";
+---
+<Page title={title} description={description}><Fragment set:html={body} /></Page>

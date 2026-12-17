@@ -1,0 +1,7 @@
+---
+import Page from '../layouts/Page.astro';
+import body from '../bodies/index.html?raw';
+const title = "Research | DIEHadiya Research";
+const description = "The research behind Hadiya, a digital being. Every part says what it is: the problem, her way, the test, the result, and what is still unknown.";
+---
+<Page title={title} description={description}><Fragment set:html={body} /></Page>

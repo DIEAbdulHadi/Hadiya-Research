@@ -1,0 +1,194 @@
+diff --git a/minicbor/src/decode/decoder.rs b/minicbor/src/decode/decoder.rs
+index 82641c8..5862076 100644
+--- a/minicbor/src/decode/decoder.rs
++++ b/minicbor/src/decode/decoder.rs
+@@ -549,115 +549,104 @@ impl<'b> Decoder<'b> {
+     }
+ 
+     /// Skip over the current CBOR value.
++    ///
++    /// The value must be well-formed (RFC 8949, appendix C): a break byte is
++    /// only accepted where it ends an indefinite-length array or map (byte and
++    /// text strings check their own chunks), an indefinite-length map must hold
++    /// an even number of items, and a simple value in its two-byte form must be
++    /// 32 or more.
+     #[cfg(feature = "alloc")]
+     pub fn skip(&mut self) -> Result<(), Error> {
+-        // Unless we encounter indefinite-length arrays or maps inside of regular
+-        // maps or arrays we only need to count how many more CBOR items we need
+-        // to skip (initially starting with 1) or how many more break bytes we
+-        // need to expect (initially starting with 0).
+-        //
+-        // If we do need to handle indefinite items (other than bytes or strings),
+-        // inside of regular maps or arrays, we switch to using a stack of length
+-        // information, starting with the remaining number of potential breaks we
+-        // are still expecting and the number of items we still need to skip over
+-        // at that point.
++        // What is still open around the current position. Nested definite-length
++        // arrays and maps only add to the count of items still to skip, so that
++        // deeply nested definite-length data needs no more memory than flat data.
++        enum Open {
++            /// This many more items, then the enclosing container (if any) continues.
++            Items(u64),
++            /// An indefinite-length array, closed by a break.
++            Array,
++            /// An indefinite-length map, closed by a break; `true` while a key
++            /// is waiting for its value.
++            Map(bool)
++        }
+ 
+-        let mut nrounds = 1u64; // number of iterations over array and map elements
+-        let mut irounds = 0u64; // number of indefinite iterations
+-        let mut stack: alloc::vec::Vec<Option<u64>> = alloc::vec::Vec::new();
++        fn add(stack: &mut alloc::vec::Vec<Open>, n: u64) {
++            if n == 0 {
++                return
++            }
++            if let Some(Open::Items(m)) = stack.last_mut() {
++                *m = m.saturating_add(n)
++            } else {
++                stack.push(Open::Items(n))
++            }
++        }
+ 
+-        while nrounds > 0 || irounds > 0 || !stack.is_empty() {
+-            match self.current()? {
++        let mut stack = alloc::vec![Open::Items(1)];
++
++        loop {
++            while let Some(Open::Items(0)) = stack.last() {
++                stack.pop();
++            }
++            if stack.is_empty() {
++                return Ok(())
++            }
++
++            let p = self.pos;
++            let b = self.current()?;
++
++            if b == BREAK {
++                match stack.last() {
++                    Some(Open::Array) | Some(Open::Map(false)) => {
++                        self.read()?;
++                        stack.pop();
++                        continue
++                    }
++                    _ => return Err(Error::type_mismatch(Type::Break)
++                        .at(p)
++                        .with_message("unexpected break"))
++                }
++            }
++
++            // `b` starts one item of the innermost open container.
++            match stack.last_mut() {
++                Some(Open::Items(n)) => *n -= 1,
++                Some(Open::Map(k))   => *k = !*k,
++                _                    => {}
++            }
++
++            match b {
+                 UNSIGNED ..= 0x1b => { self.u64()?; }
+                 SIGNED   ..= 0x3b => { self.int()?; }
+                 BYTES    ..= 0x5f => { for v in self.bytes_iter()? { v?; } }
+                 TEXT     ..= 0x7f => { for v in self.str_iter()? { v?; } }
+                 ARRAY    ..= 0x9f =>
+                     match self.array()? {
+-                        Some(0) => {}
+-                        Some(n) =>
+-                            if nrounds == 0 && irounds == 0 {
+-                                stack.push(Some(n))
+-                            } else {
+-                                nrounds = nrounds.saturating_add(n)
+-                            }
+-                        None =>
+-                            if nrounds == 0 && irounds == 0 {
+-                                stack.push(None)
+-                            } else if nrounds < 2 {
+-                                irounds = irounds.saturating_add(1)
+-                            } else {
+-                                for _ in 0 .. irounds {
+-                                    stack.push(None)
+-                                }
+-                                stack.push(Some(nrounds - 1));
+-                                stack.push(None);
+-                                nrounds = 0;
+-                                irounds = 0
+-                            }
++                        Some(n) => add(&mut stack, n),
++                        None    => stack.push(Open::Array)
+                     }
+                 MAP ..= 0xbf =>
+                     match self.map()? {
+-                        Some(0) => {}
+-                        Some(n) =>
+-                            if nrounds == 0 && irounds == 0 {
+-                                stack.push(Some(n.saturating_mul(2)))
+-                            } else {
+-                                nrounds = nrounds.saturating_add(n.saturating_mul(2))
+-                            }
+-                        None =>
+-                            if nrounds == 0 && irounds == 0 {
+-                                stack.push(None)
+-                            } else if nrounds < 2 {
+-                                irounds = irounds.saturating_add(1)
+-                            } else {
+-                                for _ in 0 .. irounds {
+-                                    stack.push(None)
+-                                }
+-                                stack.push(Some(nrounds - 1));
+-                                stack.push(None);
+-                                nrounds = 0;
+-                                irounds = 0
+-                            }
++                        Some(n) => add(&mut stack, n.saturating_mul(2)),
++                        None    => stack.push(Open::Map(false))
+                     }
+                 TAGGED ..= 0xdb => {
+-                    let p = self.pos;
+                     self.read().and_then(|n| self.unsigned(info_of(n), p))?;
+-                    continue
++                    // The tagged value that follows is part of this same item.
++                    add(&mut stack, 1)
+                 }
+                 SIMPLE ..= 0xfb => {
+-                    let p = self.pos;
+-                    self.read().and_then(|n| self.unsigned(info_of(n), p))?;
+-                }
+-                BREAK => {
+-                    self.read()?;
+-                    if nrounds == 0 && irounds == 0 {
+-                        if let Some(None) = stack.last() {
+-                            stack.pop();
+-                        }
+-                    } else {
+-                        irounds = irounds.saturating_sub(1)
++                    let n = self.read().and_then(|n| self.unsigned(info_of(n), p))?;
++                    if b == 0xf8 && n < 0x20 {
++                        return Err(Error::type_mismatch(Type::Simple)
++                            .at(p)
++                            .with_message("simple value below 32 in two-byte form"))
+                     }
+                 }
+                 other => return Err(Error::type_mismatch(self.type_of(other)?)
+-                    .at(self.pos)
++                    .at(p)
+                     .with_message("unknown type"))
+             }
+-            if nrounds == 0 && irounds == 0 {
+-                while let Some(Some(0)) = stack.last() {
+-                     stack.pop();
+-                }
+-                match stack.last_mut() {
+-                    Some(Some(n)) => { *n -= 1 }
+-                    Some(None)    => {}
+-                    None          => break
+-                }
+-            } else {
+-                nrounds = nrounds.saturating_sub(1)
+-            }
+         }
+-
+-        Ok(())
+     }
+ 
+     /// Skip over the current CBOR value.

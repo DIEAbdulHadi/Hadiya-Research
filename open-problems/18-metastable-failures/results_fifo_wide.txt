@@ -1,0 +1,15 @@
+
+server: fifo  (C=50/tick, load 40.0/tick, client timeout 10, user gives up after 100; tuned on seeds 0-9, scored on 10-39)
+share of requests answered in time (and, after the slash, share answered among requests born long after the trigger)
+rule                     no trigger     burst x2 for 40 ticks        burst x1.5 for 150       capacity 50% for 80  attempts/req   settings
+none                 0.970 / 0.970             0.896 / 0.970             0.822 / 0.970             0.875 / 0.970          1.00   {}
+naive                1.000 / 0.999             0.270 / 0.000             0.298 / 0.000             0.265 / 0.000          2.60   {}
+backoff              0.999 / 0.998             0.270 / 0.000             0.298 / 0.000             0.264 / 0.000          2.09   {'base': 32, 'cap': 256}
+budget               0.990 / 0.989             0.906 / 0.988             0.814 / 0.989             0.891 / 0.989          1.02   {'ratio': 0.02, 'cap_tokens': 200}
+breaker              1.000 / 0.999             0.963 / 0.999             0.952 / 0.999             0.966 / 0.999          1.01   {'W': 5, 'level': 0.1, 'cool': 10, 'probe': 0.3, 'probe_len': 5}
+throttle             0.998 / 0.997             0.957 / 0.997             0.920 / 0.997             0.943 / 0.997          1.01   {'K': 1.05, 'W': 3}
+hadiya               1.000 / 0.999             0.972 / 0.999             0.957 / 0.999             0.971 / 0.999          1.02   {'h': 0.5, 'theta': 0.1, 'rel': 5, 'jit': 1, 'shed_at': 0.2, 'shed_k': 8}
+  no trigger               hadiya - best rival (naive): +0.000 (se 0.000)
+  burst x2 for 40 ticks    hadiya - best rival (breaker): +0.009 (se 0.001)
+  burst x1.5 for 150       hadiya - best rival (breaker): +0.005 (se 0.001)
+  capacity 50% for 80      hadiya - best rival (breaker): +0.005 (se 0.001)

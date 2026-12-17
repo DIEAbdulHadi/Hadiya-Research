@@ -1,0 +1,378 @@
+{
+ "train_records": 82332,
+ "train_attacks": 45332,
+ "test_records": 175341,
+ "test_attacks": 119341,
+ "seeds": [
+  {
+   "memory_only": {
+    "detect": 0.8537719643710041,
+    "false_alarms_test": 0.01319642857142857,
+    "auroc": 0.984902125826114
+   },
+   "knn1": {
+    "detect": 0.7184538423509104,
+    "false_alarms_test": 0.05976785714285714,
+    "auroc": 0.856271147159939
+   },
+   "negative_selection": {
+    "detect": 0.49946791127944296,
+    "false_alarms_test": 0.02605357142857143,
+    "auroc": 0.6678240834786751
+   },
+   "isolation_forest": {
+    "detect": 0.2526541590903378,
+    "false_alarms_test": 0.023964285714285716,
+    "auroc": 0.7449907967055986
+   },
+   "layered_memory_plus_knn1": {
+    "detect": 0.8462389287839049,
+    "false_alarms_test": 0.03408928571428571,
+    "auroc": 0.9509818670867514
+   },
+   "layered_memory_plus_negative_selection": {
+    "detect": 0.8381444767514936,
+    "false_alarms_test": 0.024839285714285713,
+    "auroc": 0.9645352995078926
+   }
+  },
+  {
+   "memory_only": {
+    "detect": 0.8395103107900889,
+    "false_alarms_test": 0.008678571428571428,
+    "auroc": 0.9847850755847289
+   },
+   "knn1": {
+    "detect": 0.7052731249109694,
+    "false_alarms_test": 0.05557142857142857,
+    "auroc": 0.8544289113907686
+   },
+   "negative_selection": {
+    "detect": 0.5204414241543142,
+    "false_alarms_test": 0.03403571428571429,
+    "auroc": 0.741610361724566
+   },
+   "isolation_forest": {
+    "detect": 0.098708742175782,
+    "false_alarms_test": 0.037089285714285714,
+    "auroc": 0.7346013801836755
+   },
+   "layered_memory_plus_knn1": {
+    "detect": 0.8334185233909553,
+    "false_alarms_test": 0.03508928571428571,
+    "auroc": 0.950248280138427
+   },
+   "layered_memory_plus_negative_selection": {
+    "detect": 0.8223494021333825,
+    "false_alarms_test": 0.029535714285714287,
+    "auroc": 0.9621812771356268
+   }
+  },
+  {
+   "memory_only": {
+    "detect": 0.8464986886317359,
+    "false_alarms_test": 0.010357142857142856,
+    "auroc": 0.9848430280666325
+   },
+   "knn1": {
+    "detect": 0.7061613360035528,
+    "false_alarms_test": 0.05114285714285714,
+    "auroc": 0.8567151245470661
+   },
+   "negative_selection": {
+    "detect": 0.54004910299059,
+    "false_alarms_test": 0.040803571428571425,
+    "auroc": 0.7103775661759162
+   },
+   "isolation_forest": {
+    "detect": 0.22336833108487444,
+    "false_alarms_test": 0.03289285714285714,
+    "auroc": 0.7487546510629206
+   },
+   "layered_memory_plus_knn1": {
+    "detect": 0.841596768922667,
+    "false_alarms_test": 0.03242857142857143,
+    "auroc": 0.9513137563039646
+   },
+   "layered_memory_plus_negative_selection": {
+    "detect": 0.8369043329618489,
+    "false_alarms_test": 0.042125,
+    "auroc": 0.9618260385605714
+   }
+  },
+  {
+   "memory_only": {
+    "detect": 0.8375830603061815,
+    "false_alarms_test": 0.008232142857142856,
+    "auroc": 0.9850028089526172
+   },
+   "knn1": {
+    "detect": 0.7119849842049254,
+    "false_alarms_test": 0.06555357142857143,
+    "auroc": 0.8552986631495343
+   },
+   "negative_selection": {
+    "detect": 0.4909042156509498,
+    "false_alarms_test": 0.036892857142857144,
+    "auroc": 0.7142378252534454
+   },
+   "isolation_forest": {
+    "detect": 0.24142583018409433,
+    "false_alarms_test": 0.03269642857142857,
+    "auroc": 0.7354386288929562
+   },
+   "layered_memory_plus_knn1": {
+    "detect": 0.8375998190060415,
+    "false_alarms_test": 0.038160714285714284,
+    "auroc": 0.9492308501179691
+   },
+   "layered_memory_plus_negative_selection": {
+    "detect": 0.8294802289238401,
+    "false_alarms_test": 0.03314285714285714,
+    "auroc": 0.9633805564816067
+   }
+  },
+  {
+   "memory_only": {
+    "detect": 0.8459205134865637,
+    "false_alarms_test": 0.011232142857142857,
+    "auroc": 0.9848074137345925
+   },
+   "knn1": {
+    "detect": 0.7064462339011739,
+    "false_alarms_test": 0.052321428571428574,
+    "auroc": 0.8542480769391911
+   },
+   "negative_selection": {
+    "detect": 0.4676515195951098,
+    "false_alarms_test": 0.021214285714285713,
+    "auroc": 0.6620385743374029
+   },
+   "isolation_forest": {
+    "detect": 0.04306147929043665,
+    "false_alarms_test": 0.019160714285714284,
+    "auroc": 0.7371233913144446
+   },
+   "layered_memory_plus_knn1": {
+    "detect": 0.8430547758104926,
+    "false_alarms_test": 0.03466071428571429,
+    "auroc": 0.9515672137584138
+   },
+   "layered_memory_plus_negative_selection": {
+    "detect": 0.8375244048566712,
+    "false_alarms_test": 0.022875,
+    "auroc": 0.9644732386007921
+   }
+  },
+  {
+   "memory_only": {
+    "detect": 0.844688749046849,
+    "false_alarms_test": 0.01017857142857143,
+    "auroc": 0.9847256662181717
+   },
+   "knn1": {
+    "detect": 0.7043681551185259,
+    "false_alarms_test": 0.05085714285714286,
+    "auroc": 0.8570621899640526
+   },
+   "negative_selection": {
+    "detect": 0.4439798560427682,
+    "false_alarms_test": 0.026357142857142857,
+    "auroc": 0.6972065241917818
+   },
+   "isolation_forest": {
+    "detect": 0.14326174575376444,
+    "false_alarms_test": 0.03346428571428572,
+    "auroc": 0.7286231336494343
+   },
+   "layered_memory_plus_knn1": {
+    "detect": 0.8349938411778014,
+    "false_alarms_test": 0.032375,
+    "auroc": 0.9513207137829532
+   },
+   "layered_memory_plus_negative_selection": {
+    "detect": 0.8275781164897227,
+    "false_alarms_test": 0.02932142857142857,
+    "auroc": 0.9695418050256946
+   }
+  },
+  {
+   "memory_only": {
+    "detect": 0.8349603237780813,
+    "false_alarms_test": 0.008,
+    "auroc": 0.9848612698366146
+   },
+   "knn1": {
+    "detect": 0.6995667876086173,
+    "false_alarms_test": 0.04517857142857143,
+    "auroc": 0.8567963619705596
+   },
+   "negative_selection": {
+    "detect": 0.4624563226384897,
+    "false_alarms_test": 0.02675,
+    "auroc": 0.7031697849320135
+   },
+   "isolation_forest": {
+    "detect": 0.13246914304388266,
+    "false_alarms_test": 0.01792857142857143,
+    "auroc": 0.746155908578898
+   },
+   "layered_memory_plus_knn1": {
+    "detect": 0.8368205394625485,
+    "false_alarms_test": 0.027089285714285715,
+    "auroc": 0.9496715562667363
+   },
+   "layered_memory_plus_negative_selection": {
+    "detect": 0.8298489203207615,
+    "false_alarms_test": 0.02275,
+    "auroc": 0.9678535578420541
+   }
+  },
+  {
+   "memory_only": {
+    "detect": 0.8453423383413915,
+    "false_alarms_test": 0.010232142857142856,
+    "auroc": 0.9849787218379027
+   },
+   "knn1": {
+    "detect": 0.7017370392404957,
+    "false_alarms_test": 0.05173214285714286,
+    "auroc": 0.8562138312841832
+   },
+   "negative_selection": {
+    "detect": 0.4824578309214771,
+    "false_alarms_test": 0.03014285714285714,
+    "auroc": 0.6911512794369556
+   },
+   "isolation_forest": {
+    "detect": 0.15522745745385072,
+    "false_alarms_test": 0.020339285714285716,
+    "auroc": 0.7343543462491038
+   },
+   "layered_memory_plus_knn1": {
+    "detect": 0.833058211343964,
+    "false_alarms_test": 0.032089285714285716,
+    "auroc": 0.950842320909351
+   },
+   "layered_memory_plus_negative_selection": {
+    "detect": 0.8237655122715579,
+    "false_alarms_test": 0.02601785714285714,
+    "auroc": 0.9657772367776851
+   }
+  },
+  {
+   "memory_only": {
+    "detect": 0.8464484125321557,
+    "false_alarms_test": 0.01119642857142857,
+    "auroc": 0.9847691312529403
+   },
+   "knn1": {
+    "detect": 0.7103342522687089,
+    "false_alarms_test": 0.06296428571428571,
+    "auroc": 0.8572650129520808
+   },
+   "negative_selection": {
+    "detect": 0.5322814456054499,
+    "false_alarms_test": 0.03530357142857143,
+    "auroc": 0.7336420524260014
+   },
+   "isolation_forest": {
+    "detect": 0.10601553531477027,
+    "false_alarms_test": 0.01425,
+    "auroc": 0.7305158490166832
+   },
+   "layered_memory_plus_knn1": {
+    "detect": 0.8328822449954333,
+    "false_alarms_test": 0.03125,
+    "auroc": 0.9508405429160377
+   },
+   "layered_memory_plus_negative_selection": {
+    "detect": 0.8248464484125322,
+    "false_alarms_test": 0.032125,
+    "auroc": 0.9631598833833899
+   }
+  },
+  {
+   "memory_only": {
+    "detect": 0.84494850889468,
+    "false_alarms_test": 0.010357142857142856,
+    "auroc": 0.9849506273738997
+   },
+   "knn1": {
+    "detect": 0.7221658943699147,
+    "false_alarms_test": 0.06144642857142857,
+    "auroc": 0.8588347319864924
+   },
+   "negative_selection": {
+    "detect": 0.4395136625300609,
+    "false_alarms_test": 0.028892857142857144,
+    "auroc": 0.6968819333135421
+   },
+   "isolation_forest": {
+    "detect": 0.13926479583713897,
+    "false_alarms_test": 0.03346428571428572,
+    "auroc": 0.7290466721561384
+   },
+   "layered_memory_plus_knn1": {
+    "detect": 0.8422084614675593,
+    "false_alarms_test": 0.03792857142857143,
+    "auroc": 0.951766322300323
+   },
+   "layered_memory_plus_negative_selection": {
+    "detect": 0.836946229711499,
+    "false_alarms_test": 0.02919642857142857,
+    "auroc": 0.9672099040624286
+   }
+  }
+ ],
+ "paired": {
+  "layered_memory_plus_knn1_minus_memory_only:attacks_caught": {
+   "diff": -0.005780075581736369,
+   "ci95": [
+    -0.006455534979596283,
+    -0.005129649491792429
+   ],
+   "seeds_ahead": 2
+  },
+  "layered_memory_plus_knn1_minus_memory_only:false_alarms": {
+   "diff": 0.02335,
+   "ci95": [
+    0.022108750000000003,
+    0.024534508928571428
+   ],
+   "seeds_ahead": null
+  },
+  "layered_memory_plus_negative_selection_minus_memory_only:attacks_caught": {
+   "diff": -0.013228479734542192,
+   "ci95": [
+    -0.01378912108998584,
+    -0.012656903327439857
+   ],
+   "seeds_ahead": 0
+  },
+  "layered_memory_plus_negative_selection_minus_memory_only:false_alarms": {
+   "diff": 0.019026785714285715,
+   "ci95": [
+    0.018019464285714288,
+    0.020025
+   ],
+   "seeds_ahead": null
+  },
+  "negative_selection_minus_knn1:attacks_caught": {
+   "diff": -0.22072883585691422,
+   "ci95": [
+    -0.22262740801568615,
+    -0.21880326124299274
+   ],
+   "seeds_ahead": 0
+  },
+  "negative_selection_minus_knn1:false_alarms": {
+   "diff": -0.025008928571428574,
+   "ci95": [
+    -0.02654651785714286,
+    -0.023544062500000004
+   ],
+   "seeds_ahead": null
+  }
+ }
+}

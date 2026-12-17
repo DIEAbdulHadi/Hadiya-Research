@@ -1,0 +1,10 @@
+{
+  "name": "cbor-decoders",
+  "private": true,
+  "description": "The three JS CBOR decoders of study 19, at the versions I tested",
+  "dependencies": {
+    "cbor": "11.0.1",
+    "cbor-x": "1.6.9",
+    "cborg": "7.0.1"
+  }
+}

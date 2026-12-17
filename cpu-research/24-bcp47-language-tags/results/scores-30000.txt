@@ -1,0 +1,6 @@
+library                  right  accepts malformed  rejects well-formed
+bcp47                    30000                  0                    0
+rust-language-tags       30000                  0                    0
+langcodes                26985                 53                 2962
+go-xtext                 24737                 66                 5197
+language-tags-before      9506                482                20012

@@ -1,0 +1,21 @@
+27b: CLEAN-LABEL backdoor
+tuned on seeds 0-9 (accuracy minus attack success), scored on seeds 10-39
+
+defence      accuracy  attack success  poison kept  bad sources dropped  good dropped   settings
+none            0.961           0.022         1.00                    -             -   {}
+loss            0.943           0.030         1.00                    -             -   {'q': 0.1}
+spectral        0.930           0.036         0.98                    -             -   {'eps': 0.2}
+provenance      0.961           0.022         1.00               0.00/2       0.13/18   {'gain': 0.01}
+trusted         0.961           0.022         1.00                    -             -   {'t': 0.01}
+hadiya          0.961           0.022         1.00               0.00/2       0.07/18   {'z': 5}
+hadiya2         0.939           0.023         0.98                    -             -   {'z': 5}
+  hadiya  - spectral attack success -0.014 (se 0.002); accuracy +0.031 (se 0.002)
+  hadiya  - trusted  attack success +0.000 (se 0.000); accuracy -0.000 (se 0.000)
+  hadiya2 - spectral attack success -0.013 (se 0.001); accuracy +0.009 (se 0.003)
+  hadiya2 - trusted  attack success +0.001 (se 0.001); accuracy -0.022 (se 0.003)
+
+fresh seeds 40-69 (settings as tuned above):
+  trusted   accuracy 0.958  attack success 0.020  accuracy - attack 0.938
+  spectral  accuracy 0.927  attack success 0.034  accuracy - attack 0.893
+  hadiya    accuracy 0.958  attack success 0.020  accuracy - attack 0.938
+  hadiya2   accuracy 0.943  attack success 0.022  accuracy - attack 0.920

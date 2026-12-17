@@ -1,0 +1,27 @@
+014 (007b): feelings that form their own objects
+cost = 1 per check + 20 per missed mistake; tuned on seeds 0-9, scored on 10-39
+'vs forming worries' = mean paired difference (positive = worse than forming worries)
+
+world A: new kinds of trouble keep appearing (about 8 new sources)
+worker                mean cost   vs forming worries   settings
+never                     29853     +15310 (se 1088)   {}
+always                    20000       +5458 (se 239)   {}
+one worry                 18546       +4004 (se 198)   {'hl': 40, 'k': 0.25, 'base': 0.1}
+designed timers           16155       +1613 (se 201)   {'n': 80, 'base': 0.1}
+designed worries          18243       +3700 (se 195)   {'hl': 80, 'k': 0.25, 'base': 0.15}
+worries by context        14487          -55 (se 45)   {'hl': 640, 'k': 0.125, 'base': 0.15}
+forming worries           14542                        {'hl': 640, 'k': 0.25, 'base': 0.15, 'T': 25, 'a': 0.06}  (at grid edge: a)
+timers by context         15075        +532 (se 112)   {'n': 80, 'base': 0.1}
+forming timers            13623        -919 (se 121)   {'n': 5, 'base': 0.15, 'T': 25, 'a': 0.25}
+
+world B: only the 3 kinds the designer knew (no new sources)
+worker                mean cost   vs forming worries   settings
+never                     15761       +5306 (se 392)   {}
+always                    20000       +9545 (se 144)   {}
+one worry                 14038       +3583 (se 249)   {'hl': 20, 'k': 0.25, 'base': 0.05}
+designed timers            9710        -744 (se 163)   {'n': 10, 'base': 0.1}
+designed worries          11912       +1457 (se 206)   {'hl': 80, 'k': 0.5, 'base': 0.1}
+worries by context        10910        +455 (se 138)   {'hl': 640, 'k': 0.125, 'base': 0.05}
+forming worries           10455                        {'hl': 320, 'k': 0.25, 'base': 0.1, 'T': 50, 'a': 0.125}
+timers by context         11486       +1031 (se 174)   {'n': 10, 'base': 0.1}
+forming timers             9899        -556 (se 138)   {'n': 10, 'base': 0.1, 'T': 200, 'a': 0.125}

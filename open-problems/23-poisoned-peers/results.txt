@@ -1,0 +1,17 @@
+23: learning together with 6 lying peers out of 20 (accuracy on 600 held-out real digits after 300 rounds)
+tuned on seeds 0-9 (mean over all attacks), scored on seeds 10-39
+
+combiner        none   signflip       alie  labelflip    sleeper   worst   settings
+mean           0.950      0.103      0.944      0.783      0.946   0.103   {}
+median         0.896      0.387      0.901      0.774      0.900   0.387   {}
+trimmed        0.909      0.425      0.929      0.793      0.926   0.425   {}
+krum           0.914      0.634      0.936      0.940      0.936   0.634   {}
+cclip          0.945      0.685      0.942      0.895      0.943   0.685   {'tau': 0.3}
+fltrust        0.935      0.915      0.936      0.922      0.935   0.915   {}
+hadiya         0.933      0.930      0.936      0.926      0.934   0.926   {'h': 5, 'forgive': 0.9}
+
+  none       hadiya - fltrust -0.0024 (se 0.0009)
+  signflip   hadiya - fltrust +0.0149 (se 0.0030)
+  alie       hadiya - fltrust +0.0001 (se 0.0008)
+  labelflip  hadiya - fltrust +0.0042 (se 0.0016)
+  sleeper    hadiya - fltrust -0.0008 (se 0.0009)

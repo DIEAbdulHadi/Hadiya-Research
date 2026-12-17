@@ -1,0 +1,51 @@
+027: global workspace and the watcher's gap (grid-tuned on seeds 0-9; scored on 10-39)
+sanity: rate 0.5 over 4000 steps gives 1983 things (expected about 2000); share worth doing 0.49 (expected 0.50)
+
+things per step 0.3, reading noise 0.5
+  reflex (no workspace)         425.0   readings/step   0.0   {}
+  everyone reads everything     467.9   vs reflex   +42.9 (se 1.0)   readings/step  45.7   {'uw': 1000}
+  workspace, no feeling         458.3   vs reflex   +33.3 (se 0.9)   readings/step   2.4   {'z': 0, 'uw': 1}
+  workspace, fixed gap          462.0   vs reflex   +37.0 (se 0.9)   readings/step   2.4   {'g': 1, 'uw': 100}
+  workspace, ignition           462.0   vs reflex   +37.0 (se 0.9)   readings/step   2.4   {'z': 0, 'uw': 100}
+  workspace, felt urgency       463.0   vs reflex   +38.0 (se 0.9)   vs one threshold   +1.0 (se 0.5)   readings/step   2.5   {'zc': 0.25, 'zu': 0, 'uw': 32}
+
+things per step 0.3, reading noise 1.0
+  reflex (no workspace)         334.8   readings/step   0.0   {}
+  everyone reads everything     442.5   vs reflex  +107.7 (se 1.6)   readings/step  41.3   {'uw': 32}
+  workspace, no feeling         425.3   vs reflex   +90.5 (se 1.3)   readings/step   3.2   {'z': 0.5, 'uw': 1}
+  workspace, fixed gap          427.6   vs reflex   +92.7 (se 1.9)   readings/step   2.4   {'g': 1, 'uw': 16}
+  workspace, ignition           433.7   vs reflex   +98.9 (se 1.6)   readings/step   2.7   {'z': 0.25, 'uw': 1000}
+  workspace, felt urgency       434.2   vs reflex   +99.3 (se 1.7)   vs one threshold   +0.5 (se 0.9)   readings/step   3.1   {'zc': 0.5, 'zu': 0.25, 'uw': 1000}
+
+things per step 0.3, reading noise 2.0
+  reflex (no workspace)         212.0   readings/step   0.0   {}
+  everyone reads everything     378.7   vs reflex  +166.8 (se 2.3)   readings/step  34.9   {'uw': 8}
+  workspace, no feeling         355.7   vs reflex  +143.8 (se 2.7)   readings/step   3.8   {'z': 0.5, 'uw': 1}
+  workspace, fixed gap          339.6   vs reflex  +127.7 (se 2.8)   readings/step   2.4   {'g': 1, 'uw': 100}
+  workspace, ignition           361.2   vs reflex  +149.2 (se 2.6)   readings/step   3.8   {'z': 0.5, 'uw': 100}
+  workspace, felt urgency       362.4   vs reflex  +150.4 (se 2.5)   vs one threshold   +1.2 (se 1.5)   readings/step   3.4   {'zc': 0.5, 'zu': 0, 'uw': 1000}
+
+things per step 0.8, reading noise 0.5
+  reflex (no workspace)        1110.7   readings/step   0.0   {}
+  everyone reads everything    1233.6   vs reflex  +123.0 (se 1.4)   readings/step 124.2   {'uw': 8}
+  workspace, no feeling        1153.5   vs reflex   +42.9 (se 1.5)   readings/step   6.3   {'z': 0, 'uw': 1}
+  workspace, fixed gap         1190.8   vs reflex   +80.2 (se 1.2)   readings/step   6.3   {'g': 1, 'uw': 1000}
+  workspace, ignition          1190.8   vs reflex   +80.2 (se 1.2)   readings/step   6.3   {'z': 0, 'uw': 1000}
+  workspace, felt urgency      1190.8   vs reflex   +80.2 (se 1.2)   vs one threshold   +0.0 (se 0.0)   readings/step   6.3   {'zc': 0, 'zu': 0, 'uw': 1000}
+
+things per step 0.8, reading noise 1.0
+  reflex (no workspace)         873.8   readings/step   0.0   {}
+  everyone reads everything    1175.6   vs reflex  +301.7 (se 3.0)   readings/step 114.2   {'uw': 8}
+  workspace, no feeling        1050.2   vs reflex  +176.4 (se 2.8)   readings/step   6.3   {'z': 0, 'uw': 1}
+  workspace, fixed gap         1093.7   vs reflex  +219.9 (se 2.5)   readings/step   6.3   {'g': 1, 'uw': 1000}
+  workspace, ignition          1093.7   vs reflex  +219.9 (se 2.5)   readings/step   6.3   {'z': 0, 'uw': 1000}
+  workspace, felt urgency      1093.7   vs reflex  +219.9 (se 2.5)   vs one threshold   +0.0 (se 0.0)   readings/step   6.3   {'zc': 0, 'zu': 0, 'uw': 1000}
+
+things per step 0.8, reading noise 2.0
+  reflex (no workspace)         555.1   readings/step   0.0   {}
+  everyone reads everything    1021.2   vs reflex  +466.1 (se 4.6)   readings/step  98.4   {'uw': 1000}
+  workspace, no feeling         825.8   vs reflex  +270.6 (se 4.5)   readings/step   6.3   {'z': 0, 'uw': 1}
+  workspace, fixed gap          868.9   vs reflex  +313.8 (se 4.8)   readings/step   6.3   {'g': 1, 'uw': 1000}
+  workspace, ignition           868.9   vs reflex  +313.8 (se 4.8)   readings/step   6.3   {'z': 0, 'uw': 1000}
+  workspace, felt urgency       868.9   vs reflex  +313.8 (se 4.8)   vs one threshold   +0.0 (se 0.0)   readings/step   6.3   {'zc': 0, 'zu': 0, 'uw': 1000}
+

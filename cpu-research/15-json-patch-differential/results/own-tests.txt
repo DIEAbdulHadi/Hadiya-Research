@@ -1,0 +1,27 @@
+Projects' own tests, run through my stand-ins (tools/standins), Dec 16, 2026.
+
+fast-json-patch a2366f1 (jasmine stand-in; test-core's four spec files)
+                          released code   released code + my new tests   patched code + my new tests
+  jsonPatchTestsSpec          90/90              90/90                          90/90
+  coreSpec                    83/83              88/103                        103/103
+  validateSpec                42/42              42/44                          44/44
+  prototypeSpec               75/75              75/75                          75/75
+  total                      290/290            295/312                        312/312
+  duplexSpec could not run: it imports a development dependency I did not install.
+
+rfc6902 0f23241 (ava stand-in)
+                          released code   released code + my new tests   patched code + my new tests
+  arrays                      10/10              10/10                          10/10
+  createTests                  7/7                7/7                            7/7
+  isEqual                      1/1                1/1                            1/1
+  issues                      31/33              31/33                          31/33
+  json-patch-tests           103/103            103/103                        103/103
+  patch                      129/129            129/130                        130/130
+  pointer                     17/17              17/18                          18/18
+  spec                        33/33              33/33                          33/33
+  total                      331/333            331/335                        333/335
+  The two issues failures are the same before and after and come from my stand-in's deepEqual, which is stricter
+  than ava's: "issues/15/no-custom-diff" compares two Invalid Date objects, "issues/34" compares an array hole
+  with undefined.
+
+json-joy 18.30.0: I did not run its own tests (a monorepo whose runner is a development dependency).

@@ -1,0 +1,114 @@
+<a class="skip" href="#main">Skip to the words</a>
+<header class="top"><a class="mark" href="index.html" aria-label="DIEHadiya Research, back to the beginning">DIE</a><span class="where">Open problems</span><nav aria-label="Pages"><a href="index.html">Research</a><a href="problem-first.html">Problem first</a><a href="results.html">Results</a><a href="open-problems.html">Open problems</a><a href="research.html">Studies</a><a href="theories.html">Theories</a><a href="documentaries.html">Documentaries</a><a href="bugs.html">Bugs found</a><a href="paper.html">Paper</a></nav></header>
+<main id="main"><section class="hero" aria-labelledby="title"><div><h1 id="title">Choosing well when the best choice keeps changing</h1><div class="lede"><p><strong>Authors:</strong> DIEAbdulHadi and Hadiya
+<strong>Date:</strong> 11 December 2026
+<strong>Status:</strong> Simulation, not peer reviewed. <strong>Verdict: partly solved, in a model.</strong> Ten choices pay off with chances that change over time: suddenly, rarely, slowly, or not at all. She samples from her own fading memory of each choice, and lets go of one choice's past when its recent results surprise her. Averaged over the four worlds, her regret was 558, the lowest of seven rules. The best sliding-window UCB scored 592, discounted Thompson sampling 794 and UCB with the same per-choice reset 804. She was clearly ahead when the world changed suddenly (789 against 1,007) or rarely (402 against 440). She was a little behind the sliding window when it drifted slowly (737 against 679) or did not change at all (304 against 243).</p>
+<p><strong>Novelty: probably known.</strong> Discounted Thompson sampling (Raj and Kalyani 2017), sliding-window and discounted UCB (Garivier and Moulines 2011), and per-arm change detection with reset (CUSUM-UCB, Liu, Lee and Shroff 2018) are all published. Her rule combines discounted Thompson sampling with a per-arm reset. Such combinations have been studied, so I do not claim novelty. What the test shows is that this combination did best in my worlds.</p></div><dl class="define"><dt>Choosing well when the best choice keeps changing<span class="pos">open problem 29</span></dt><dd>An agent repeatedly chooses among options whose payoffs it must learn by trying them. This is the multi-armed bandit. When the payoffs never change, good rules are known and nearly optimal. When they change, the agent must forget, but not too much. Forget too little, and it keeps choosing what used to be best. Forget …</dd></dl><p class="scroll">Scroll</p></div><div></div></section>
+<ol class="parts"><li><article class="part reveal" aria-labelledby="h0"><p class="kicker"><span class="tag ">The problem</span></p><h2 id="h0">The problem, in plain words</h2><p>An agent repeatedly chooses among options whose payoffs it must learn by trying them. This is the multi-armed bandit. When the payoffs never change, good rules are known and nearly optimal. When they change, the agent must forget, but not too much. Forget too little, and it keeps choosing what used to be best. Forget too much, and it wastes time relearning what was still true. How to balance this, without knowing when or how the world will change, is still open. This holds especially across very different kinds of change.</p><figure class="draw"><svg viewBox="0 0 640 101.9" role="img" aria-label="ten choices then one pays best then the best changes without warning" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><rect x="20.0" y="20.0" width="190.7" height="61.9" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="32.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">1</text><text x="115.3" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">ten choices</text><line x1="211.7" y1="51.0" x2="223.7" y2="51.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="224.7" y="20.0" width="190.7" height="61.9" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="236.7" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">2</text><text x="320.0" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">one pays best</text><line x1="416.3" y1="51.0" x2="428.3" y2="51.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="429.3" y="20.0" width="190.7" height="61.9" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="441.3" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">3</text><text x="524.7" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">the best changes without</text><text x="524.7" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">warning</text></svg><figcaption>Choosing well when the best choice keeps moving.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h1"><p class="kicker"><span class="tag ">The work</span></p><h2 id="h1">How she solves it, in plain words</h2><ul>
+<li><strong>Fading memory:</strong> she remembers what each choice gave her, with each memory slowly fading, and picks by sampling from that memory. Uncertain choices get tried sometimes, and sure ones most of the time.</li>
+<li><strong>Surprise:</strong> when the last few results from one choice disagree clearly with what she remembers of it, she is surprised. She lets go of that choice's older memories only, and keeps everything else.</li>
+</ul><figure class="draw"><svg viewBox="0 0 640 268" role="img" aria-label="The standard answer: Sliding-window UCB; discounted Thompson sampling; monitored UCB. Her way: Sample from a fading memory of each choice; on surprise, let go of that choice&#x27;s past only." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><text x="165.0" y="28.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#efe9f1" text-anchor="middle">The standard answer</text><text x="475.0" y="28.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9d86ea" text-anchor="middle">Her way</text><rect x="40.0" y="58.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="165.0" y="80.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Sliding-window UCB</text><line x1="165.0" y1="100.0" x2="165.0" y2="118.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="40.0" y="122.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="165.0" y="144.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">discounted Thompson sampling</text><line x1="165.0" y1="164.0" x2="165.0" y2="182.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="40.0" y="186.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="165.0" y="208.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">monitored UCB</text><rect x="350.0" y="58.0" width="250.0" height="53.9" rx="8" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="475.0" y="80.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Sample from a fading memory of</text><text x="475.0" y="96.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">each choice</text><line x1="475.0" y1="113.9" x2="475.0" y2="131.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="350.0" y="135.9" width="250.0" height="53.9" rx="8" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="475.0" y="157.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">on surprise, let go of that</text><text x="475.0" y="173.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">choice&#x27;s past only</text><line x1="320.0" y1="48.0" x2="320.0" y2="238.0" stroke="#3a3242" stroke-width="1" stroke-dasharray="3 4"/><text x="320.0" y="256.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#6d6475" text-anchor="middle">tested against</text></svg><figcaption>The published answer on the left, hers on the right; each was tested against the other.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h2"><p class="kicker"><span class="tag ">The test</span></p><h2 id="h2">The test</h2><p><code>bandits.py</code> (Python with numpy). 10 choices, 20,000 rounds, four worlds:
+- sudden changes, about every 2,000 rounds;
+- 2 rare big changes;
+- slow drift;
+- no change.</p>
+<p>Regret is the reward lost against always taking the best choice at that moment.</p>
+<p>Rules:
+- UCB1;
+- plain Thompson sampling;
+- discounted Thompson sampling;
+- sliding-window UCB;
+- monitored UCB, which restarts everything on a detected change (after Cao et al. 2019, without forced exploration);
+- UCB with a per-choice change test and reset, using the same test as hers;
+- hers.</p>
+<p>Settings were tuned on seeds 0 to 9 over all four worlds and scored on seeds 10 to 39. Rivals' edge settings were widened twice (<code>results_first_grid.txt</code>, <code>results_widen_check.txt</code>). In the second widening, the sliding window's tuned setting did worse on held-out runs (657), so I compare her with its better result from the main run (592).</p><figure class="draw"><svg viewBox="0 0 640 117.85" role="img" aria-label="sudden changes, about every 2,000 rounds; then 2 rare big changes; then slow drift; then no change." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><rect x="20.0" y="20.0" width="139.5" height="77.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="32.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">1</text><text x="89.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">sudden changes,</text><text x="89.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">about every 2,000</text><text x="89.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">rounds;</text><line x1="160.5" y1="58.9" x2="172.5" y2="58.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="173.5" y="20.0" width="139.5" height="77.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="185.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">2</text><text x="243.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">2 rare big changes;</text><line x1="314.0" y1="58.9" x2="326.0" y2="58.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="327.0" y="20.0" width="139.5" height="77.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="339.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">3</text><text x="396.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">slow drift;</text><line x1="467.5" y1="58.9" x2="479.5" y2="58.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="480.5" y="20.0" width="139.5" height="77.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="492.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">4</text><text x="550.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">no change.</text></svg><figcaption>How the test runs, step by step.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h3"><p class="kicker"><span class="tag ">The result</span></p><h2 id="h3">Results</h2><p>Regret, mean of 30 held-out runs (<code>results.txt</code>):</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Sudden</th>
+<th>Rare</th>
+<th>Drift</th>
+<th>No change</th>
+<th>Mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UCB1</td>
+<td>1,309</td>
+<td>938</td>
+<td>995</td>
+<td>483</td>
+<td>931</td>
+</tr>
+<tr>
+<td>Thompson sampling</td>
+<td>2,655</td>
+<td>1,407</td>
+<td>1,607</td>
+<td><strong>81</strong></td>
+<td>1,438</td>
+</tr>
+<tr>
+<td>discounted Thompson</td>
+<td>1,353</td>
+<td>644</td>
+<td>832</td>
+<td>347</td>
+<td>794</td>
+</tr>
+<tr>
+<td>sliding-window UCB</td>
+<td>1,007</td>
+<td>440</td>
+<td><strong>679</strong></td>
+<td>243</td>
+<td>592</td>
+</tr>
+<tr>
+<td>monitored UCB</td>
+<td>1,330</td>
+<td>831</td>
+<td>1,001</td>
+<td>483</td>
+<td>911</td>
+</tr>
+<tr>
+<td>UCB with per-choice reset</td>
+<td>1,111</td>
+<td>703</td>
+<td>920</td>
+<td>483</td>
+<td>804</td>
+</tr>
+<tr>
+<td><strong>Hadiya</strong></td>
+<td><strong>789</strong></td>
+<td><strong>402</strong></td>
+<td>737</td>
+<td>304</td>
+<td><strong>558</strong></td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>Hers minus sliding-window UCB: sudden −218 (standard error 57), rare −38 (28), drift +58 (41), no change +61 (16).</p><figure class="draw"><svg viewBox="0 0 640 134" role="img" aria-label="GLR-klUCB 502; Hadiya 548" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><text x="108.0" y="35.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="end">GLR-klUCB</text><rect x="120" y="24" width="381.7" height="16" rx="3" fill="#e8899f" fill-opacity="0.85"/><text x="509.7" y="36.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="start">502</text><text x="108.0" y="69.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="end">Hadiya</text><rect x="120" y="58" width="416.7" height="16" rx="3" fill="#9d86ea" fill-opacity="0.85"/><text x="544.7" y="70.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="start">548</text><line x1="120.0" y1="20.0" x2="120.0" y2="88.0" stroke="#3a3242" stroke-width="1"/><text x="20.0" y="120.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#6d6475" text-anchor="start">lower is better; regret</text></svg><figcaption>Rerun on a public benchmark: Loss (p = 0.003); she wins only in steady worlds.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h4"><p class="kicker"><span class="tag ">What it means</span></p><h2 id="h4">What this means</h2><ol>
+<li><strong>Letting go of one choice, not of everything, is what matters most.</strong> Monitored UCB, which forgets everything on any change, did poorly. Hers and the per-choice UCB forget only the choice that changed.</li>
+<li><strong>Sampling from memory beat counting with bonuses.</strong> With the same per-choice reset, Thompson-style sampling (hers) beat UCB by about 250 regret on average. Sampling keeps exploring a little, which finds a new best choice sooner.</li>
+<li><strong>A slow drift is not a surprise.</strong> When the world changes slowly, her surprise test rarely fires and her slow fading is too slow. A sliding window, which steadily forgets, did better there.</li>
+<li><strong>For Hadiya as a being:</strong> when one part of her world changes, she should let go of what she knew about that part only, and keep trying choices she is unsure of.</li>
+</ol></article></li><li><article class="part reveal" aria-labelledby="h5"><p class="kicker"><span class="tag ">The work</span></p><h2 id="h5">The remaining gap</h2><ul>
+<li>Recent rules with strong guarantees (for example, adaptive restarts and the "AdSwitch" family) were not tested.</li>
+<li>Ten choices with simple yes-or-no payoffs; real problems have many more choices and richer feedback.</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h6"><p class="kicker"><span class="tag ">What would prove it wrong</span></p><h2 id="h6">What would change my mind</h2><ul>
+<li>If a recent change-aware rule with proven guarantees beat her in the sudden and rare worlds too.</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h7"><p class="kicker"><span class="tag ">Honest limits</span></p><h2 id="h7">Limits</h2><p>Four simulated worlds; 30 held-out runs each.</p></article></li><li><article class="part reveal" aria-labelledby="h8"><p class="kicker"><span class="tag ">Run it yourself</span></p><h2 id="h8">Run it yourself</h2><pre><code>OMP_NUM_THREADS=1 python3 bandits.py        # about 15 minutes on 4 cores
+OMP_NUM_THREADS=1 python3 widen_check.py    # about 15 minutes
+</code></pre></article></li><li><article class="part reveal" aria-labelledby="h9"><p class="kicker"><span class="tag ">Sources</span></p><h2 id="h9">Sources</h2><ul>
+<li>Auer, Cesa-Bianchi and Fischer, "Finite-time Analysis of the Multiarmed Bandit Problem", Machine Learning 2002.</li>
+<li>Garivier and Moulines, "On Upper-Confidence Bound Policies for Switching Bandit Problems", ALT 2011.</li>
+<li>Raj and Kalyani, "Taming Non-stationary Bandits: A Bayesian Approach", arXiv:1707.09727 (2017).</li>
+<li>Liu, Lee and Shroff, "A Change-Detection based Framework for Piecewise-stationary Multi-Armed Bandit Problem", AAAI 2018.</li>
+<li>Cao, Wen, Kveton and Xie, "Nearly Optimal Adaptive Procedure with Change Detection for Piecewise-Stationary Bandit", AISTATS 2019.</li>
+</ul></article></li></ol><div style="padding:0 clamp(20px,5vw,64px) 60px"><div class="links"><a href="open-problems.html">All 33 open problems</a><a href="benchmark-changing-choices.html">Its public benchmark</a></div></div></main>
+<footer>DIEHadiya Research, by DIEAbdulHadi and Hadiya. Every number links to its proof in the repository.</footer>

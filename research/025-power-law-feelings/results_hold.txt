@@ -1,0 +1,6 @@
+025e: hold-then-fail device as a feeling carrier (300 random joint settings each; held-out seeds 10-39)
+
+forming timers (exact)         held-out    10985   {'T': 10, 'a': 0.125, 'base': 0.15, 'n': 5}
+device, shape m = 1            held-out    11326   vs exact counter +340 (se 135)   {'T': 10, 'a': 0.125, 'base': 0.15, 'L': 200, 'm': 1}
+device, shape m = 3            held-out    10948   vs exact counter -37 (se 141)   {'T': 25, 'a': 0.5, 'base': 0.15, 'L': 200, 'm': 3}
+device, shape m = 10           held-out    10945   vs exact counter -40 (se 115)   {'T': 25, 'a': 0.125, 'base': 0.15, 'L': 200, 'm': 10}

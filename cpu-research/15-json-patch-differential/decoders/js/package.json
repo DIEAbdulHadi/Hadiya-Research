@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "description": "The six JavaScript JSON Patch libraries of study 15, at the versions I tested",
+  "dependencies": {
+    "fast-json-patch": "3.1.3",
+    "immutable-json-patch": "6.0.3",
+    "json-joy": "18.30.0",
+    "json-patch": "0.7.0",
+    "jsonpatch": "3.1.0",
+    "rfc6902": "6.0.0"
+  }
+}

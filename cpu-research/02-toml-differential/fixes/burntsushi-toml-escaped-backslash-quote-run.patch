@@ -1,0 +1,33 @@
+diff --git a/lex.go b/lex.go
+index c7a3219..7c118c0 100644
+--- a/lex.go
++++ b/lex.go
+@@ -706,6 +706,19 @@ func lexString(lx *lexer) stateFn {
+ 	return lexString
+ }
+ 
++// escapedQuoteRun reports whether the run of n quotes at the end of s starts
++// with an escaped quote: true only when an odd number of backslashes comes
++// right before the run. An even number is a run of escaped backslashes, as in
++// """x\\"""""" (escaped backslash, then six quotes), which must be an error.
++func escapedQuoteRun(s string, n int) bool {
++	i := len(s) - n
++	bs := 0
++	for i-1-bs >= 0 && s[i-1-bs] == '\\' {
++		bs++
++	}
++	return bs%2 == 1
++}
++
+ // lexMultilineString consumes the inner contents of a string. It assumes that
+ // the beginning '"""' has already been consumed and ignored.
+ func lexMultilineString(lx *lexer) stateFn {
+@@ -737,7 +750,7 @@ func lexMultilineString(lx *lexer) stateFn {
+ 					///     escaped
+ 					///
+ 					/// But ugly, but it works
+-					if strings.HasSuffix(lx.current(), `"""""`) && !strings.HasSuffix(lx.current(), `\"""""`) {
++					if strings.HasSuffix(lx.current(), `"""""`) && !escapedQuoteRun(lx.current(), 5) {
+ 						return lx.errorf(`unexpected '""""""'`)
+ 					}
+ 					lx.backup()

@@ -1,0 +1,80 @@
+diff -ruN a/lib/web/fetch/data-url.js b/lib/web/fetch/data-url.js
+--- a/lib/web/fetch/data-url.js	2026-12-16 10:16:04.529722827 +0000
++++ b/lib/web/fetch/data-url.js	2026-12-16 10:16:04.531235908 +0000
+@@ -1,14 +1,14 @@
+ 'use strict'
+ 
+ const assert = require('node:assert')
+-const { forgivingBase64, collectASequenceOfCodePoints, collectASequenceOfCodePointsFast, isomorphicDecode, removeASCIIWhitespace, removeChars } = require('../infra')
++const { asciiLowercase, forgivingBase64, collectASequenceOfCodePoints, collectASequenceOfCodePointsFast, isomorphicDecode, removeASCIIWhitespace, removeChars } = require('../infra')
+ 
+ const encoder = new TextEncoder()
+ 
+ /**
+  * @see https://mimesniff.spec.whatwg.org/#http-token-code-point
+  */
+-const HTTP_TOKEN_CODEPOINTS = /^[-!#$%&'*+.^_|~A-Za-z0-9]+$/u
++const HTTP_TOKEN_CODEPOINTS = /^[-!#$%&'*+.^_`|~A-Za-z0-9]+$/u
+ const HTTP_WHITESPACE_REGEX = /[\u000A\u000D\u0009\u0020]/u // eslint-disable-line
+ 
+ /**
+@@ -268,8 +268,8 @@
+     return 'failure'
+   }
+ 
+-  const typeLowercase = type.toLowerCase()
+-  const subtypeLowercase = subtype.toLowerCase()
++  const typeLowercase = asciiLowercase(type)
++  const subtypeLowercase = asciiLowercase(subtype)
+ 
+   // 10. Let mimeType be a new MIME type record whose type
+   // is type, in ASCII lowercase, and subtype is subtype,
+@@ -309,7 +309,7 @@
+ 
+     // 4. Set parameterName to parameterName, in ASCII
+     // lowercase.
+-    parameterName = parameterName.toLowerCase()
++    parameterName = asciiLowercase(parameterName)
+ 
+     // 5. If position is not past the end of input, then:
+     if (position.position < input.length) {
+diff -ruN a/lib/web/infra/index.js b/lib/web/infra/index.js
+--- a/lib/web/infra/index.js	2026-12-16 10:16:04.532937842 +0000
++++ b/lib/web/infra/index.js	2026-12-16 10:16:04.534751858 +0000
+@@ -205,7 +205,7 @@
+   }
+ 
+   if (trailing) {
+-    while (trail > 0 && predicate(str.charCodeAt(trail))) trail--
++    while (trail >= lead && predicate(str.charCodeAt(trail))) trail--
+   }
+ 
+   return lead === 0 && trail === str.length - 1 ? str : str.slice(lead, trail + 1)
+diff -ruN a/test/fetch/mime-backport-5812.js b/test/fetch/mime-backport-5812.js
+--- a/test/fetch/mime-backport-5812.js	1970-01-01 00:00:00.000000000 +0000
++++ b/test/fetch/mime-backport-5812.js	2026-12-16 10:16:04.536350970 +0000
+@@ -0,0 +1,24 @@
++'use strict'
++
++// Regression tests for the MIME type parsing fixes of #5812, for the v7.x backport.
++const { test } = require('node:test')
++const { parseMIMEType, serializeAMimeType } = require('../../lib/web/fetch/data-url')
++
++const cases = [
++  // U+0060 (`) is an HTTP token code point.
++  ['`x/y', '`x/y'],
++  ['a/b;`=c', 'a/b;`=c'],
++  // A value of only HTTP whitespace is empty after trimming, so the parameter is skipped.
++  ['a/b;x=  ', 'a/b'],
++  ['a/b;x=  ;y=z', 'a/b;y=z'],
++  // ASCII lowercase only: U+212A KELVIN SIGN must not turn into "k" and make a token.
++  ['a/b;K=c', 'a/b'],
++  ['K/b', 'failure']
++]
++
++test('MIME type parsing after #5812', (t) => {
++  for (const [input, output] of cases) {
++    const m = parseMIMEType(input)
++    t.assert.strictEqual(m === 'failure' ? 'failure' : serializeAMimeType(m), output, JSON.stringify(input))
++  }
++})

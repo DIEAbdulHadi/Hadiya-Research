@@ -1,0 +1,42 @@
+10,000 cases with 1-7 patterns each (tools/gen.py 10000 11 7), 70,095 paths, reference git 2.56.1.
+
+cases 10000, paths 70095, git ignores 18469
+pathspec-1.1.1 cases wrong   359 | whole file refused  950 | paths ignored but git keeps   667 | paths kept but git ignores   335
+pathspec-main cases wrong    74 | whole file refused    0 | paths ignored but git keeps   211 | paths kept but git ignores     1
+ignore-js  cases wrong    74 | whole file refused    0 | paths ignored but git keeps   211 | paths kept but git ignores     1
+go-git-v5  cases wrong   986 | whole file refused    0 | paths ignored but git keeps   636 | paths kept but git ignores  3678
+go-git-main cases wrong   169 | whole file refused    0 | paths ignored but git keeps   167 | paths kept but git ignores   151
+sabhiram   cases wrong  1144 | whole file refused    0 | paths ignored but git keeps  2121 | paths kept but git ignores  1419
+ignore-rs  cases wrong    94 | whole file refused    0 | paths ignored but git keeps    16 | paths kept but git ignores   206
+
+Is each wrong case explained by one of its lines on its own (tools/explain.py)?
+== pymain
+wrong cases 74, explained by a single line 73, not explained 1
+   ['a\\ /?', '**', '/a.log/a*/b', 'b/', '!?/*a', '!?', '.a/**/'] -> [('é/', True)]
+== js
+wrong cases 74, explained by a single line 73, not explained 1
+   ['a\\ /?', '**', '/a.log/a*/b', 'b/', '!?/*a', '!?', '.a/**/'] -> [('é/', True)]
+== gogit6
+wrong cases 169, explained by a single line 127, not explained 42
+   ['**a', 'a.b.c/\\a', '/***', '!/*.*/', 'logs', '*.log/a', '/x.txt'] -> [('a.b.c/*', True), ('a.b.c/**/', True), ('a.b.c/**/\\a/', True)]
+   ['!build/***/Build/**', 'c', '**a', '!?'] -> [('a\\/a/\\a', True)]
+   ['/**', '!/a**/', 'é/a', '[!]a]/c/logs'] -> [('a b/ a', True), ('a/a*/', True), ('a/a*/!a', True)]
+   ['logs ', '[a-c]', '!ab', 'x.txt/'] -> [('ab/b', True)]
+   ['c/a*', '**/*.log ', 'a/A/a?', '?', '/a**', 'x.txt', '!**/'] -> [('[a]/a /b', True)]
+   ['**/a.log/!a', '/\\a/a]/a**', 'Build/', '!/[ab]/', '!a**/b'] -> [('b/b.log/Build/', True), ('b/b.log/Build/a.log', True), ('b/b.log/Build/a\\', True)]
+   ['**/', '[!a]', 'a**', '**/a', '/*/A/**', '!*/**', '**/b'] -> [('build/', True), ('build/a-b/', True), ('build/a-b/a?/', True)]
+   ['a', '[a-c]/  ', '![!a]', '/c ', '/c', ' !.a/'] -> [('*/c/Build/a', True), ('*/c/a/', True), ('*/c/a/*', True)]
+   ['b.log', 'a?', '/[!]a]  ', 'a.log  ', 'A/a\\ ', '!/ab/'] -> [('ab/a*', True), ('ab/a\\', True), ('ab/build/é/a\\', True)]
+   ['!x.txt', 'b', '!*.log/*//** ', 'logs/', '**/**', '!x.txt', '/a.log'] -> [('x.txt/#a/', True), ('x.txt/#a/**/', True), ('x.txt/#a/**/a*', True)]
+   ['ab', '**/**', '!logs/**', '', '/A/b', '!*a/** '] -> [('!a/', True), ('!a/*', True), ('!a/a*', True)]
+   ['!/[a-c]/x.txt/', '**', '![ab]  ', '#a/A', 'a**/***\t'] -> [('a/x.txt/', True), ('a/x.txt/logs/', True), ('a/x.txt/logs/a ', True)]
+== rust
+wrong cases 94, explained by a single line 86, not explained 8
+   ['**a', 'a.b.c/\\a', '/***', '!/*.*/', 'logs', '*.log/a', '/x.txt'] -> [('a.b.c/*', True), ('a.b.c/**/', True), ('a.b.c/**/a?', True)]
+   ['!logs/?b', 'a.log/\\*', 'a]/', '\\a', '!logs/***', '!***/a  '] -> [('a', False)]
+   ['**', '!***/**/[ab]/', '***/x.txt/a**', 'ab', 'build/'] -> [('a/', False)]
+   ['!/build', '!*.*/a**', '**', 'A', '!***/**/'] -> [('x.txt/', False), ('x.txt/[a]/', False)]
+   ['b/**/c/', 'x.txt/a?', 'logs ', '!/***', '/build', '?b/[^a]/'] -> [('c/a /logs/', False), ('c/a /logs/.log', False), ('c/a /logs/a?', False)]
+   ['**/a**', '**/?b/x.txt/**', '!a?/logs/b', '!?b', '/\\#a/Build/', '!/***/**  ', '[a-c]'] -> [('a?', False)]
+   ['!*.log/a**', 'x.txt', '!***/*/', '!**/build/a.log', 'ab/\\*', '*.*/', '!/***'] -> [('.a/ a/b.log/', False), ('.a/ a/b.log/a*', False), ('.a/ a/b.log/a.log', False)]
+   ['/a?/**/b', '[a', '**/', 'build', '\\?/a\\/', '**/*', '!***/*a/'] -> [(' a/', False)]

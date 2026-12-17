@@ -1,0 +1,26 @@
+022b/022c: links built for recovery (40 runs each; differences are against no links, with standard errors)
+links 4 and 5 (poison repaired first, damage raises worry) are from 022
+
+Forgiving world (022b): repair 60% a night, damage 10%, burst of 30, 2% poison per missed attack, 3-day campaigns
+no links: yearly cost 21,506; coupling 2.4 of 16; recovery cost after damage 13, after attack burst 688
+
+links                                         coupling    living (yearly cost)     recovery after damage      after attack burst
+caution adds sleep                                 2.4           +232 (se 348)                 +2 (se 3)             -35 (se 64)
+damage targets checks                              3.1           +351 (se 324)                +15 (se 4)            -128 (se 73)
+worry deepens repair                               2.4            +38 (se 5)                 +0 (se 0)               -1 (se 1)
+poison repaired first                              2.2           -102 (se 9)                 +0 (se 0)              -10 (se 2)
+damage raises worry                                3.8            +41 (se 3)                 +3 (se 1)               +4 (se 1)
+the three recovery links                           3.6           +516 (se 304)                +11 (se 4)             -17 (se 76)
+all five                                           4.1           +399 (se 301)                +15 (se 4)             -39 (se 74)
+
+Harsh world (022c): repair 20% a night, damage 30%, burst of 60, 5% poison per missed attack, 6-day campaigns
+no links: yearly cost 26,272; coupling 3.8 of 16; recovery cost after damage 124, after attack burst 1,655
+
+links                                         coupling    living (yearly cost)     recovery after damage      after attack burst
+caution adds sleep                                 4.3           -246 (se 692)                +2 (se 10)            +47 (se 111)
+damage targets checks                              4.8         +1,563 (se 775)               +77 (se 15)           -124 (se 148)
+worry deepens repair                               3.8            +75 (se 8)                 +3 (se 1)               +7 (se 2)
+poison repaired first                              3.4         -1,426 (se 100)                 +6 (se 8)            -143 (se 16)
+damage raises worry                                6.2           +497 (se 29)                +18 (se 5)              +29 (se 9)
+the three recovery links                           5.4         +1,782 (se 804)              +149 (se 15)           +107 (se 133)
+all five                                           6.5           +214 (se 766)              +242 (se 17)            -46 (se 131)

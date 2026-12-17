@@ -1,0 +1,43 @@
+diff --git a/lib/parser.js b/lib/parser.js
+index a41a87a..e0cee07 100644
+--- a/lib/parser.js
++++ b/lib/parser.js
+@@ -348,7 +348,7 @@ function peg$parse(input, options) {
+   function peg$f60(t, frac) {    return frac ? t + frac : t  }
+   function peg$f61(t) {    return t + ':00'  }
+   function peg$f62() {    return "Z"  }
+-  function peg$f63(d, t, o) {    var off = offset(); validateDate(d, off); validateTime(t, off); validateOffset(o, off); var n = node('Date', new Date(d + "T" + t + o), off); n.raw = d + "T" + t; n.tz = o; return n  }
++  function peg$f63(d, t, o) {    var off = offset(); validateDate(d, off); validateTime(t, off); validateOffset(o, off); var n = node('Date', new Date(d + "T" + t.replace(/(\.\d{3})\d+/, "$1") + o), off); n.raw = d + "T" + t; n.tz = o; return n  }
+   function peg$f64(d, t) {    var off = offset(); validateDate(d, off); validateTime(t, off); return node('LocalDateTime', d + "T" + t, off)  }
+   function peg$f65(d) {    var off = offset(); validateDate(d, off); return node('LocalDate', d, off)  }
+   function peg$f66(t) {    var off = offset(); validateTime(t, off); return node('LocalTime', t, off)  }
+diff --git a/src/toml.pegjs b/src/toml.pegjs
+index 2a6d8de..17270e8 100644
+--- a/src/toml.pegjs
++++ b/src/toml.pegjs
+@@ -349,7 +349,7 @@ offset
+   / $(sign:[+-] DIGIT DIGIT ':' DIGIT DIGIT)
+ 
+ datetime
+-  = d:date_part datetime_delim t:time_part o:offset    { var off = offset(); validateDate(d, off); validateTime(t, off); validateOffset(o, off); var n = node('Date', new Date(d + "T" + t + o), off); n.raw = d + "T" + t; n.tz = o; return n }
++  = d:date_part datetime_delim t:time_part o:offset    { var off = offset(); validateDate(d, off); validateTime(t, off); validateOffset(o, off); var n = node('Date', new Date(d + "T" + t.replace(/(\.\d{3})\d+/, "$1") + o), off); n.raw = d + "T" + t; n.tz = o; return n }
+   / d:date_part datetime_delim t:time_part             { var off = offset(); validateDate(d, off); validateTime(t, off); return node('LocalDateTime', d + "T" + t, off) }
+   / d:date_part !datetime_delim                         { var off = offset(); validateDate(d, off); return node('LocalDate', d, off) }
+   / t:time_part                                        { var off = offset(); validateTime(t, off); return node('LocalTime', t, off) }
+diff --git a/test/test_toml.js b/test/test_toml.js
+index fb17d5f..66cf48a 100644
+--- a/test/test_toml.js
++++ b/test/test_toml.js
+@@ -914,3 +914,12 @@ describe("edge cases", function () {
+     });
+   });
+ });
++
++describe("long fractional seconds", () => {
++  it("keeps the milliseconds of a fraction of 10+ digits that starts with a zero", () => {
++    // V8 reads ".0300457898" as .300 when the whole fraction is handed to Date
++    var r = toml.parse("a = 1979-05-27T00:59:59.0300457898Z\nb = 1979-05-27T00:59:59.0012345678912+05:30\n");
++    assert.strictEqual(r.a.toISOString(), "1979-05-27T00:59:59.030Z");
++    assert.strictEqual(r.b.toISOString(), "1979-05-26T19:29:59.001Z");
++  });
++});
