@@ -4,7 +4,7 @@
 
 People stack many separate skills. I wanted one self instead: a tiny core that is always present, and modules that load on demand. It grew out of my research on Hadiya, the pure-C digital being I am building, and out of the methods traders, quants and superforecasters use to see ahead. I do not trade with it.
 
-Honest line first: this gives an agent continuity, a self-model and calibrated judgement. It does not make it conscious.
+What it is and is not: it gives an agent continuity, a self-model and calibrated judgement. It does not make it conscious.
 
 ## What is in the bundle
 ```
@@ -62,9 +62,9 @@ It reads a local CSV (one price per line, or date,close) and prints, for each ru
   - strong planted edge (return autocorrelation -0.30) with 10 bps costs: found in 10 of 10 series;
   - weak planted edge (-0.10): found in 6 of 10 with no costs and 0 of 10 after 10 bps, which is exactly the trap most backtests fall into;
   - too-short data refused; missing data file fails safely with a message.
-- Real data: 155 years of monthly S&P 500 prices (1871 to 2026). Out-of-sample, after costs and the luck correction, all three rule families came out LUCK / NO EDGE against simply holding (best: SMA crossover +4.17% a year vs holding +5.84%). Details and limits: `data/README.md`.
+- Real data: 155 years of monthly S&P 500 prices (1871 to 2026). Out-of-sample, after costs and the luck correction, all three rule families came out LUCK / NO EDGE against simply holding (best: SMA crossover +4.17% a year vs holding +5.84%). Both are price-only returns: no dividends, and cash earns 0% when a rule is out of the market. The luck correction counts every setting tried as an independent try; nearby settings are correlated, so it is stricter than needed, an upper bound on luck. Details and limits: `data/README.md`.
 
-## Robust by design
+## Works anywhere
 Works offline. No API keys, no network calls, no third-party packages; C99 and the standard library only, portable to Linux, macOS and Windows. Valid skill frontmatter. If a module or reference file is missing, the core carries on.
 
 ## Install once, always on
