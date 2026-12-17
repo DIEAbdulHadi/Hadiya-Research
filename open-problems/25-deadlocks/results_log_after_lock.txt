@@ -1,0 +1,9 @@
+25: predicting deadlocks (share of 30 runs of 4,000 iterations in which each method says the program can deadlock)
+real deadlocks: real2, real3 (want 1.00); safe: gated, phased (want 0.00)
+
+method       real2    gated   phased    real3
+stress        0.47     0.00     0.00     0.83
+tsan          1.00     1.00     1.00     1.00
+lockdep       0.10     1.00     1.00     0.03
+goodlock      0.10     0.00     1.00     0.03
+hadiya        0.07     0.00     0.00     0.03

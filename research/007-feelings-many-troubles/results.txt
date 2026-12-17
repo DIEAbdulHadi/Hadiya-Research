@@ -1,0 +1,17 @@
+007: feelings against timers when trouble comes in several kinds
+mean cost per world over held-out seeds 10-39 (lower is better)
+
+never            test    11200   tuned on train: {}
+always           test    20000   tuned on train: {}
+one timer        test    11059   tuned on train: {'n': 20, 'base': 0.02}
+timers by kind   test    10719   tuned on train: {'n_A': 5, 'n_B': 20, 'n_C': 40, 'base': 0.05}
+one worry        test    11206   tuned on train: {'hl': 5, 'k': 0.05, 'base': 0.02}
+worries by kind  test    10727   tuned on train: {'hl_A': 2, 'hl_B': 20, 'hl_C': 20, 'k': 0.1, 'base': 0.05}
+
+worries by kind minus timers by kind: mean +8 per world (sd 537, standard error 98); worries cheaper in 13 of 30 worlds
+one worry minus one timer: mean +147 per world; worry cheaper in 9 of 30 worlds
+
+Part 2: the world changes after tuning (bad stretches 0.5x, 2x, 4x as long)
+  stretch x0.5   never    7781  timers by kind    8267  worries by kind    8227   worries minus timers -40 (se 56)
+  stretch x2     never   16951  timers by kind   14222  worries by kind   14280   worries minus timers +58 (se 175)
+  stretch x4     never   27179  timers by kind   18898  worries by kind   19454   worries minus timers +556 (se 197)

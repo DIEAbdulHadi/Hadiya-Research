@@ -1,0 +1,646 @@
+diff --git a/stdex/float2.toml.res b/stdex/float2.toml.res
+index 9af2622..7f43845 100644
+--- a/stdex/float2.toml.res
++++ b/stdex/float2.toml.res
+@@ -1,2 +1 @@
+-{
+-ERROR: unable to decode value in table
++ERROR: line 1: invalid value
+diff --git a/stdex/float3.toml.res b/stdex/float3.toml.res
+index 9af2622..7f43845 100644
+--- a/stdex/float3.toml.res
++++ b/stdex/float3.toml.res
+@@ -1,2 +1 @@
+-{
+-ERROR: unable to decode value in table
++ERROR: line 1: invalid value
+diff --git a/stdex/float4.toml.res b/stdex/float4.toml.res
+index 9af2622..7f43845 100644
+--- a/stdex/float4.toml.res
++++ b/stdex/float4.toml.res
+@@ -1,2 +1 @@
+-{
+-ERROR: unable to decode value in table
++ERROR: line 1: invalid value
+diff --git a/stdex/string8.toml.res b/stdex/string8.toml.res
+index cb2526f..d162e79 100644
+--- a/stdex/string8.toml.res
++++ b/stdex/string8.toml.res
+@@ -1 +1,3 @@
+-ERROR: line 2: triple-s-quote inside string lit
++{
++  apos15 = "Here are fifteen apostrophes: '''''''''''''''",
++}
+diff --git a/toml.c b/toml.c
+index e7b878e..75f4193 100644
+--- a/toml.c
++++ b/toml.c
+@@ -204,8 +204,6 @@ int toml_ucs_to_utf8(int64_t code, char buf[6]) {
+    */
+   if (0xd800 <= code && code <= 0xdfff)
+     return -1;
+-  if (0xfffe <= code && code <= 0xffff)
+-    return -1;
+ 
+   /* 0x00000000 - 0x0000007F:
+      0xxxxxxx
+@@ -308,6 +306,7 @@ struct toml_table_t {
+   const char *key; /* key to this table */
+   bool implicit;   /* table was created implicitly */
+   bool readonly;   /* no more modification allowed */
++  bool header;     /* table was defined by a [table] header */
+ 
+   /* key-values in the table */
+   int nkval;
+@@ -567,9 +566,10 @@ static char *norm_basic_str(const char *src, int srclen, int multiline,
+           return 0;
+         }
+         ch = *sp++;
+-        int v = ('0' <= ch && ch <= '9')
+-                    ? ch - '0'
+-                    : (('A' <= ch && ch <= 'F') ? ch - 'A' + 10 : -1);
++        int v = ('0' <= ch && ch <= '9')   ? ch - '0'
++                : ('A' <= ch && ch <= 'F') ? ch - 'A' + 10
++                : ('a' <= ch && ch <= 'f') ? ch - 'a' + 10
++                                           : -1;
+         if (-1 == v) {
+           snprintf(errbuf, errbufsz, "invalid hex chars for \\u or \\U");
+           xfree(dst);
+@@ -577,7 +577,8 @@ static char *norm_basic_str(const char *src, int srclen, int multiline,
+         }
+         ucs = ucs * 16 + v;
+       }
+-      int n = toml_ucs_to_utf8(ucs, &dst[off]);
++      /* TOML escapes must be Unicode scalar values: at most U+10FFFF */
++      int n = (ucs > 0x10FFFF) ? -1 : toml_ucs_to_utf8(ucs, &dst[off]);
+       if (-1 == n) {
+         snprintf(errbuf, errbufsz, "illegal ucs code in \\u or \\U");
+         xfree(dst);
+@@ -636,8 +637,9 @@ static char *normalize_key(context_t *ctx, token_t strtok) {
+     /* if ''' or """, take 3 chars off front and back. Else, take 1 char off. */
+     int multiline = 0;
+     if (sp[1] == ch && sp[2] == ch) {
+-      sp += 3, sq -= 3;
+-      multiline = 1;
++      /* multi-line strings cannot be keys */
++      e_badkey(ctx, lineno);
++      return 0;
+     } else
+       sp++, sq--;
+ 
+@@ -656,12 +658,7 @@ static char *normalize_key(context_t *ctx, token_t strtok) {
+       }
+     }
+ 
+-    /* newlines are not allowed in keys */
+-    if (strchr(ret, '\n')) {
+-      xfree(ret);
+-      e_badkey(ctx, lineno);
+-      return 0;
+-    }
++    /* an escaped newline such as "\n" is a valid key */
+     return ret;
+   }
+ 
+@@ -969,6 +966,9 @@ static int parse_inline_table(context_t *ctx, toml_table_t *tab) {
+     if (ctx->tok.tok == COMMA) {
+       if (eat_token(ctx, COMMA, 1, FLINE))
+         return -1;
++      if (ctx->tok.tok == RBRACE)
++        return e_syntax(ctx, ctx->tok.lineno,
++                        "trailing comma not allowed in inline table");
+       continue;
+     }
+     break;
+@@ -1002,6 +1002,22 @@ static int valtype(const char *val) {
+   return 'u'; /* unknown */
+ }
+ 
++/* Check a raw scalar value at parse time, so that toml_parse itself rejects
++ * a document holding a value no getter could read, such as 0x or 2023-02-30.
++ * Returns 0 if valid. */
++static int check_value(context_t *ctx, const char *val, int lineno) {
++  if (*val == '\'' || *val == '"') {
++    char *str = 0;
++    if (toml_rtos(val, &str))
++      return e_syntax(ctx, lineno, "invalid string");
++    xfree(str);
++    return 0;
++  }
++  if (valtype(val) == 'u')
++    return e_syntax(ctx, lineno, "invalid value");
++  return 0;
++}
++
+ /* We are at '[...]' */
+ static int parse_array(context_t *ctx, toml_array_t *arr) {
+   if (eat_token(ctx, LBRACKET, 0, FLINE))
+@@ -1034,6 +1050,8 @@ static int parse_array(context_t *ctx, toml_array_t *arr) {
+       if (!(newval->val = STRNDUP(val, vlen)))
+         return e_outofmemory(ctx, FLINE);
+ 
++      if (check_value(ctx, newval->val, ctx->tok.lineno))
++        return -1;
+       newval->valtype = valtype(newval->val);
+ 
+       /* set array type if this is the first entry */
+@@ -1128,6 +1146,10 @@ static int parse_keyval(context_t *ctx, toml_table_t *tab) {
+       subtab = toml_table_in(tab, subtabstr);
+       xfree(subtabstr);
+     }
++    /* dotted keys cannot add to a table defined by a [table] header */
++    if (subtab && subtab->header)
++      return e_forbid(ctx, key.lineno,
++                      "dotted key cannot extend a table defined by a header");
+     if (!subtab) {
+       subtab = create_keytable_in_table(ctx, tab, key);
+       if (!subtab)
+@@ -1157,6 +1179,8 @@ static int parse_keyval(context_t *ctx, toml_table_t *tab) {
+     assert(keyval->val == 0);
+     if (!(keyval->val = STRNDUP(val.ptr, val.len)))
+       return e_outofmemory(ctx, FLINE);
++    if (check_value(ctx, keyval->val, val.lineno))
++      return -1;
+ 
+     if (next_token(ctx, 1))
+       return -1;
+@@ -1260,6 +1284,9 @@ static int walk_tabpath(context_t *ctx) {
+     switch (check_key(curtab, key, &nextval, &nextarr, &nexttab)) {
+     case 't':
+       /* found a table. nexttab is where we will go next. */
++      if (nexttab->readonly) /* inline tables are immutable */
++        return e_forbid(ctx, ctx->tpath.tok[i].lineno,
++                        "cannot extend an inline table");
+       break;
+ 
+     case 'a':
+@@ -1271,6 +1298,9 @@ static int walk_tabpath(context_t *ctx) {
+         return e_internal(ctx, FLINE);
+ 
+       nexttab = nextarr->item[nextarr->nitem - 1].tab;
++      if (nexttab->readonly) /* a table inside a static array */
++        return e_forbid(ctx, ctx->tpath.tok[i].lineno,
++                        "cannot extend a table in a static array");
+       break;
+ 
+     case 'v':
+@@ -1344,6 +1374,7 @@ static int parse_select(context_t *ctx) {
+     toml_table_t *curtab = create_keytable_in_table(ctx, ctx->curtab, z);
+     if (!curtab)
+       return -1;
++    curtab->header = true;
+     ctx->curtab = curtab;
+   } else {
+     /* [[x.y.z]] -> create z = [] in x.y */
+@@ -1399,6 +1430,53 @@ static int parse_select(context_t *ctx) {
+   return 0;
+ }
+ 
++/* TOML 1.0: a document is valid UTF-8, and outside of escapes the only
++ * control characters allowed are tab, LF, and CR when it starts a CRLF.
++ * This also covers comments, which may not hold control characters.
++ * Returns the 1-based line of the first offending byte, or 0 if clean. */
++static int check_document(const char *p, const char *stop) {
++  int lineno = 1;
++  while (p < stop) {
++    unsigned char c = (unsigned char)*p;
++    if (c < 0x80) {
++      if (c == '\n')
++        lineno++;
++      else if (c == '\r') {
++        if (p + 1 >= stop || p[1] != '\n')
++          return lineno;
++      } else if ((c < 0x20 && c != '\t') || c == 0x7f)
++        return lineno;
++      p++;
++      continue;
++    }
++    int n;
++    int64_t code;
++    if ((c & 0xe0) == 0xc0)
++      n = 2, code = c & 0x1f;
++    else if ((c & 0xf0) == 0xe0)
++      n = 3, code = c & 0x0f;
++    else if ((c & 0xf8) == 0xf0)
++      n = 4, code = c & 0x07;
++    else
++      return lineno;
++    if (stop - p < n)
++      return lineno;
++    for (int i = 1; i < n; i++) {
++      unsigned char cc = (unsigned char)p[i];
++      if ((cc & 0xc0) != 0x80)
++        return lineno;
++      code = (code << 6) | (cc & 0x3f);
++    }
++    /* reject overlong forms, surrogates, and values beyond U+10FFFF */
++    if ((n == 2 && code < 0x80) || (n == 3 && code < 0x800) ||
++        (n == 4 && code < 0x10000) || (0xd800 <= code && code <= 0xdfff) ||
++        code > 0x10ffff)
++      return lineno;
++    p += n;
++  }
++  return 0;
++}
++
+ toml_table_t *toml_parse(char *conf, char *errbuf, int errbufsz) {
+   context_t ctx;
+ 
+@@ -1415,6 +1493,16 @@ toml_table_t *toml_parse(char *conf, char *errbuf, int errbufsz) {
+   ctx.errbuf = errbuf;
+   ctx.errbufsz = errbufsz;
+ 
++  {
++    int badline = check_document(ctx.start, ctx.stop);
++    if (badline) {
++      if (errbufsz > 0)
++        snprintf(errbuf, errbufsz,
++                 "line %d: invalid UTF-8 or control character", badline);
++      return 0;
++    }
++  }
++
+   // start with an artificial newline of length 0
+   ctx.tok.tok = NEWLINE;
+   ctx.tok.lineno = 1;
+@@ -1522,6 +1610,13 @@ toml_table_t *toml_parse_file(FILE *fp, char *errbuf, int errbufsz) {
+   }
+   buf[off] = 0;
+ 
++  /* a NUL byte inside the file would silently cut the document short */
++  if (memchr(buf, 0, off)) {
++    snprintf(errbuf, errbufsz, "NUL character in file");
++    xfree(buf);
++    return 0;
++  }
++
+   /* parse it, cleanup and finish */
+   toml_table_t *ret = toml_parse(buf, errbuf, errbufsz);
+   xfree(buf);
+@@ -1635,6 +1730,20 @@ static int scan_time(const char *p, int *hh, int *mm, int *ss) {
+   return (hour >= 0 && minute >= 0 && second >= 0) ? 0 : -1;
+ }
+ 
++/* A multi-line string's body is [body, q) and q[0..2] is its closing triple
++ * quote. The body may end with at most two unescaped quote characters, so
++ * a run of six or more quotes at the end is an error. */
++static int too_many_closing_quotes(const char *body, const char *q, int qch,
++                                   int escapes) {
++  const char *r = q;
++  while (r > body && r[-1] == qch)
++    r--;
++  int run = (int)(q - r);
++  if (escapes && run > 0 && r > body && r[-1] == '\\')
++    run--; /* the first quote of the run is escaped */
++  return run > 2;
++}
++
+ static int scan_string(context_t *ctx, char *p, int lineno, int dotisspecial) {
+   char *orig = p;
+   if (0 == strncmp(p, "'''", 3)) {
+@@ -1647,6 +1756,8 @@ static int scan_string(context_t *ctx, char *p, int lineno, int dotisspecial) {
+       }
+       while (q[3] == '\'')
+         q++;
++      if (too_many_closing_quotes(p + 3, q, '\'', 0))
++        return e_syntax(ctx, lineno, "too many quotes at end of string");
+       break;
+     }
+ 
+@@ -1662,12 +1773,21 @@ static int scan_string(context_t *ctx, char *p, int lineno, int dotisspecial) {
+       if (0 == q) {
+         return e_syntax(ctx, lineno, "unterminated triple-d-quote");
+       }
+-      if (q[-1] == '\\') {
+-        q++;
+-        continue;
++      /* an odd run of backslashes escapes the first quote; an even run
++       * (such as an escaped backslash) does not */
++      {
++        int nbs = 0;
++        while (q - nbs - 1 >= p + 3 && q[-nbs - 1] == '\\')
++          nbs++;
++        if (nbs % 2) {
++          q++;
++          continue;
++        }
+       }
+       while (q[3] == '\"')
+         q++;
++      if (too_many_closing_quotes(p + 3, q, '"', 1))
++        return e_syntax(ctx, lineno, "too many quotes at end of string");
+       break;
+     }
+ 
+@@ -1694,7 +1814,7 @@ static int scan_string(context_t *ctx, char *p, int lineno, int dotisspecial) {
+       }
+       if (hexreq) {
+         hexreq--;
+-        if (strchr("0123456789ABCDEF", *p))
++        if (*p && strchr("0123456789ABCDEFabcdef", *p))
+           continue;
+         return e_syntax(ctx, lineno, "expect hex char");
+       }
+@@ -1743,7 +1863,7 @@ static int scan_string(context_t *ctx, char *p, int lineno, int dotisspecial) {
+       }
+       if (hexreq) {
+         hexreq--;
+-        if (strchr("0123456789ABCDEF", *p))
++        if (*p && strchr("0123456789ABCDEFabcdef", *p))
+           continue;
+         return e_syntax(ctx, lineno, "expect hex char");
+       }
+@@ -1751,12 +1871,6 @@ static int scan_string(context_t *ctx, char *p, int lineno, int dotisspecial) {
+         escape = 1;
+         continue;
+       }
+-      if (*p == '\'') {
+-        if (p[1] == '\'' && p[2] == '\'') {
+-          return e_syntax(ctx, lineno, "triple-s-quote inside string lit");
+-        }
+-        continue;
+-      }
+       if (*p == '\n')
+         break;
+       if (*p == '"')
+@@ -2009,6 +2123,8 @@ int toml_rtots(toml_raw_t src_, toml_timestamp_t *ret) {
+       const char *qq;
+       *millisec = parse_millisec(p, &qq);
+       ret->millisec = millisec;
++      if (qq == p)
++        return -1; /* a '.' must be followed by digits */
+       p = qq;
+     }
+ 
+@@ -2048,6 +2164,36 @@ int toml_rtots(toml_raw_t src_, toml_timestamp_t *ret) {
+   if (must_parse_time && !ret->hour)
+     return -1;
+ 
++  /* range checks: no month 13, no Feb 30, no hour 25 */
++  if (ret->year) {
++    static const int mdays[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
++    int y = *year, m = *month, d = *day;
++    int leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
++    if (m < 1 || m > 12)
++      return -1;
++    if (d < 1 || d > mdays[m - 1] + (m == 2 && leap))
++      return -1;
++  }
++  if (ret->hour) {
++    /* second 60 is allowed for a leap second, as in RFC 3339 */
++    if (*hour > 23 || *minute > 59 || *second > 60)
++      return -1;
++  }
++  if (ret->z) {
++    /* an offset needs a full date-time, and must be Z or +HH:MM / -HH:MM */
++    if (!ret->year || !ret->hour)
++      return -1;
++    const char *z = ret->z;
++    if (z[0] != 'Z') {
++      if (strlen(z) != 6 || z[3] != ':')
++        return -1;
++      int oh = (z[1] - '0') * 10 + (z[2] - '0');
++      int om = (z[4] - '0') * 10 + (z[5] - '0');
++      if (oh > 23 || om > 59)
++        return -1;
++    }
++  }
++
+   return 0;
+ }
+ 
+@@ -2069,6 +2215,34 @@ int toml_rtob(toml_raw_t src, int *ret_) {
+   return -1;
+ }
+ 
++/* Is ch a digit in the given base (2, 8, 10 or 16)? */
++static int is_digit_in_base(int ch, int base) {
++  if (base == 16)
++    return isxdigit(ch);
++  return '0' <= ch && ch < '0' + base;
++}
++
++/* Copy digits from s to buf, dropping underscores. TOML allows an underscore
++ * only between two digits. Returns 0 if every char of s is a digit of the
++ * base or a well-placed underscore and there is at least one digit. */
++static int copy_digits(const char *s, int base, char *buf, int bufsz) {
++  int n = 0;
++  if (!is_digit_in_base(s[0], base))
++    return -1;
++  for (; *s; s++) {
++    if (*s == '_') {
++      if (!is_digit_in_base(s[-1], base) || !is_digit_in_base(s[1], base))
++        return -1;
++      continue;
++    }
++    if (!is_digit_in_base(*s, base) || n >= bufsz - 1)
++      return -1;
++    buf[n++] = *s;
++  }
++  buf[n] = 0;
++  return 0;
++}
++
+ /* Raw to integer */
+ int toml_rtoi(toml_raw_t src, int64_t *ret_) {
+   if (!src)
+@@ -2076,9 +2250,8 @@ int toml_rtoi(toml_raw_t src, int64_t *ret_) {
+ 
+   char buf[100];
+   char *p = buf;
+-  char *q = p + sizeof(buf);
+   const char *s = src;
+-  int base = 0;
++  int base = 10;
+   int64_t dummy;
+   int64_t *ret = ret_ ? ret_ : &dummy;
+ 
+@@ -2086,57 +2259,21 @@ int toml_rtoi(toml_raw_t src, int64_t *ret_) {
+   if (s[0] == '+' || s[0] == '-')
+     *p++ = *s++;
+ 
+-  /* disallow +_100 */
+-  if (s[0] == '_')
+-    return -1;
+-
+-  /* if 0* ... */
+-  if ('0' == s[0]) {
+-    switch (s[1]) {
+-    case 'x':
+-      base = 16;
+-      s += 2;
+-      break;
+-    case 'o':
+-      base = 8;
+-      s += 2;
+-      break;
+-    case 'b':
+-      base = 2;
+-      s += 2;
+-      break;
+-    case '\0':
+-      return *ret = 0, 0;
+-    default:
+-      /* ensure no other digits after it */
+-      if (s[1])
+-        return -1;
+-    }
+-  }
+-
+-  /* just strip underscores and pass to strtoll */
+-  while (*s && p < q) {
+-    int ch = *s++;
+-    if (ch == '_') {
+-      // disallow '__'
+-      if (s[0] == '_')
+-        return -1;
+-      // numbers cannot end with '_'
+-      if (s[0] == '\0')
+-        return -1;
+-      continue; /* skip _ */
+-    }
+-    *p++ = ch;
++  /* 0x, 0o, 0b prefixes: no sign, and at least one digit right after */
++  if (s[0] == '0' && (s[1] == 'x' || s[1] == 'o' || s[1] == 'b')) {
++    if (p != buf)
++      return -1;
++    base = (s[1] == 'x') ? 16 : (s[1] == 'o') ? 8 : 2;
++    s += 2;
++  } else if (s[0] == '0' && s[1] != 0) {
++    return -1; /* no leading zeros in a decimal integer */
+   }
+ 
+-  // if not at end-of-string or we ran out of buffer ...
+-  if (*s || p == q)
++  if (copy_digits(s, base, p, sizeof(buf) - (p - buf)))
+     return -1;
+ 
+-  /* cap with NUL */
+-  *p = 0;
+-
+-  /* Run strtoll on buf to get the integer */
++  /* strtoll reports a value outside int64 range through errno; TOML says
++   * such a value is an error, never a silently changed number */
+   char *endp;
+   errno = 0;
+   *ret = strtoll(buf, &endp, base);
+@@ -2153,47 +2290,71 @@ int toml_rtod_ex(toml_raw_t src, double *ret_, char *buf, int buflen) {
+   double dummy;
+   double *ret = ret_ ? ret_ : &dummy;
+ 
++  if (buflen < 2)
++    return -1;
++
+   /* allow +/- */
+   if (s[0] == '+' || s[0] == '-')
+     *p++ = *s++;
+ 
+-  /* disallow +_1.00 */
+-  if (s[0] == '_')
+-    return -1;
+-
+-  /* decimal point, if used, must be surrounded by at least one digit on each
+-   * side */
+-  {
+-    char *dot = strchr(s, '.');
+-    if (dot) {
+-      if (dot == s || !isdigit(dot[-1]) || !isdigit(dot[1]))
+-        return -1;
+-    }
++  /* special values: exactly inf or nan, lower case */
++  if (0 == strcmp(s, "inf") || 0 == strcmp(s, "nan")) {
++    if (q - p < 4)
++      return -1;
++    strcpy(p, s);
++    *ret = strtod(buf, 0);
++    return 0;
+   }
+ 
+-  /* zero must be followed by . or 'e', or NUL */
+-  if (s[0] == '0' && s[1] && !strchr("eE.", s[1]))
++  /* float = int-part ( exp / frac [ exp ] ), int-part has no leading zeros.
++   * Without a fraction or an exponent it is an integer, not a float. */
++  const char *dot = strchr(s, '.');
++  const char *exp = strpbrk(s, "eE");
++  if (!dot && !exp)
++    return -1;
++  if (dot && exp && dot > exp)
+     return -1;
+ 
+-  /* just strip underscores and pass to strtod */
+-  while (*s && p < q) {
+-    int ch = *s++;
+-    if (ch == '_') {
+-      // disallow '__'
+-      if (s[0] == '_')
+-        return -1;
+-      // disallow last char '_'
+-      if (s[0] == 0)
+-        return -1;
+-      continue; /* skip _ */
+-    }
+-    *p++ = ch;
++  /* integer part */
++  const char *intend = dot ? dot : exp;
++  {
++    int n = intend - s;
++    char tmp[100];
++    if (n <= 0 || n >= (int)sizeof(tmp))
++      return -1;
++    memcpy(tmp, s, n);
++    tmp[n] = 0;
++    if (tmp[0] == '0' && tmp[1] != 0)
++      return -1;
++    if (copy_digits(tmp, 10, p, q - p))
++      return -1;
++    p += strlen(p);
++  }
++  /* fraction */
++  if (dot) {
++    const char *fend = exp ? exp : dot + strlen(dot);
++    int n = fend - (dot + 1);
++    char tmp[100];
++    if (n <= 0 || n >= (int)sizeof(tmp) || q - p < 2)
++      return -1;
++    memcpy(tmp, dot + 1, n);
++    tmp[n] = 0;
++    *p++ = '.';
++    if (copy_digits(tmp, 10, p, q - p))
++      return -1;
++    p += strlen(p);
++  }
++  /* exponent: optional sign, then digits (leading zeros allowed) */
++  if (exp) {
++    const char *e = exp + 1;
++    if (q - p < 3)
++      return -1;
++    *p++ = 'e';
++    if (*e == '+' || *e == '-')
++      *p++ = *e++;
++    if (copy_digits(e, 10, p, q - p))
++      return -1;
+   }
+-  if (*s || p == q)
+-    return -1; /* reached end of string or buffer is full? */
+-
+-  /* cap with NUL */
+-  *p = 0;
+ 
+   /* Run strtod on buf to get the value */
+   char *endp;
+diff --git a/toml_json.c b/toml_json.c
+index 936252d..7064e24 100644
+--- a/toml_json.c
++++ b/toml_json.c
+@@ -59,7 +59,10 @@ static void print_escape_string(const char *s) {
+       printf("\\\\");
+       break;
+     default:
+-      printf("%c", ch);
++      if (0 <= ch && ch < 0x20)
++        printf("\\u%04x", ch); /* JSON needs other control chars escaped */
++      else
++        printf("%c", ch);
+       break;
+     }
+   }

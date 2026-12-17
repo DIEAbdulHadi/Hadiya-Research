@@ -1,0 +1,20 @@
+Open problem 10: shortcut learning on real digits (mark agrees with the label 95% in training; random at test)
+tuned on validation worst-group, seeds 0-9; scored on test, seeds 10-39
+
+worker                                     worst group  average  mark agrees  disagrees   vs JTT (worst group)   settings
+plain training                                   0.784    0.891        0.999      0.784   -0.004 (se 0.006)      {}
+her diverse family alone                         0.792    0.895        0.997      0.792   +0.004 (se 0.008)      {}
+Just Train Twice (Liu et al. 2021)               0.788    0.892        0.995      0.788                          {'T1': 400, 'up': 300}
+Hadiya: family + sleep on her mistakes           0.807    0.901        0.996      0.807   +0.019 (se 0.009)      {'T1': 1000, 'up': 5}
+Group DRO (told the groups)                      0.861    0.927        0.993      0.861   +0.073 (se 0.005)      {'eta': 0.01}
+
+Open problem 10: shortcut learning on real digits (mark agrees with the label 99% in training; random at test)
+tuned on validation worst-group, seeds 0-9; scored on test, seeds 10-39
+
+worker                                     worst group  average  mark agrees  disagrees   vs JTT (worst group)   settings
+plain training                                   0.674    0.837        1.000      0.674   +0.004 (se 0.008)      {}
+her diverse family alone                         0.682    0.840        0.998      0.682   +0.012 (se 0.014)      {}
+Just Train Twice (Liu et al. 2021)               0.670    0.834        0.999      0.670                          {'T1': 400, 'up': 100}
+Hadiya: family + sleep on her mistakes           0.703    0.849        0.997      0.703   +0.033 (se 0.014)      {'T1': 1000, 'up': 2}
+Group DRO (told the groups)                      0.725    0.862        0.998      0.725   +0.055 (se 0.008)      {'eta': 0.01}
+

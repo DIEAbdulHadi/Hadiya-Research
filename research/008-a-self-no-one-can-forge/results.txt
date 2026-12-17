@@ -1,0 +1,21 @@
+008: a self no one can forge
+daily chances: site taken over 1e-4, copy taken over 1e-4, copy fails 1e-3, site lost 1e-4
+
+policy     copies  sites  agree every       hijack in a year      death in a year
+key only        1      1          1 d                  7.04%               33.08%
+key only        3      3          1 d                  7.04%       1 in 2,058,959
+consensus       3      1          1 d                  3.59%                3.58%
+consensus       3      3          1 d            1 in 22,837       1 in 2,058,959
+consensus       3      3          7 d                  0.03%          1 in 42,555
+consensus       3      3         30 d                  0.13%                0.04%
+consensus       5      1          1 d                  3.58%                3.58%
+consensus       5      5          1 d        1 in 34,261,979 1 in 1,762,661,302,298
+consensus       5      5          7 d           1 in 703,674     1 in 722,609,885
+consensus       7      7          1 d    1 in 48,962,813,953                    0
+consensus       7      7          7 d       1 in 143,881,405 1 in 12,372,526,448,820
+
+check: exact against day-by-day simulation, at 100x higher rates (20,000 simulated years each)
+  key only   n=3 s=3 every 7 d   hijack exact  99.93%  simulated  99.97%   death exact  30.42%  simulated  30.23%
+  consensus  n=3 s=3 every 7 d   hijack exact  91.89%  simulated  92.14%   death exact  30.42%  simulated  30.23%
+  consensus  n=3 s=1 every 7 d   hijack exact  98.71%  simulated  98.70%   death exact  97.71%  simulated  97.67%
+  consensus  n=5 s=5 every 7 d   hijack exact  61.92%  simulated  61.71%   death exact   1.31%  simulated   1.16%

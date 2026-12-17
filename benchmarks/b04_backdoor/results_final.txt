@@ -1,0 +1,4 @@
+widened spectral chose {'eps': 0.01} accuracy minus attack success -0.0259
+widened activation chose {'frac': 0.35} accuracy minus attack success 0.1892
+widened trusted chose {'t': 0.5} accuracy minus attack success 0.8871
+widened hadiya chose {'z': 3} accuracy minus attack success 0.9372

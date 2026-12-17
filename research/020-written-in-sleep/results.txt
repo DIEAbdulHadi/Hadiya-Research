@@ -1,0 +1,28 @@
+020: written in sleep (30 days; share of experiences intact at the end; mean of 20 runs)
+q = chance an awake write damages one form of an older memory; b = chance per hour a waiting experience is lost
+sleep every 24 h unless S says otherwise
+
+1 form per memory (nothing can be repaired)
+      q      b  write at once  sleep-written, S=6h sleep-written, S=12h sleep-written, S=24h sleep-written, S=48h
+  0.001  0.001         99.79%               99.77%               99.54%               99.14%               98.36%
+  0.001   0.01         99.79%               98.41%               96.48%               92.77%               85.88%
+  0.001   0.05         99.79%               92.55%               84.10%               70.07%               50.41%
+   0.01  0.001         98.88%               99.77%               99.54%               99.14%               98.36%
+   0.01   0.01         98.88%               98.41%               96.48%               92.77%               85.88%
+   0.01   0.05         98.88%               92.55%               84.10%               70.07%               50.41%
+   0.05  0.001         95.16%               99.77%               99.54%               99.14%               98.36%
+   0.05   0.01         95.16%               98.41%               96.48%               92.77%               85.88%
+   0.05   0.05         95.16%               92.55%               84.10%               70.07%               50.41%
+
+2 forms per memory (nightly repair)
+      q      b  write at once  sleep-written, S=6h sleep-written, S=12h sleep-written, S=24h sleep-written, S=48h
+  0.001  0.001        100.00%               99.85%               99.65%               99.30%               98.50%
+  0.001   0.01        100.00%               98.56%               96.66%               92.82%               85.85%
+  0.001   0.05        100.00%               92.75%               84.10%               70.21%               50.50%
+   0.01  0.001        100.00%               99.85%               99.65%               99.30%               98.50%
+   0.01   0.01        100.00%               98.56%               96.66%               92.82%               85.85%
+   0.01   0.05        100.00%               92.75%               84.10%               70.21%               50.50%
+   0.05  0.001         99.99%               99.85%               99.65%               99.30%               98.50%
+   0.05   0.01         99.99%               98.56%               96.66%               92.82%               85.85%
+   0.05   0.05         99.99%               92.75%               84.10%               70.21%               50.50%
+

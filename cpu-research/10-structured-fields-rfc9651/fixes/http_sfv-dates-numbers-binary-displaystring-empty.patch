@@ -1,0 +1,114 @@
+diff --git a/http_sfv/byteseq.py b/http_sfv/byteseq.py
+index 7fae666..4bfb911 100755
+--- a/http_sfv/byteseq.py
++++ b/http_sfv/byteseq.py
+@@ -17,6 +17,8 @@ def parse_byteseq(data: bytes) -> Tuple[int, bytes]:
+     bytes_consumed += end_delimit + 1
+     if not all(c in B64CONTENT for c in b64_content):
+         raise ValueError("Binary Sequence contained disallowed character")
++    if b"=" in b64_content.rstrip(b"="):
++        raise ValueError("Binary Sequence has padding before the end")
+     try:
+         binary_content = base64.standard_b64decode(b64_content)
+     except binascii.Error as why:
+diff --git a/http_sfv/date.py b/http_sfv/date.py
+index 6d3b75b..728b604 100644
+--- a/http_sfv/date.py
++++ b/http_sfv/date.py
+@@ -1,4 +1,4 @@
+-from datetime import datetime
++from datetime import datetime, timezone
+ from typing import Tuple
+ 
+ from .integer import parse_integer
+@@ -8,7 +8,7 @@ def parse_date(data: bytes) -> Tuple[int, datetime]:
+     bytes_consumed, value = parse_integer(data[1:])
+     if not isinstance(value, int):
+         raise ValueError("Non-integer Date")
+-    return bytes_consumed + 1, datetime.fromtimestamp(value)
++    return bytes_consumed + 1, datetime.fromtimestamp(value, tz=timezone.utc)
+ 
+ 
+ def ser_date(inval: datetime) -> str:
+diff --git a/http_sfv/dictionary.py b/http_sfv/dictionary.py
+index 566f242..e95b449 100755
+--- a/http_sfv/dictionary.py
++++ b/http_sfv/dictionary.py
+@@ -18,6 +18,8 @@ class Dictionary(UserDict, StructuredFieldValue):
+     def parse_content(self, data: bytes) -> int:
+         bytes_consumed = 0
+         data_len = len(data)
++        if data_len == 0:
++            return 0  # RFC 9651 4.2.1, 4.2.2: an empty field is an empty List or Dictionary
+         try:
+             while True:
+                 offset, this_key = parse_key(data[bytes_consumed:])
+diff --git a/http_sfv/display_string.py b/http_sfv/display_string.py
+index 7b2ad0d..f71b389 100644
+--- a/http_sfv/display_string.py
++++ b/http_sfv/display_string.py
+@@ -48,8 +48,8 @@ def ser_display_string(inval: DisplayString) -> str:
+     byte_array = inval.encode("utf-8")
+     escaped = []
+     for byte in byte_array:
+-        if byte in [PERCENT, DQUOTE] or not 31 <= byte <= 127:
+-            escaped.append(f"%{byte:x}")
++        if byte in [PERCENT, DQUOTE] or not 32 <= byte <= 126:
++            escaped.append(f"%{byte:02x}")
+         else:
+             escaped.append(chr(byte))
+     return DisplayString(f'%"{"".join(escaped)}"')
+diff --git a/http_sfv/integer.py b/http_sfv/integer.py
+index aedac8a..9a6880a 100755
+--- a/http_sfv/integer.py
++++ b/http_sfv/integer.py
+@@ -62,6 +62,7 @@ def parse_number(data: bytes) -> Tuple[int, Union[int, Decimal]]:
+         else:
+             bytes_consumed -= 1
+             break
++    num_length = bytes_consumed - num_start
+     if _type == INTEGER:
+         if num_length > 15:
+             raise ValueError("Integer too long.")
+@@ -72,7 +73,7 @@ def parse_number(data: bytes) -> Tuple[int, Union[int, Decimal]]:
+     # Decimal
+     if num_length > 16:
+         raise ValueError("Decimal too long.")
+-    if data[bytes_consumed - 1] == MINUS:
++    if data[bytes_consumed - 1] == PERIOD:
+         raise ValueError("Decimal ends in '.'")
+     if bytes_consumed - decimal_index > 3:
+         raise ValueError("Decimal fractional component too long")
+diff --git a/http_sfv/list.py b/http_sfv/list.py
+index 5c4bf3c..237a569 100644
+--- a/http_sfv/list.py
++++ b/http_sfv/list.py
+@@ -14,6 +14,8 @@ class List(UserList, StructuredFieldValue):
+     def parse_content(self, data: bytes) -> int:
+         bytes_consumed = 0
+         data_len = len(data)
++        if data_len == 0:
++            return 0  # RFC 9651 4.2.1, 4.2.2: an empty field is an empty List or Dictionary
+         try:
+             while True:
+                 offset, member = parse_item_or_inner_list(data[bytes_consumed:])
+diff --git a/http_sfv/util_json.py b/http_sfv/util_json.py
+index 461be73..f8650db 100644
+--- a/http_sfv/util_json.py
++++ b/http_sfv/util_json.py
+@@ -1,5 +1,5 @@
+ import base64
+-from datetime import datetime
++from datetime import datetime, timezone
+ from decimal import Decimal
+ 
+ from .types import BareItemType, JsonBareType, Token, DisplayString
+@@ -30,7 +30,7 @@ def value_from_json(value: JsonBareType) -> BareItemType:
+             if value["__type"] == "binary":
+                 return base64.b32decode(value["value"])
+             if value["__type"] == "date":
+-                return datetime.fromtimestamp(value["value"])
++                return datetime.fromtimestamp(value["value"], tz=timezone.utc)
+             if value["__type"] == "displaystring":
+                 return DisplayString(value["value"])
+             raise RuntimeError(f"Unrecognised data type {value['__type']}")

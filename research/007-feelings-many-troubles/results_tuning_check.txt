@@ -1,0 +1,9 @@
+007c: joint random search (600 settings each, wider ranges) against the first tuning
+timers by kind   first tuning  held-out   10719   stretches x4   18898   {'n_A': 5, 'n_B': 20, 'n_C': 40, 'base': 0.05}
+timers by kind   joint search  held-out   10719   stretches x4   18898   {'n_A': 5, 'n_B': 20, 'n_C': 40, 'base': 0.05}
+worries by kind  first tuning  held-out   10727   stretches x4   19454   {'hl_A': 2, 'hl_B': 20, 'hl_C': 20, 'k': 0.1, 'base': 0.05}
+worries by kind  joint search  held-out   10727   stretches x4   19454   {'hl_A': 2, 'hl_B': 20, 'hl_C': 20, 'k': 0.1, 'base': 0.05}
+worries minus timers, first tuning, held-out: +8 (se 98)
+worries minus timers, first tuning, stretches x4: +556 (se 197)
+worries minus timers, joint search, held-out: +8 (se 98)
+worries minus timers, joint search, stretches x4: +556 (se 197)

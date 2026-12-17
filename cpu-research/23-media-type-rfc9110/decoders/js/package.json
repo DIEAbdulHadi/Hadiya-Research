@@ -1,0 +1,9 @@
+{
+  "name": "media-type-decoders",
+  "private": true,
+  "dependencies": {
+    "content-type": "3.1.1",
+    "ct1": "npm:content-type@1.0.5",
+    "mt03": "npm:media-typer@0.3.0"
+  }
+}

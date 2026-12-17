@@ -1,0 +1,26 @@
+--- a/lib/Tag.js	2026-12-16 10:44:20.791866966 +0000
++++ b/lib/Tag.js	2026-12-16 10:44:20.793571179 +0000
+@@ -194,7 +194,7 @@
+ 
+ 					break;
+ 				case Tag.ERR_UNKNOWN:
+-					message = 'Unknown code \'' + subtag + '\'';
++					message = subtag === '' ? 'Empty subtag in \'' + data.tag + '\'.' : 'Unknown code \'' + subtag + '\'';
+ 					break;
+ 				case Tag.ERR_TOO_LONG:
+ 					message = 'The private-use subtag \'' + subtag + '\' is too long.';
+@@ -233,6 +233,14 @@
+ 			return errors;
+ 		}
+ 
++		// Check that every subtag is structurally well-formed (non-empty, token characters only). This runs over the
++		// whole tag, including anything after a singleton, which the registry scan below deliberately skips.
++		data.tag.split('-').forEach(function (code) {
++			if (code.length === 0 || /[^a-z0-9]/.test(code)) {
++				error(Tag.ERR_UNKNOWN, code);
++			}
++		});
++
+ 		// Check that all subtag codes are meaningful.
+ 		data.tag.split('-').some(function (code, i, codes) {
+ 			var types;

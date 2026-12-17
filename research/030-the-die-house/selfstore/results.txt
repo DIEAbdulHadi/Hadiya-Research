@@ -1,0 +1,16 @@
+selfstore: a self that survives a restart (400 trials per cell; killed at a random moment, then storage decays)
+record size 88 bytes; each trial writes up to 200 updates in 8-byte pieces
+
+way      decay per byte   intact    older     lost
+inplace  0                 85.0%     0.0%    15.0%
+rename   0                100.0%     0.0%     0.0%
+die      0                100.0%     0.0%     0.0%
+inplace  0.0001            83.0%     0.0%    17.0%
+rename   0.0001           100.0%     0.0%     0.0%
+die      0.0001           100.0%     0.0%     0.0%
+inplace  0.001             81.5%     0.0%    18.5%
+rename   0.001             95.0%     0.0%     5.0%
+die      0.001            100.0%     0.0%     0.0%
+inplace  0.01              63.0%     0.0%    37.0%
+rename   0.01              57.5%     0.0%    42.5%
+die      0.01              86.0%    14.0%     0.0%

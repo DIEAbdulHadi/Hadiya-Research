@@ -1,0 +1,19 @@
+008b: monoculture against diversity (consensus, copies in separate places, agreement every day)
+site takeover 1e-4/day, copy takeover 1e-4/day, family flaw e/day
+
+copies  families         e = 1e-3/day         e = 1e-2/day
+     3         1              30.596%              97.448%
+     3         3               0.157%              10.696%
+     5         1              30.593%              97.448%
+     5         2              30.608%              97.454%
+     5         3               0.153%              10.692%
+     5         5         1 in 158,919               0.380%
+     7         1              30.593%              97.448%
+     7         3               0.138%              10.564%
+     7         4               0.109%              10.316%
+     7         7      1 in 37,885,163               0.013%
+
+check: exact against simulation, 5 copies, agreement every 7 days, rates x20 (10,000 years each)
+  families 1: exact  99.94%   simulated  99.92%
+  families 3: exact  96.82%   simulated  96.99%
+  families 5: exact  79.00%   simulated  79.00%

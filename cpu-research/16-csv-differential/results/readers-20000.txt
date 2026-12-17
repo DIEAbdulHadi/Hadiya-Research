@@ -1,0 +1,12 @@
+Readers on 20,000 generated files (tools/gen.py, seed 1), released versions, Dec 16, 2026
+20000 files: broken 3966, empty-line 1018, valid 15016
+  python-csv   broken: accepted 3966, empty-line: wrong records 1018, valid: right 15016
+  papaparse    broken: accepted 1599, broken: rejected 2367, empty-line: right 510, empty-line: wrong records 508, valid: right 7569, valid: wrong records 7447
+  csv-parse    broken: accepted 485, broken: rejected 3481, empty-line: right 1018, valid: right 15016
+  d3-dsv       broken: accepted 3966, empty-line: right 1018, valid: right 15016
+  csv-parser   broken: accepted 3966, empty-line: wrong records 1018, valid: right 15016
+  go-csv       broken: accepted 534, broken: rejected 3432, empty-line: wrong records 1018, valid: right 12720, valid: wrong records 2296
+  rust-csv     broken: accepted 3966, empty-line: wrong records 1018, valid: right 15016
+  ruby-csv     broken: accepted 339, broken: rejected 3627, empty-line: rejected 30, empty-line: wrong records 988, valid: rejected 1134, valid: right 13691, valid: wrong records 191
+
+Ruby csv main (053efdf, after #410) on the 1,325 valid files the released 3.3.7 gets wrong: 1,325 right.

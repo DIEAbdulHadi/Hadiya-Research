@@ -1,0 +1,49 @@
+  display.test.js:   FAIL Format meridiens a A am / pm: expected 'am' to be '午前'
+  manipulate.test.js:   FAIL StartOf EndOf > StartOf week with locale: expected 13 to be 14
+  parse.test.js:   FAIL Parse > rejects invalid values: expected true to be false
+  advancedFormat.test.js:   FAIL Format Day of Month Do 1 - 31: expected '8th' to be '8ste'
+  advancedFormat.test.js:   FAIL Format Week of Year wo: expected '48th' to be '48周'
+  advancedFormat.test.js:   FAIL Format Week of Year wo: expected '48th' to be '48周'
+  badMutable.test.js:   FAIL Locale: expected 'en' to be 'zh-cn'
+  calendar.test.js:   FAIL Calls callback: expect(...).not.toBeCalled is not a function
+  calendar.test.js:   FAIL callback is a function and first argument a moment that depicts now: expect(...).toBeCalledWith is not a function
+  customParseFormat.test.js:   FAIL parse localizedFormats > Locale: zh-cn: expected NaN to be 1797382920000
+  customParseFormat.test.js:   FAIL parse localizedFormats > Locale: ru: expected NaN to be 1797382920000
+  customParseFormat.test.js:   FAIL parse localizedFormats > Locale: uk: expected NaN to be 1797382920000
+  customParseFormat.test.js:   FAIL parse month from string with locale in config: expected NaN to be 1517616000000
+  customParseFormat.test.js:   FAIL parse month from short string with locale in config: expected NaN to be 1525305600000
+  customParseFormat.test.js:   FAIL parse month from short string with locale in argument: expected NaN to be 1525305600000
+  customParseFormat.test.js:   FAIL parse month from string with locale in argument: expected NaN to be 1517616000000
+  customParseFormat.test.js:   FAIL correctly parse ordinal: expected NaN to be 1551916800000
+  customParseFormat.test.js:   FAIL month function locale > MMMM: expected NaN to be 1588896000000
+  customParseFormat.test.js:   FAIL month function locale > MMM: expected NaN to be 1581120000000
+  customParseFormat.test.js:   FAIL Strict mode > with locale: expected false to be true
+  customParseFormat.test.js:   FAIL Array format support > with locale: expected 'Invalid Date' to be '2018 三月 12'
+  customParseFormat.test.js:   FAIL meridiem locale > AM: expected 'Invalid Date' to be '2018-05-02 01:02:03'
+  customParseFormat.test.js:   FAIL meridiem locale > PM: expected 'Invalid Date' to be '2018-05-02 20:02:03'
+  declarations.test.js:   FAIL Plugin declarations: __dirname is not defined
+  LOAD ERROR test/plugin/devHelper.test.js: ReferenceError: beforeAll is not defined
+  duration.test.js:   FAIL Humanize > Locale: expected 'in a minute' to be 'dans une minute'
+  duration.test.js:   FAIL Humanize > Global Locale: expected 'in a minute' to be 'dans une minute'
+  duration.test.js:   FAIL Clone > Locale clone: expected 'in a minute' to be 'dans une minute'
+  duration.test.js:   FAIL Days > negative number: expect(...).toBeCloseTo is not a function
+  localeData.test.js:   FAIL Instance localeData > Locale: zh-cn: expected 0 to be 1
+  localeData.test.js:   FAIL Instance localeData > Locale: fr: expected 0 to be 1
+  localeData.test.js:   FAIL Global localeData: expected 0 to be 1
+  localeData.test.js:   FAIL Listing the months and weekdays: expected [
+  localeData.test.js:   FAIL Month function: expected [
+  localeData.test.js:   FAIL Locale order: expected [
+  localeData.test.js:   FAIL meridiem: expected 'undefined' to equal 'function'
+  relativeTime.test.js:   FAIL Locale Function: expect.any is not a function
+  relativeTime.test.js:   FAIL Locale without relativeTime config fallback: expect.any is not a function
+  LOAD ERROR test/plugin/timezone.test.js: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'moment-timezone' imported from /home/user/t14/src/dayjs/test/plugin/timezone.test.js
+  weekOfYear.test.js:   FAIL Week of year with locale: expected 31 to be 30
+  weekOfYear.test.js:   FAIL Week of year with locale edges > Edges 2018-12-30: expected 1 to be 52
+  weekOfYear.test.js:   FAIL Week of year with locale edges > Edges 2019-12-29: expected 1 to be 52
+  weekOfYear.test.js:   FAIL Week of year with locale edges > Edges 2016-01-01: expected 1 to be 53
+  weekOfYear.test.js:   FAIL Week of year with locale edges > Edges 2016-01-04: expected 2 to be 1
+  weekOfYear.test.js:   FAIL Format w ww wo: expected '31 31 31st' to be '30 30 30th'
+  weekYear.test.js:   FAIL yearStart: 4: expected 2021 to be 2020
+  weekday.test.js:   FAIL Monday is the first day of the week: expected 3 to be 2
+  weekday.test.js:   FAIL Saturday is the first day of the week: expected 3 to be 4
+TOTAL 451 passed, 46 failed

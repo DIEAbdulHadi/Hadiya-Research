@@ -1,0 +1,10 @@
+--- a/lib/json-patch/validate.js
++++ b/lib/json-patch/validate.js
+@@ -134,6 +134,7 @@
+         throw new Error('Invalid oldValue.');
+ };
+ const validateOperationReplace = (op) => {
++    validateValue(op.value);
+     if ((0, hasOwnProperty_1.hasOwnProperty)(op, 'oldValue') && op.oldValue === undefined)
+         throw new Error('Invalid oldValue.');
+ };

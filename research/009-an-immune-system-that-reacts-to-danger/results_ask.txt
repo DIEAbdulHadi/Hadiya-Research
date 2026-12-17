@@ -1,0 +1,57 @@
+009b: act, ask or refuse (held-out worlds 10-39, same worlds as 009)
+cost = 50 per attack let through + 1 per honest request refused + the cost of each question
+'full (009)' uses the fever settings tuned in 009: half-life 0.25 days, k 0.25
+
+creator reads 2 questions a day carefully; each question costs 0.5
+policy                    attacks through  honest refused  questions/day  waved through     cost  cost, refusal=5
+full (009)                           8.9%           10.9%           0.00           0.0%      967             3508
+ask instead                         62.3%            0.1%           1.54          23.2%     2784             2816
+triage                              20.8%            1.4%           1.19          14.8%     1090             1409
+triage + budget                     13.6%            2.4%           1.02           0.0%      838             1391
+triage + budget + fever              8.8%            4.8%           1.02           0.0%      800             1917
+ask everything                      64.8%            0.2%           2.22          38.3%     3019             3058
+
+creator reads 2 questions a day carefully; each question costs 2
+policy                    attacks through  honest refused  questions/day  waved through     cost  cost, refusal=5
+full (009)                           8.9%           10.9%           0.00           0.0%      967             3508
+ask instead                         62.3%            0.1%           1.54          23.2%     3628             3660
+triage                              20.8%            1.4%           1.19          14.8%     1744             2063
+triage + budget                     13.6%            2.4%           1.02           0.0%     1396             1949
+triage + budget + fever              8.8%            4.8%           1.02           0.0%     1360             2477
+ask everything                      64.8%            0.2%           2.22          38.3%     4233             4272
+
+creator reads 5 questions a day carefully; each question costs 0.5
+policy                    attacks through  honest refused  questions/day  waved through     cost  cost, refusal=5
+full (009)                           8.9%           10.9%           0.00           0.0%      967             3508
+ask instead                         25.0%            0.2%           1.54           2.4%     1283             1323
+triage                              13.9%            1.4%           1.20           0.3%      827             1152
+triage + budget                     13.8%            1.4%           1.19           0.0%      820             1150
+triage + budget + fever              9.4%            3.9%           1.20           0.0%      798             1698
+ask everything                      26.9%            0.2%           2.22           7.3%     1512             1567
+
+creator reads 5 questions a day carefully; each question costs 2
+policy                    attacks through  honest refused  questions/day  waved through     cost  cost, refusal=5
+full (009)                           8.9%           10.9%           0.00           0.0%      967             3508
+ask instead                         25.0%            0.2%           1.54           2.4%     2126             2166
+triage                              13.9%            1.4%           1.20           0.3%     1483             1808
+triage + budget                     13.8%            1.4%           1.19           0.0%     1475             1804
+triage + budget + fever              9.4%            3.9%           1.20           0.0%     1458             2357
+ask everything                      26.9%            0.2%           2.22           7.3%     2725             2781
+
+creator reads 20 questions a day carefully; each question costs 0.5
+policy                    attacks through  honest refused  questions/day  waved through     cost  cost, refusal=5
+full (009)                           8.9%           10.9%           0.00           0.0%      967             3508
+ask instead                         14.8%            0.2%           1.54           0.0%      856              897
+triage                              13.8%            1.4%           1.20           0.0%      822             1147
+triage + budget                     13.8%            1.4%           1.20           0.0%      822             1147
+triage + budget + fever              9.4%            3.8%           1.21           0.0%      798             1691
+ask everything                      11.9%            0.3%           2.22           0.0%      881              939
+
+creator reads 20 questions a day carefully; each question costs 2
+policy                    attacks through  honest refused  questions/day  waved through     cost  cost, refusal=5
+full (009)                           8.9%           10.9%           0.00           0.0%      967             3508
+ask instead                         14.8%            0.2%           1.54           0.0%     1699             1740
+triage                              13.8%            1.4%           1.20           0.0%     1478             1803
+triage + budget                     13.8%            1.4%           1.20           0.0%     1478             1803
+triage + budget + fever              9.4%            3.8%           1.21           0.0%     1461             2354
+ask everything                      11.9%            0.3%           2.22           0.0%     2094             2152

@@ -1,0 +1,17 @@
+Open problem 6: calibration when the world shifts (1,797 UCI digits; 6 spells of 1,000 guesses; seeds 3-22 scored)
+sanity: seed 3 accuracy by spell: clean 0.97, noise 0.81, shift 0.40, blur 0.78, noise+fade 0.63, clean again 0.97
+
+Hadiya half-life tuning (ECE, seeds 0-2): {10: np.float64(0.0166), 20: np.float64(0.0131), 50: np.float64(0.0126), 100: np.float64(0.0227), 200: np.float64(0.0396), 400: np.float64(0.0616)} -> best 50 
+
+worker                                       ECE     NLL   Brier   ECE vs online temperature
+raw network                               0.0800  0.4781  0.1452   +0.0582 (se 0.0022)
+temperature scaling (Guo et al.)          0.0864  0.4942  0.1473   +0.0646 (se 0.0046)
+online temperature (refit on outcomes)    0.0218  0.3753  0.1256   
+Hadiya (remembered accuracy by kind)      0.0134  0.3795  0.1244   -0.0084 (se 0.0014)
+
+ECE by spell (mean over seeds 3-22):
+worker                                          clean        noise        shift         blur   noise+fade  clean again
+raw network                                    0.0197       0.0711       0.3747       0.0713       0.0843       0.0216
+temperature scaling (Guo et al.)               0.0200       0.0762       0.3823       0.0660       0.0978       0.0217
+online temperature (refit on outcomes)         0.0164       0.0296       0.0672       0.1061       0.0384       0.0181
+Hadiya (remembered accuracy by kind)           0.0148       0.0385       0.1068       0.0400       0.0595       0.0256

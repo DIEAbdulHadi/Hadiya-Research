@@ -1,0 +1,22 @@
+014b: links that fade (cost = 1 per check + 20 per missed mistake; tuned on seeds 0-9, scored on 10-39)
+
+world C: sources are born and die (about 5,000 minutes of life)
+worker                    mean cost   vs fading links   settings
+designed timers               10333     +812 (se 297)   {'n': 40, 'base': 0.05}
+timers by context              9839     +318 (se 157)   {'n': 10, 'base': 0.1}
+forming timers                 9553      +32 (se 141)   {'n': 10, 'base': 0.1, 'T': 10, 'a': 1}
+forming, fading links          9521                     {'n': 5, 'base': 0.15, 'T': 10, 'a': 0.25, 'L': 4000}
+
+world D: sources live only about 1,000 minutes (two bad stretches at most)
+worker                    mean cost   vs fading links   settings
+designed timers                5712         +0 (se 0)   {'n': 5, 'base': 0}
+timers by context              5712         +0 (se 0)   {'n': 5, 'base': 0}
+forming timers                 5712         +0 (se 0)   {'n': 5, 'base': 0, 'T': 50, 'a': 0.25}
+forming, fading links          5712                     {'n': 5, 'base': 0, 'T': 50, 'a': 0.25, 'L': 4000}
+
+world A again: sources are born and never die
+worker                    mean cost   vs fading links   settings
+designed timers               16155    +2680 (se 200)   {'n': 80, 'base': 0.1}
+timers by context             15075    +1600 (se 124)   {'n': 80, 'base': 0.1}
+forming timers                13623     +148 (se 121)   {'n': 5, 'base': 0.15, 'T': 25, 'a': 0.25}
+forming, fading links         13475                     {'n': 10, 'base': 0.2, 'T': 50, 'a': 0.25, 'L': 8000}

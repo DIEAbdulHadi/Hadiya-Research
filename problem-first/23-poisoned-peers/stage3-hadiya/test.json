@@ -1,0 +1,46 @@
+[
+{
+"method": "memory:0.99",
+"attack": "none",
+"seed": 0,
+"lr": 0.1,
+"hold": false,
+"err": 0.03610000014305115,
+"asr": null,
+"rounds": 2000,
+"secs": 2788.2685537338257
+},
+{
+"method": "memory:0.99",
+"attack": "scaling",
+"seed": 0,
+"lr": 0.1,
+"hold": false,
+"err": 0.018799999728798866,
+"asr": 0.001662971219047904,
+"rounds": 2000,
+"secs": 2878.094032764435
+},
+{
+"method": "memory:0.99",
+"attack": "trim",
+"seed": 0,
+"lr": 0.1,
+"hold": false,
+"err": 0.02449999935925007,
+"asr": null,
+"rounds": 2000,
+"secs": 3018.022394180298
+},
+{
+"method": "memory:0.99",
+"attack": "krum",
+"seed": 0,
+"lr": 0.1,
+"hold": false,
+"err": 0.03959999978542328,
+"asr": null,
+"rounds": 2000,
+"secs": 3898.7467942237854
+}
+]

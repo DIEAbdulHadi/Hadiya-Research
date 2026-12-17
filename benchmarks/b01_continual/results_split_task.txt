@@ -1,0 +1,13 @@
+split_task tuned ewc {'lam': 1000000.0} validation 0.9940
+split_task tuned si {'c': 100} validation 0.9947
+split_task tuned hadiya {'sleep': 50} validation 0.9944
+
+split_task: mean accuracy over all tasks after the last task, 5 seeds on the official test set (mean +- standard error)
+  finetune  0.9509 +- 0.0086   {}
+  joint     0.9965 +- 0.0003   {}
+  ewc       0.9918 +- 0.0014   {"lam": 1000000.0}
+  si        0.9925 +- 0.0005   {"c": 100}
+  agem      0.9946 +- 0.0005   {}
+  er        0.9938 +- 0.0006   {}
+  hadiya    0.9949 +- 0.0003   {"sleep": 50}
+  hadiya minus ER: +0.0011 (se 0.0004)

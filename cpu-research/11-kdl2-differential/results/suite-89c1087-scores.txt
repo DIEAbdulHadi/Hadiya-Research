@@ -1,0 +1,38 @@
+Official KDL test suite, kdl-org/kdl commit 89c1087 (16 Dec 2026), 338 scored tests (95 must fail).
+Released versions: kdl 6.7.1 (Rust), kdl-py 1.5.2, ckdl 1.0, kdljs 0.3.1, @bgotink/kdl 0.4.2, gokdl2 v0.7.1, kdl (Ruby) 2.2.0.
+
+Official suite: 338 scored tests (95 must fail)
+  kdl-py     338/338
+  kdljs      338/338
+  bgotink    338/338
+  gokdl2     338/338
+  kdl-rb     338/338
+  kdl-rs     333/338
+  ckdl       332/338
+
+ckdl failures:
+  braces_in_bare_id.kdl: rejected valid: Parse error
+  unicode_escaped_too_long_lead0_fail.kdl: accepted invalid
+  vertical_tab_whitespace.kdl: wrong value
+  zero_space_before_slashdash_arg.kdl: rejected valid: Whitespace required before /-
+  zero_space_before_slashdash_children.kdl: rejected valid: Whitespace required before /-
+  zero_space_before_slashdash_prop.kdl: rejected valid: Whitespace required before /-
+
+kdl-rs failures:
+  multiline_raw_string_single_line_err_fail.kdl: accepted invalid
+  unicode_delete_fail.kdl: accepted invalid
+  zero_space_before_slashdash_arg.kdl: rejected valid: Failed to parse KDL document
+  zero_space_before_slashdash_children.kdl: rejected valid: Failed to parse KDL document
+  zero_space_before_slashdash_prop.kdl: rejected valid: Failed to parse KDL document
+
+With my four patches (kdl-rb, kdljs, gokdl2 and kdl-rs at the commits in run.sh):
+
+Official suite: 338 scored tests (95 must fail)
+  kdl-py     338/338
+  kdljs      338/338
+  bgotink    338/338
+  gokdl2     338/338
+  kdl-rb     338/338
+  kdl-rs     333/338
+  ckdl       332/338
+

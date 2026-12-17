@@ -1,0 +1,37 @@
+diff --git a/src/load/tokens/DateTime.ts b/src/load/tokens/DateTime.ts
+index 1d8a3fa..ca615c4 100644
+--- a/src/load/tokens/DateTime.ts
++++ b/src/load/tokens/DateTime.ts
+@@ -148,7 +148,13 @@ const invalid = (raw: string) =>
+ // `Date`'s legacy parser, which a space delimiter selects, remaps years 00-99:
+ // `new Date('0001-01-01 00:00:00Z')` is 2001. Canonicalizing to ISO 8601 form
+ // keeps it on the spec path.
+-const toIso = (value: string) => value.replace(/[t ]/, 'T').replace(/z$/, 'Z');
++// `Date` keeps milliseconds and V8 misreads a fraction of more than 9 digits that starts with a zero
++// (`.0300457898` gives .300), so the fraction is cut to 3 digits, the truncation TOML allows.
++const toIso = (value: string) =>
++  value
++    .replace(/[t ]/, 'T')
++    .replace(/z$/, 'Z')
++    .replace(/(\.\d{3})\d+/, '$1');
+ 
+ registerTokenInterpreter(OffsetDateTime, (raw) => {
+   const value = fillSeconds(raw);
+diff --git a/test/dateTime.ts b/test/dateTime.ts
+index c2d026a..1bf37b7 100644
+--- a/test/dateTime.ts
++++ b/test/dateTime.ts
+@@ -256,3 +256,13 @@ odt = 1979-05-27T07:32:00Z`);
+     );
+   });
+ });
++
++it('should keep the milliseconds of a fraction longer than 9 digits that starts with a zero', () => {
++  // V8 reads `.0300457898` as .300 when the whole fraction is handed to Date
++  const doc = load(
++    'odt = 1979-05-27T00:59:59.0300457898Z\nldt = 1979-05-27T00:59:59.0012345678912\nodt2 = 1979-05-27T00:59:59.00000000001+05:30\n'
++  );
++  expect((doc.odt as Date).toISOString()).toBe('1979-05-27T00:59:59.030Z');
++  expect((doc.ldt as Date).toISOString()).toBe('1979-05-27T00:59:59.001');
++  expect((doc.odt2 as Date).getTime()).toBe(Date.UTC(1979, 4, 26, 19, 29, 59, 0));
++});

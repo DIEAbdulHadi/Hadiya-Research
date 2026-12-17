@@ -1,0 +1,8 @@
+{
+  "name": "json5-differential-js",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "json5": "2.2.3"
+  }
+}

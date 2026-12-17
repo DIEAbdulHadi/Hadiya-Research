@@ -1,0 +1,86 @@
+Official suite json-patch-tests 2a928f9, 108 enabled cases, released versions (my run of Dec 16, 2026)
+json-patch-tests: 108 enabled cases
+  python-jsonpatch   108/108
+  rfc6902            108/108
+  dharmafly          108/108
+  rust-json-patch    108/108
+  fjp                106/108
+  jsonjoy            105/108
+  go-jsonpatch       102/108
+  bruth              101/108
+  jsonjoy-validated  101/108
+  immutable          89/108
+
+bruth failures (7):
+  tests_074.json [missing 'path' parameter]: accepted (should fail: missing 'path' parameter)
+  tests_075.json ['path' parameter with null value]: accepted (should fail: null is not valid value for 'path')
+  tests_076.json [invalid JSON Pointer token]: accepted (should fail: JSON Pointer should start with a slash)
+  tests_087.json [test with bad array number that has leading zeros]: accepted (should fail: test op should reject the array value, it has leading zeros)
+  tests_088.json [test with bad array number that has leading zeros]: accepted (should fail: test op should reject the array value, it has leading zeros)
+  tests_093.json [test copy object then change destination]: wrong result
+  tests_094.json [test copy object then change source]: wrong result
+
+fjp failures (2):
+  tests_087.json [test with bad array number that has leading zeros]: accepted (should fail: test op should reject the array value, it has leading zeros)
+  tests_088.json [test with bad array number that has leading zeros]: accepted (should fail: test op should reject the array value, it has leading zeros)
+
+go-jsonpatch failures (6):
+  tests_019.json []: accepted (should fail: Out of bounds (lower))
+  tests_057.json [Empty-string element]: rejected: testing value / failed: test failed
+  tests_058.json []: rejected: testing value / failed: test failed
+  tests_079.json [missing 'value' parameter to test]: accepted (should fail: missing 'value' parameter)
+  tests_087.json [test with bad array number that has leading zeros]: accepted (should fail: test op should reject the array value, it has leading zeros)
+  tests_088.json [test with bad array number that has leading zeros]: accepted (should fail: test op should reject the array value, it has leading zeros)
+
+immutable failures (19):
+  tests_018.json []: accepted (should fail: Out of bounds (upper))
+  tests_019.json []: accepted (should fail: Out of bounds (lower))
+  tests_028.json [add item to array at index > length should fail]: accepted (should fail: index is greater than number of items in array)
+  tests_031.json []: accepted (should fail: Object operation on array target)
+  tests_044.json [test replace with missing parent key should fail]: accepted (should fail: replace op should fail with missing parent key)
+  tests_052.json [test should pass despite rearrangement]: rejected: Test failed, value differs (path: "/foo")
+  tests_053.json [test should pass despite (nested) rearrangement]: rejected: Test failed, value differs (path: "/foo")
+  tests_069.json [test remove with bad index should fail]: accepted (should fail: remove op shouldn't remove from array with bad number)
+  tests_070.json [test replace with bad number should fail]: accepted (should fail: replace op shouldn't replace in array with bad number)
+  tests_071.json [test copy with bad number should fail]: accepted (should fail: copy op shouldn't work with bad number)
+  tests_072.json [test move with bad number should fail]: accepted (should fail: move op shouldn't work with bad number)
+  tests_073.json [test add with bad number should fail]: accepted (should fail: add op shouldn't add to array with bad number)
+  tests_076.json [invalid JSON Pointer token]: accepted (should fail: JSON Pointer should start with a slash)
+  tests_077.json [missing 'value' parameter to add]: accepted (should fail: missing 'value' parameter)
+  tests_078.json [missing 'value' parameter to replace]: accepted (should fail: missing 'value' parameter)
+  tests_082.json [missing from location to copy]: accepted (should fail: missing 'from' location)
+  tests_084.json [missing from location to move]: accepted (should fail: missing 'from' location)
+  tests_089.json [Removing nonexistent field]: accepted (should fail: removing a nonexistent field should fail)
+  tests_091.json [Removing nonexistent index]: accepted (should fail: removing a nonexistent index should fail)
+
+jsonjoy failures (3):
+  tests_076.json [invalid JSON Pointer token]: accepted (should fail: JSON Pointer should start with a slash)
+  tests_077.json [missing 'value' parameter to add]: accepted (should fail: missing 'value' parameter)
+  tests_078.json [missing 'value' parameter to replace]: accepted (should fail: missing 'value' parameter)
+
+jsonjoy-validated failures (7):
+  tests_000.json [empty list, empty docs]: rejected: Empty operation patch.
+  tests_001.json [empty patch list]: rejected: Empty operation patch.
+  tests_002.json [rearrangements OK?]: rejected: Empty operation patch.
+  tests_003.json [rearrangements OK?  How about one level down ... a]: rejected: Empty operation patch.
+  tests_004.json [rearrangements OK?  How about one level down...]: rejected: Empty operation patch.
+  tests_007.json [toplevel array, no change]: rejected: Empty operation patch.
+  tests_078.json [missing 'value' parameter to replace]: accepted (should fail: missing 'value' parameter)
+
+Patched versions:
+json-patch-tests: 108 enabled cases
+  rfc6902fixed       108/108
+  fjpfixed           106/108
+  jsonjoyvfixed      102/108
+
+fjpfixed failures (2):
+  tests_087.json [test with bad array number that has leading zeros]: accepted (should fail: test op should reject the array value, it has leading zeros)
+  tests_088.json [test with bad array number that has leading zeros]: accepted (should fail: test op should reject the array value, it has leading zeros)
+
+jsonjoyvfixed failures (6):
+  tests_000.json [empty list, empty docs]: rejected: Empty operation patch.
+  tests_001.json [empty patch list]: rejected: Empty operation patch.
+  tests_002.json [rearrangements OK?]: rejected: Empty operation patch.
+  tests_003.json [rearrangements OK?  How about one level down ... a]: rejected: Empty operation patch.
+  tests_004.json [rearrangements OK?  How about one level down...]: rejected: Empty operation patch.
+  tests_007.json [toplevel array, no change]: rejected: Empty operation patch.

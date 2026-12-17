@@ -1,0 +1,23 @@
+40,000 generated documents (tools/gen.py, seed 1).
+
+Before my fixes (main branches of kdl-rb, gokdl2 and kdl-rs; kdl-rb given only the unclosed-comment fix so that it returns at all; kdljs 0.3.1):
+40000 documents: all accept 9668, all reject 26286, accept/reject split 4046, accepted but values differ 770
+crashes: {}
+  kdl-rs   alone accepting   182  alone rejecting    85  alone on value     0
+  kdl-py   alone accepting     0  alone rejecting     0  alone on value    31
+  ckdl     alone accepting   177  alone rejecting   218  alone on value    75
+  kdljs    alone accepting   281  alone rejecting    82  alone on value   200
+  bgotink  alone accepting     0  alone rejecting     0  alone on value     0
+  gokdl2   alone accepting   483  alone rejecting   117  alone on value    43
+  kdl-rb   alone accepting   589  alone rejecting  1283  alone on value   421
+
+After my fixes to kdl-rb, kdljs, gokdl2 and kdl-rs:
+40000 documents: all accept 11170, all reject 27138, accept/reject split 1692, accepted but values differ 116
+crashes: {}
+  kdl-rs   alone accepting   170  alone rejecting   103  alone on value     0
+  kdl-py   alone accepting     0  alone rejecting     0  alone on value    32
+  ckdl     alone accepting   300  alone rejecting   309  alone on value    80
+  kdljs    alone accepting   283  alone rejecting     0  alone on value     0
+  bgotink  alone accepting     0  alone rejecting     0  alone on value     0
+  gokdl2   alone accepting   319  alone rejecting    35  alone on value     3
+  kdl-rb   alone accepting     0  alone rejecting     0  alone on value     1

@@ -1,0 +1,7 @@
+---
+import Page from '../layouts/Page.astro';
+import body from '../bodies/documentaries.html?raw';
+const title = "Documentaries | DIEHadiya Research";
+const description = "Each documentary is one page you scroll: a moving drawing beside every scene, the words beside it, and the source under it. No sound.Each film shows the ve";
+---
+<Page title={title} description={description}><Fragment set:html={body} /></Page>

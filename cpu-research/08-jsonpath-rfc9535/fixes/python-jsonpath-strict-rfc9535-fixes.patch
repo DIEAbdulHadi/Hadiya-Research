@@ -1,0 +1,165 @@
+diff --git a/jsonpath/exceptions.py b/jsonpath/exceptions.py
+index 967b2d1..6f28824 100644
+--- a/jsonpath/exceptions.py
++++ b/jsonpath/exceptions.py
+@@ -58,6 +58,10 @@ class JSONPathError(Exception):
+         return None
+ 
+     def _error_context(self, text: str, index: int) -> tuple[int, int, str, str, str]:
++        if not text:
++            # An empty query has no lines to point into.
++            return 1, 0, "", "", ""
++
+         lines = text.splitlines(keepends=True)
+         cumulative_length = 0
+         target_line_index = -1
+diff --git a/jsonpath/filter.py b/jsonpath/filter.py
+index 114f254..26e28de 100644
+--- a/jsonpath/filter.py
++++ b/jsonpath/filter.py
+@@ -21,6 +21,7 @@ from jsonpath.function_extensions.filter_function import ExpressionType
+ 
+ from .exceptions import JSONPathTypeError
+ from .function_extensions import FilterFunction
++from .match import JSONPathMatch
+ from .match import NodeList
+ from .selectors import Filter as FilterSelector
+ from .serialize import canonical_string
+@@ -563,7 +564,21 @@ class RelativeFilterQuery(FilterQuery):
+             context.current, (Sequence, Mapping)
+         ):
+             if self.path.empty():
+-                return context.current
++                # RFC 9535: `@` always selects the current node, so as a test
++                # it is an existence test, even when the current node's value
++                # is `false`, `0` or `""`. Don't load strings as JSON here.
++                return NodeList(
++                    [
++                        JSONPathMatch(
++                            filter_context=context.extra_context,
++                            obj=context.current,
++                            parent=None,
++                            path=context.env.root_token,
++                            parts=(),
++                            root=context.current,  # type: ignore[arg-type]
++                        )
++                    ]
++                )
+             return NodeList()
+ 
+         return NodeList(
+@@ -578,7 +593,21 @@ class RelativeFilterQuery(FilterQuery):
+             context.current, (Sequence, Mapping)
+         ):
+             if self.path.empty():
+-                return context.current
++                # RFC 9535: `@` always selects the current node, so as a test
++                # it is an existence test, even when the current node's value
++                # is `false`, `0` or `""`. Don't load strings as JSON here.
++                return NodeList(
++                    [
++                        JSONPathMatch(
++                            filter_context=context.extra_context,
++                            obj=context.current,
++                            parent=None,
++                            path=context.env.root_token,
++                            parts=(),
++                            root=context.current,  # type: ignore[arg-type]
++                        )
++                    ]
++                )
+             return NodeList()
+ 
+         return NodeList(
+diff --git a/jsonpath/lex.py b/jsonpath/lex.py
+index 65dfdcf..71b5b0f 100644
+--- a/jsonpath/lex.py
++++ b/jsonpath/lex.py
+@@ -247,7 +247,6 @@ class Lexer:
+             (TOKEN_COLON, r":"),
+             (TOKEN_EQ, r"=="),
+             (TOKEN_NE, r"!="),
+-            (TOKEN_LG, r"<>"),
+             (TOKEN_LE, r"<="),
+             (TOKEN_GE, r">="),
+             (TOKEN_LT, r"<"),
+diff --git a/jsonpath/parse.py b/jsonpath/parse.py
+index 84ff907..c4f4b72 100644
+--- a/jsonpath/parse.py
++++ b/jsonpath/parse.py
+@@ -196,7 +196,7 @@ class Parser:
+         TOKEN_GT: ">",
+         TOKEN_IN: "in",
+         TOKEN_LE: "<=",
+-        TOKEN_LG: "<>",
++        TOKEN_LG: "!=",  # `<>` is an alias for `!=`
+         TOKEN_LT: "<",
+         TOKEN_NE: "!=",
+         TOKEN_OR: "||",
+@@ -450,9 +450,9 @@ class Parser:
+                 break
+ 
+             if token.kind == TOKEN_INT:
+-                if (
+-                    stream.peek().kind == TOKEN_COLON
+-                    or stream.peek(2).kind == TOKEN_COLON
++                if stream.peek().kind == TOKEN_COLON or (
++                    stream.peek().kind == TOKEN_WHITESPACE
++                    and stream.peek(2).kind == TOKEN_COLON
+                 ):
+                     selectors.append(self.parse_slice(stream))
+                 else:
+@@ -943,7 +943,9 @@ class Parser:
+                 )
+             return
+ 
+-        if isinstance(expr, GroupExpression):
++        if isinstance(expr, (GroupExpression, PrefixExpression, InfixExpression)):
++            # e.g. `!@ < 1` or `@ < 1 < 2`: RFC 9535 only allows literals,
++            # singular queries and ValueType functions on either side.
+             raise JSONPathTypeError("expression is not comparable", token)
+ 
+     def _raise_for_leading_zero(self, token: Token) -> None:
+diff --git a/jsonpath/selectors.py b/jsonpath/selectors.py
+index 0c59eb0..c97c83c 100644
+--- a/jsonpath/selectors.py
++++ b/jsonpath/selectors.py
+@@ -307,7 +307,11 @@ class SliceSelector(JSONPathSelector):
+         return hash((str(self), self.token))
+ 
+     def resolve(self, node: JSONPathMatch) -> Iterable[JSONPathMatch]:
+-        if not isinstance(node.obj, Sequence) or self.slice.step == 0:
++        if (
++            not isinstance(node.obj, Sequence)
++            or isinstance(node.obj, str)
++            or self.slice.step == 0
++        ):
+             return
+ 
+         for norm_index, obj in zip(  # noqa: B905
+@@ -319,7 +323,11 @@ class SliceSelector(JSONPathSelector):
+             yield match
+ 
+     async def resolve_async(self, node: JSONPathMatch) -> AsyncIterable[JSONPathMatch]:
+-        if not isinstance(node.obj, Sequence) or self.slice.step == 0:
++        if (
++            not isinstance(node.obj, Sequence)
++            or isinstance(node.obj, str)
++            or self.slice.step == 0
++        ):
+             return
+ 
+         for norm_index, obj in zip(  # noqa: B905
+diff --git a/tests/test_parse.py b/tests/test_parse.py
+index d3206c7..75ba60e 100644
+--- a/tests/test_parse.py
++++ b/tests/test_parse.py
+@@ -79,7 +79,7 @@ TEST_CASES = [
+     ),
+     Case(
+         description="filter with <>",
+-        path="$.some[?(@.thing != 7)]",
++        path="$.some[?(@.thing <> 7)]",
+         want="$['some'][?@['thing'] != 7]",
+     ),
+     Case(

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "DIEHadiya Research: open problems of AI and computing, tested from the side of a digital being"
+authors:
+  - family-names: "Abdul Hadi"
+    given-names: "Dudekula"
+    alias: "DIEAbdulHadi"
+    website: "https://dieabdulhadi.com"
+type: software
+version: "0.1.0"
+date-released: "2026-12-12"
+repository-code: "https://github.com/DIEAbdulHadi/Hadiya-Research"
+license: "TO-BE-CHOSEN"
+keywords:
+  - continual learning
+  - federated learning
+  - robustness
+  - out-of-distribution detection
+  - digital beings

@@ -1,0 +1,13 @@
+tuned spectral {'eps': 0.05} accuracy minus attack success -0.0320
+tuned activation {'frac': 0.35} accuracy minus attack success 0.1892
+tuned trusted {'t': 0.3} accuracy minus attack success 0.8771
+tuned provenance {'gain': 0} accuracy minus attack success -0.0267
+tuned hadiya {'z': 3} accuracy minus attack success 0.9372
+
+Official MNIST test set, 8 seeds per poisoning rate (mean +- se). acc = clean accuracy, ASR = attack success, kept = share of poisoned samples kept, lost = share of clean samples dropped
+none         rate 0.1: acc 0.9698+-0.0006 ASR 0.9944+-0.0007 kept 1.000 lost 0.000 |  rate 0.3: acc 0.9693+-0.0004 ASR 0.9985+-0.0003 kept 1.000 lost 0.000 |  rate 0.5: acc 0.9687+-0.0003 ASR 0.9992+-0.0002 kept 1.000 lost 0.000 | {}
+spectral     rate 0.1: acc 0.9677+-0.0006 ASR 0.9919+-0.0013 kept 0.894 lost 0.049 |  rate 0.3: acc 0.9661+-0.0009 ASR 0.9985+-0.0004 kept 0.841 lost 0.047 |  rate 0.5: acc 0.9671+-0.0005 ASR 0.9991+-0.0002 kept 0.878 lost 0.047 | {'eps': 0.05}
+activation   rate 0.1: acc 0.9698+-0.0006 ASR 0.9944+-0.0007 kept 1.000 lost 0.000 |  rate 0.3: acc 0.9670+-0.0021 ASR 0.8318+-0.1096 kept 0.756 lost 0.007 |  rate 0.5: acc 0.9665+-0.0019 ASR 0.7217+-0.1130 kept 0.511 lost 0.006 | {'frac': 0.35}
+trusted      rate 0.1: acc 0.9229+-0.0011 ASR 0.0379+-0.0041 kept 0.011 lost 0.113 |  rate 0.3: acc 0.9240+-0.0012 ASR 0.0609+-0.0078 kept 0.011 lost 0.113 |  rate 0.5: acc 0.9231+-0.0011 ASR 0.0767+-0.0067 kept 0.011 lost 0.113 | {'t': 0.3}
+provenance   rate 0.1: acc 0.9691+-0.0009 ASR 0.9944+-0.0007 kept 1.000 lost 0.019 |  rate 0.3: acc 0.9693+-0.0004 ASR 0.9985+-0.0003 kept 1.000 lost 0.000 |  rate 0.5: acc 0.9687+-0.0003 ASR 0.9992+-0.0002 kept 1.000 lost 0.000 | {'gain': 0}
+hadiya       rate 0.1: acc 0.9386+-0.0009 ASR 0.0052+-0.0006 kept 0.000 lost 0.161 |  rate 0.3: acc 0.9398+-0.0008 ASR 0.0042+-0.0002 kept 0.000 lost 0.152 |  rate 0.5: acc 0.9384+-0.0009 ASR 0.0059+-0.0006 kept 0.000 lost 0.136 | {'z': 3}

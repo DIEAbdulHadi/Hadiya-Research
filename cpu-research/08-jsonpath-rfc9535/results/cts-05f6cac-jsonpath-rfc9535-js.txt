@@ -1,0 +1,45 @@
+jsonpath-rfc9535 (JS) 1.3.0 on the suite commit its README names (05f6cac, 2025-03-05, 687 tests)
+Scored strictly: an invalid query passes only if the library raises an error.
+
+Score: 651 / 687
+
+All 36 failures are invalid queries that return [] instead of raising:
+  222: index selector, min exact index - 1 | $[-9007199254740992] | got []
+  223: index selector, max exact index + 1 | $[9007199254740992] | got []
+  224: index selector, overflowing index | $[2315841784746323908471419700173758157065399693312811280789 | got []
+  407: slice selector, start, min exact - 1 | $[-9007199254740992::] | got []
+  408: slice selector, start, max exact + 1 | $[9007199254740992::] | got []
+  411: slice selector, end, min exact - 1 | $[:-9007199254740992:] | got []
+  412: slice selector, end, max exact + 1 | $[:9007199254740992:] | got []
+  415: slice selector, step, min exact - 1 | $[::-9007199254740992] | got []
+  416: slice selector, step, max exact + 1 | $[::9007199254740992] | got []
+  417: slice selector, overflowing to value | $[2:23158417847463239084714197001737581570653996933128112807 | got []
+  418: slice selector, underflowing from value | $[-231584178474632390847141970017375815706539969331281128078 | got []
+  419: slice selector, overflowing from value with negative step | $[2315841784746323908471419700173758157065399693312811280789 | got []
+  420: slice selector, underflowing to value with negative step | $[3:-2315841784746323908471419700173758157065399693312811280 | got []
+  421: slice selector, overflowing step | $[1:10:23158417847463239084714197001737581570653996933128112 | got []
+  422: slice selector, underflowing step | $[-1:-10:-23158417847463239084714197001737581570653996933128 | got []
+  444: functions, count, non-query arg, number | $[?count(1)>2] | got []
+  445: functions, count, non-query arg, string | $[?count('string')>2] | got []
+  446: functions, count, non-query arg, true | $[?count(true)>2] | got []
+  447: functions, count, non-query arg, false | $[?count(false)>2] | got []
+  448: functions, count, non-query arg, null | $[?count(null)>2] | got []
+  449: functions, count, result must be compared | $[?count(@..*)] | got []
+  450: functions, count, no params | $[?count()==1] | got []
+  451: functions, count, too many params | $[?count(@.a,@.b)==1] | got []
+  460: functions, length, result must be compared | $[?length(@.a)] | got []
+  461: functions, length, no params | $[?length()==1] | got []
+  462: functions, length, too many params | $[?length(@.a,@.b)==1] | got []
+  463: functions, length, non-singular query arg | $[?length(@.*)<3] | got []
+  479: functions, match, result cannot be compared | $[?match(@.a, 'a.*')==true] | got []
+  480: functions, match, too few params | $[?match(@.a)==1] | got []
+  481: functions, match, too many params | $[?match(@.a,@.b,@.c)==1] | got []
+  505: functions, search, result cannot be compared | $[?search(@.a, 'a.*')==true] | got []
+  506: functions, search, too few params | $[?search(@.a)] | got []
+  507: functions, search, too many params | $[?search(@.a,@.b,@.c)] | got []
+  516: functions, value, too few params | $[?value()==4] | got []
+  517: functions, value, too many params | $[?value(@.a,@.b)==4] | got []
+  518: functions, value, result must be compared | $[?value(@.a)] | got []
+
+The library's own compliance test (src/__tests__/compliance.test.js) counts an invalid query as
+passed when query() returns [] instead of throwing, which is how it reports 100%.

@@ -1,0 +1,4 @@
+987 cases; 61 disagreements
+46 differ from the reference: rust url 2.5
+13 differ from the reference: node (ada 2.9), rust url 2.5
+2 differ from the reference: node (ada 2.9)

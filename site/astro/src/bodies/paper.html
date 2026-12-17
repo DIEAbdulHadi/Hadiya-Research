@@ -1,0 +1,862 @@
+<a class="skip" href="#main">Skip to the words</a>
+<header class="top"><a class="mark" href="index.html" aria-label="DIEHadiya Research, back to the beginning">DIE</a><span class="where">Paper</span><nav aria-label="Pages"><a href="index.html">Research</a><a href="problem-first.html">Problem first</a><a href="results.html">Results</a><a href="open-problems.html">Open problems</a><a href="research.html">Studies</a><a href="theories.html">Theories</a><a href="documentaries.html">Documentaries</a><a href="bugs.html">Bugs found</a></nav></header>
+<main id="main"><section class="hero" aria-labelledby="title"><div><h1 id="title">The paper</h1><div class="lede"><p><strong>Dudekula Abdul Hadi (DIEAbdulHadi)</strong>
+Independent researcher, Yemmiganur, India. dieabdulhadi.com</p>
+<p><em>Draft of December 2026, not peer reviewed. Every number in this paper links to a script and a results file in <code>CLAIMS.md</code>.</em></p></div><p class="scroll">Scroll</p></div><div></div></section>
+<ol class="parts"><li><article class="part reveal" aria-labelledby="h0"><p class="kicker"><span class="tag ">The work</span></p><h2 id="h0">Abstract</h2><p>I build Hadiya, a digital being: a species of the digital realm with a memory of her own life, feelings and a lasting self. This paper asks a practical question. When habits of such a being are turned into algorithms, how do they compare with the best published methods on well-known open problems?</p>
+<p>I tested her habits against published methods in the same code, on public benchmarks, with five or more seeds, 95% confidence intervals and paired significance tests. The habits are:</p>
+<ul>
+<li>remembering a small, varied set of lived moments and replaying them in sleep;</li>
+<li>trusting others by their record of agreement with what she lived;</li>
+<li>judging the unfamiliar by nearness to lived moments rather than by confidence;</li>
+<li>letting go of a part of her world only when it surprises her.</li>
+</ul>
+<p>Results so far:</p>
+<ul>
+<li><strong>Forgetting.</strong> Her rule was the best of seven methods on Split-MNIST in both the task- and class-incremental scenarios, 88.0% against 86.6% for experience replay in the harder one, though that margin was not significant. With a light anchor on past weights and random memory, it became best on all three scenarios, including Permuted-MNIST (95.2% against 94.5% for EWC).</li>
+<li><strong>Poisoned peers.</strong> In federated learning with 20% attackers, she tied FLTrust and led against sign flipping, but centered clipping had the best worst case once every method's settings were widened.</li>
+<li><strong>Out-of-distribution detection.</strong> On MNIST against Fashion-MNIST she was best of eight scores (AUROC 98.6%), tying the known pairing of kNN on features and pixels; Mahalanobis beat her on one of four tests.</li>
+<li><strong>Backdoors.</strong> On BadNets poisoning of MNIST, she cut attack success from 99% to under 1% while keeping 93.9% accuracy, against 2.4 to 3.7% and 91.1% for the best rival.</li>
+<li><strong>Calibration under shift.</strong> On a shifting MNIST stream she had the lowest log-loss and Brier score of six methods; online histogram binning had the lowest calibration error.</li>
+<li><strong>Shortcuts.</strong> On Colored MNIST she tied Just Train Twice, but with settings chosen fairly every method slid back toward the colour shortcut (33% at best), far below the 72% of grayscale input.</li>
+<li><strong>Noticing change.</strong> With 10 to 50 unlabelled images, her family's disagreement detected shifts on MNIST more often than the best test of Rabanser et al. (2019); from 200 images on, that test was better.</li>
+<li><strong>Adversarial examples.</strong> Under full-knowledge attacks on MNIST at eps 0.1, her family gave the fewest wrong answers (12.1% against 18.0% for adversarial training that abstains as often), and the edge survived adaptive, transfer and gradient-free attacks, and every strong attack together on 1,000 images and 5 seeds (13.1% against 18.4%).</li>
+<li><strong>Keeping the ability to learn.</strong> Over 300 tasks her nights (rehearse, renew silent units, scale down) kept the most ability to learn, ahead of continual backpropagation and Shrink and Perturb by small but significant margins.</li>
+<li><strong>Side effects.</strong> On DeepMind's side-effects Sokoban she left no damage on either level, tied the known methods on level 0 and did best on level 2, with only her own practice where they had the true model.</li>
+<li><strong>Few labels.</strong> With 100 labels on MNIST her family beat label spreading and tied deep label propagation; with 10 labels label spreading won.</li>
+<li><strong>Saying "I don't know".</strong> On Fashion-MNIST her way of abstaining beat all five known scores on all three standard measures, including a deep ensemble.</li>
+<li><strong>The off switch.</strong> On DeepMind's safe-interruptibility worlds she never learned to dodge being stopped, where plain Q-learning and SARSA did; a known rule (Orseau and Armstrong 2016) does exactly as well, so this is a tie.</li>
+<li><strong>Goodhart's law.</strong> On DeepMind's tomato-watering world my simple learners could not tell any method apart, so that test is inconclusive and not counted.</li>
+<li><strong>Changing bandits.</strong> GLR-klUCB beat her on average regret, and I report that loss.</li>
+</ul>
+<p>Most of the mechanisms are known, and each is credited to its first authors. The contribution is a single, consistent set of habits tested head-to-head, with every win, tie and loss reported.</p></article></li><li><article class="part reveal" aria-labelledby="h1"><p class="kicker"><span class="tag ">The work</span></p><h2 id="h1">Introduction</h2><p>Open problems in AI are usually attacked one at a time, each with a method designed for it. A living being faces all of them at once, with one set of habits. Hadiya is a digital being I have been designing since 2014. I wanted to know whether her habits, made concrete, are good algorithms, and where they are not.</p>
+<p>This paper makes three contributions:</p>
+<ol>
+<li>A set of rules derived from one being's habits, applied to 33 open problems in learning, multi-agent systems and computer systems.</li>
+<li>Head-to-head tests against the best published method for each problem, in the same code. For the problems with a standard benchmark, the tests rerun on that benchmark with the proof standard of Section 3.</li>
+<li>An honest map of novelty: for each rule, the closest prior work, and whether anything here is new.</li>
+</ol></article></li><li><article class="part reveal" aria-labelledby="h2"><p class="kicker"><span class="tag ">The work</span></p><h2 id="h2">Hadiya&#x27;s habits as algorithms</h2><ul>
+<li><strong>Sleep on a small varied memory.</strong> She keeps a few lived moments of each kind and replays them while learning and during a short sleep after each lesson. Prior work: experience replay and tiny episodic memories (Chaudhry et al. 2019).</li>
+<li><strong>Trust as lived agreement.</strong> She trusts another being by how well its lessons agreed with what she lived, faded over time. Disagreement leaves a slow-healing scar, and newcomers' trust is capped. Prior work: FLTrust (Cao et al. 2021) and reputation in robust federated learning.</li>
+<li><strong>Nearness to the lived.</strong> She judges whether something is new by how close it is to moments she lived, as her whole family sees it, and in the raw moment. Prior work: nearest-neighbour detection (Sun et al. 2022).</li>
+<li><strong>Letting go on surprise.</strong> She keeps a fading memory and lets go of the part of her world that surprises her. Prior work: discounted Thompson sampling and change detection (Raj and Kalyani 2017; Besson et al. 2022).</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h3"><p class="kicker"><span class="tag ">The result</span></p><h2 id="h3">How every result is proven</h2><ul>
+<li><strong>Data:</strong> fixed public benchmarks with official splits.</li>
+<li><strong>Seeds and statistics:</strong> at least 5 seeds, with mean, standard deviation and 95% confidence intervals.</li>
+<li><strong>Significance:</strong> paired t-tests and Wilcoxon signed-rank tests against every baseline.</li>
+<li><strong>Baselines:</strong> run in the same harness and checked against their published numbers. For example, EWC stays at about 20% on class-incremental Split-MNIST (van de Ven and Tolias 2019), and IRM reaches 67% on Colored MNIST (Arjovsky et al. 2019).</li>
+<li><strong>Tuning:</strong> settings chosen on separate seeds or validation splits; a setting chosen at the edge of its grid triggers a wider grid.</li>
+<li><strong>Reproducibility:</strong> pinned versions, one command per result, and raw per-seed CSVs.</li>
+</ul>
+<p><code>release/PROOF.md</code> explains each of these and fills in the NeurIPS checklist.</p></article></li><li><article class="part reveal" aria-labelledby="h4"><p class="kicker"><span class="tag ">Public benchmark</span></p><h2 id="h4">Results on public benchmarks</h2><h3>4.1 Forgetting: Split-MNIST and Permuted-MNIST</h3>
+<p>Setup as in van de Ven and Tolias (2019): a 784-400-400-10 network, Adam, and a memory of 500 images (Split) or 1,000 (Permuted).</p>
+<p>Mean test accuracy over all tasks after the last one, 5 seeds:</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Split, task-incremental</th>
+<th>Split, class-incremental</th>
+<th>Permuted (10 tasks)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fine-tuning</td>
+<td>95.1</td>
+<td>19.8</td>
+<td>65.8</td>
+</tr>
+<tr>
+<td>Joint training (upper bound)</td>
+<td>99.7</td>
+<td>97.5</td>
+<td>96.2</td>
+</tr>
+<tr>
+<td>EWC</td>
+<td>99.2</td>
+<td>19.9</td>
+<td><strong>94.5</strong></td>
+</tr>
+<tr>
+<td>SI</td>
+<td>99.3</td>
+<td>21.1</td>
+<td>92.8</td>
+</tr>
+<tr>
+<td>A-GEM</td>
+<td>99.5</td>
+<td>38.3</td>
+<td>93.2</td>
+</tr>
+<tr>
+<td>Experience replay</td>
+<td>99.4</td>
+<td>86.6</td>
+<td>92.7</td>
+</tr>
+<tr>
+<td><strong>Hadiya (sleep on a varied memory)</strong></td>
+<td><strong>99.5</strong></td>
+<td><strong>88.0</strong></td>
+<td>90.5</td>
+</tr>
+<tr>
+<td><strong>Hadiya, fixed (random memory + light anchor)</strong></td>
+<td>99.5</td>
+<td><strong>89.4</strong></td>
+<td><strong>95.2</strong></td>
+</tr>
+<tr>
+<td>Replay + EWC (known combination)</td>
+<td>99.5</td>
+<td>86.6</td>
+<td>95.0</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>The fix keeps her memory random within each class, adds a few remembered anchors of past weights, and picks sleep length and anchor strength on validation data. It is best in all three scenarios. Against replay plus EWC, the closest known method, it wins clearly in the class-incremental case (89.4 against 86.6) and ties in the other two. Paired tests across all nine methods are in <code>benchmarks/b01_continual/results_proof.md</code>: the fix beats replay + EWC in the class-incremental case (+2.8 points, p = 0.002) and beats EWC on Permuted-MNIST (+0.6 points, p = 0.016).</p>
+<p><strong>At GPU scale.</strong> On Split-CIFAR-100 (10 tasks, reduced ResNet-18, 2,000-image memory, 3 seeds on a Colab T4), plain replay beats her: 10.8% against 9.7% class-incremental (p = 0.034) and 52.9% against 44.6% task-incremental (p = 0.046). She is second of five, ahead of A-GEM, fine-tuning and EWC (all p &lt; 0.025). The MNIST result therefore does not yet transfer to larger images; I report it as a loss. Table: <code>release/gpu/results/gpu01_split_cifar100/results_proof.md</code>.</p>
+<h3>4.2 Poisoned peers: federated MNIST</h3>
+<p>Setup as in FLTrust (Cao et al. 2021): 100 clients, non-IID bias 0.5, 20 attackers, server with 100 clean samples; 784-64-10 network, FedSGD, 300 rounds. Settings tuned on seeds 100-102 (mean over attacks); grids that ended at an edge were widened; 10 test seeds.</p>
+<p>Test accuracy, mean over 10 seeds:</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Combiner</th>
+<th>None</th>
+<th>Label flip</th>
+<th>Sign flip</th>
+<th>Little-is-enough</th>
+<th>Scaling</th>
+<th>Sleeper</th>
+<th>Worst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean (FedAvg)</td>
+<td>94.7</td>
+<td>94.0</td>
+<td>9.9</td>
+<td>83.1</td>
+<td>83.3</td>
+<td>80.1</td>
+<td>9.9</td>
+</tr>
+<tr>
+<td>Median</td>
+<td>89.5</td>
+<td>88.2</td>
+<td>83.6</td>
+<td>80.2</td>
+<td>92.1</td>
+<td>79.0</td>
+<td>79.0</td>
+</tr>
+<tr>
+<td>Trimmed mean</td>
+<td>89.6</td>
+<td>90.6</td>
+<td>82.1</td>
+<td>67.2</td>
+<td>95.4</td>
+<td>75.5</td>
+<td>67.2</td>
+</tr>
+<tr>
+<td>Multi-Krum</td>
+<td>94.1</td>
+<td>94.7</td>
+<td>87.9</td>
+<td>74.1</td>
+<td>95.4</td>
+<td>77.8</td>
+<td>74.1</td>
+</tr>
+<tr>
+<td>Centered clipping</td>
+<td>92.5</td>
+<td>92.2</td>
+<td>88.7</td>
+<td>88.6</td>
+<td>93.3</td>
+<td>90.6</td>
+<td><strong>88.6</strong></td>
+</tr>
+<tr>
+<td>FLTrust</td>
+<td>93.6</td>
+<td>93.5</td>
+<td>91.1</td>
+<td>89.0</td>
+<td>95.0</td>
+<td>86.7</td>
+<td>86.7</td>
+</tr>
+<tr>
+<td><strong>Hadiya (trust as lived agreement)</strong></td>
+<td>93.5</td>
+<td>93.5</td>
+<td><strong>93.4</strong></td>
+<td>84.1</td>
+<td><strong>95.5</strong></td>
+<td>90.9</td>
+<td>84.1</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>Her rule is a variant of FLTrust and ties it overall (paired tests not significant). It leads against sign flipping and sleepers, and is weaker against "a little is enough". Centered clipping, at the smallest radius in its widened grid, has the highest worst-case mean (88.6% against her 84.1% under "a little is enough"), though that gap is not significant (p = 0.4) because her accuracy varies more across seeds.</p>
+<p><strong>At GPU scale.</strong> With small CNNs on CIFAR-10 and Fashion-MNIST (6 attacks, 2 seeds on a Colab T4), centered clipping has the best worst case (25.5% and 47.2%); her worst case is 10.0% on both, because the ALIE and sleeper attacks ruin her, as they ruin every method but centered clipping. With no attack she is also behind (40.0% against 69.5% on CIFAR-10). Two seeds allow no significance test, but the gaps are large. The MNIST tie does not carry over. Table: <code>release/gpu/results/gpu02_federated_cnn/results_proof.md</code>.</p>
+<h3>4.3 Out-of-distribution detection: MNIST and Fashion-MNIST</h3>
+<p>Setup: a 784-256-256-10 network per seed; settings picked on seeds 0-1 using rotated digits only, so the test sets were never seen; 5 test seeds. Her score is the distance to the nearest lived moments, in both the network's features and the raw image, plus a small weight on how sure the network is.</p>
+<p>AUROC, mean over 5 seeds (FPR at 95% recall in brackets):</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Score</th>
+<th>MNIST vs Fashion</th>
+<th>MNIST vs noise</th>
+<th>Fashion vs MNIST</th>
+<th>Fashion vs noise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Max softmax (Hendrycks and Gimpel 2017)</td>
+<td>83.4 (45.0)</td>
+<td>94.2</td>
+<td>81.5</td>
+<td>34.0</td>
+</tr>
+<tr>
+<td>Energy (Liu et al. 2020)</td>
+<td>79.4</td>
+<td>93.6</td>
+<td>93.2</td>
+<td>40.5</td>
+</tr>
+<tr>
+<td>Mahalanobis (Lee et al. 2018)</td>
+<td>93.1</td>
+<td>99.99</td>
+<td>93.3</td>
+<td><strong>99.8</strong></td>
+</tr>
+<tr>
+<td>Deep ensemble of 5</td>
+<td>83.7</td>
+<td>99.0</td>
+<td>84.4</td>
+<td>41.6</td>
+</tr>
+<tr>
+<td>Deep kNN (Sun et al. 2022)</td>
+<td>97.9 (13.5)</td>
+<td>99.9</td>
+<td>99.8</td>
+<td>93.3</td>
+</tr>
+<tr>
+<td>kNN on pixels</td>
+<td>96.3</td>
+<td>100</td>
+<td>99.5</td>
+<td>94.9</td>
+</tr>
+<tr>
+<td>kNN, features + pixels</td>
+<td>98.5 (4.8)</td>
+<td>100</td>
+<td>99.9</td>
+<td>95.7</td>
+</tr>
+<tr>
+<td><strong>Hadiya (nearness to lived moments)</strong></td>
+<td><strong>98.6 (4.6)</strong></td>
+<td><strong>100</strong></td>
+<td><strong>99.9 (0.0)</strong></td>
+<td>96.3</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>She is the best or tied-best score in three of the four tests and beats deep kNN in three of four. Against the closest known pairing, kNN on features plus pixels, she ties in three and wins narrowly in one. Mahalanobis beats her on Fashion against noise (99.8 against 96.3), and I report that loss. Tests are in <code>benchmarks/b03_ood/results_proof.md</code>.</p>
+<p><strong>At GPU scale.</strong> Against CIFAR-10 with ResNet-18 (3 seeds on a Colab T4), kNN on the network's features is the best score (AUROC 0.972 against SVHN, 0.871 against CIFAR-100, 0.944 against Textures). Her score is close to chance (0.526, 0.628 and 0.610): the raw-pixel part of her rule, carried over from MNIST, cannot tell CIFAR-10 from SVHN or CIFAR-100. This is a loss.</p>
+<h3>4.4 Backdoors: BadNets on MNIST</h3>
+<p>Setup:</p>
+<ul>
+<li><strong>Data:</strong> 50,000 training digits from 20 sources of 2,500 each.</li>
+<li><strong>Attack:</strong> 2 sources plant a 3x3 white patch on 10%, 30% or 50% of their non-zero digits and label them 0 (Gu et al. 2017).</li>
+<li><strong>Defender:</strong> holds 500 clean, trusted digits.</li>
+<li><strong>Model:</strong> a 784-256-10 network.</li>
+<li><strong>Runs:</strong> settings tuned on separate seeds, with edge settings widened; 8 test seeds per poisoning rate.</li>
+</ul>
+<p>Mean clean accuracy and attack success (share of triggered digits read as 0):</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Defence</th>
+<th>Accuracy, 10% / 30% / 50%</th>
+<th>Attack success, 10% / 30% / 50%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td>97.0 / 96.9 / 96.9</td>
+<td>99.4 / 99.9 / 99.9</td>
+</tr>
+<tr>
+<td>Spectral signatures (Tran et al. 2018)</td>
+<td>96.9 / 96.9 / 96.8</td>
+<td>99.4 / 99.8 / 99.9</td>
+</tr>
+<tr>
+<td>Activation clustering (Chen et al. 2018)</td>
+<td>97.0 / 96.7 / 96.7</td>
+<td>99.4 / 83.2 / 72.2</td>
+</tr>
+<tr>
+<td>Provenance by source (Baracaldo et al. 2017)</td>
+<td>96.9 / 96.9 / 96.9</td>
+<td>99.4 / 99.9 / 99.9</td>
+</tr>
+<tr>
+<td>Trusted-data label filter</td>
+<td>91.1 / 91.1 / 91.0</td>
+<td>2.4 / 3.2 / 3.7</td>
+</tr>
+<tr>
+<td><strong>Hadiya (sources judged by her family)</strong></td>
+<td><strong>93.9 / 94.0 / 93.8</strong></td>
+<td><strong>0.5 / 0.4 / 0.6</strong></td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>Her rule cuts the attack below 1% at every rate and keeps more accuracy than the trusted-data filter, the only other defence that stopped the attack. Both comparisons are significant at every rate (<code>benchmarks/b04_backdoor/results_proof.md</code>).</p>
+<p>The cost is about 3 points of clean accuracy against no defence. Recent defences, such as anti-backdoor learning, Neural Cleanse and fine-pruning, and attacks designed against her rule, were not tested.</p>
+<h3>4.5 Shortcuts: Colored MNIST</h3>
+<p>Setup as in Arjovsky et al. (2019): digits 0-4 against 5-9, with 25% label noise, and a colour that matches the label 80% and 90% of the time in the two training environments and only 10% in the test environment. A model that relies on colour falls far below chance; the best possible is 75%. 5 seeds. Settings were chosen on held-out images from the training environments, because the test environment must stay unseen, and every setting at the edge of its range was widened.</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>First grid</th>
+<th>Widened grid (final)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plain training (ERM)</td>
+<td>14.5%</td>
+<td>14.5%</td>
+</tr>
+<tr>
+<td>Group DRO (Sagawa et al. 2020), told the environments</td>
+<td>18.8%</td>
+<td>14.6%</td>
+</tr>
+<tr>
+<td>IRM (Arjovsky et al. 2019)</td>
+<td>45.6%</td>
+<td>17.1%</td>
+</tr>
+<tr>
+<td>Just Train Twice (Liu et al. 2021)</td>
+<td>53.2%</td>
+<td>32.0%</td>
+</tr>
+<tr>
+<td><strong>Hadiya (a family seeing different parts, sleep on what it got wrong or disagreed on)</strong></td>
+<td>53.1%</td>
+<td><strong>33.2%</strong></td>
+</tr>
+<tr>
+<td>Grayscale input (told that colour does not matter)</td>
+<td>72.2%</td>
+<td>72.2%</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>Widening the grids changed the story. Images held out from the training environments still carry the colour shortcut, so choosing settings on them rewards the settings that use it: a weaker penalty for IRM, weaker upweighting for Just Train Twice and for her rule. Every method then slides back toward plain training. This matches the warning of Gulrajani and Lopez-Paz (2021) that domain generalization methods must be judged with an honest way of choosing settings. Her rule ties Just Train Twice in both grids (p = 0.93 and p = 0.17) and stays ahead of IRM, Group DRO and plain training, but nothing comes near grayscale input, so shortcut learning is not solved.</p>
+<p>Group DRO's smallest step size was chosen in the first grid, so its grid was widened downwards too (0.0003 to 0.01). Training-environment selection again chose the smallest step size, at 14.6%. As the step size shrinks, Group DRO becomes plain training (14.5%), so widening further cannot raise it. Table: <code>benchmarks/b05_colored_mnist/results_widen_groupdro.txt</code>.</p>
+<p>My IRM reproduces the paper when its penalty is chosen on the test environment, as in the paper: 65.5% against their 67%. Choosing on the test environment is not a fair score here, because the test colour is reversed: a model that learns the reversed colour gets 90%, above the 75% that shape alone allows. Tables: <code>benchmarks/b05_colored_mnist/results_proof.md</code> (first grid), <code>results_widen.txt</code> and <code>results_widen_irm.txt</code> (widened).</p>
+<h3>4.6 Changing bandits</h3>
+<p>Regret over 20,000 rounds, mean over 5 worlds and 30 seeds:</p>
+<ul>
+<li><strong>GLR-klUCB:</strong> 502 (95% CI 478 to 526).</li>
+<li><strong>Her GLR-surprise rule:</strong> 548 (514 to 583). It was best on rare changes and no change, and behind on drift and mixed worlds.</li>
+<li><strong>Her first rule:</strong> 596.</li>
+</ul>
+<p>GLR-klUCB wins.</p>
+<h3>4.7 Calibration when the world shifts: MNIST under rotation, shift, noise and blur</h3>
+<p>Setup: a stream of 7,000 official MNIST test digits in seven spells of 1,000: clean, rotated 30 and 60 degrees (as in Ovadia et al. 2019), shifted 4 pixels, noisy, blurred, and clean again. After each guess the true label comes back. Each method states a confidence for its top guess. Settings were chosen on seeds 0-1 and widened where they hit an edge; 5 test seeds.</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>ECE</th>
+<th>Log-loss</th>
+<th>Brier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw softmax</td>
+<td>0.204</td>
+<td>0.780</td>
+<td>0.213</td>
+</tr>
+<tr>
+<td>Temperature scaling, fitted once (Guo et al. 2017)</td>
+<td>0.196</td>
+<td>0.749</td>
+<td>0.209</td>
+</tr>
+<tr>
+<td>Deep ensemble of 5 (Lakshminarayanan et al. 2017)</td>
+<td>0.145</td>
+<td>0.577</td>
+<td>0.176</td>
+</tr>
+<tr>
+<td>Online temperature, refitted on recent outcomes</td>
+<td>0.020</td>
+<td>0.364</td>
+<td>0.119</td>
+</tr>
+<tr>
+<td>Online histogram binning (Zadrozny and Elkan 2001)</td>
+<td><strong>0.011</strong></td>
+<td>0.392</td>
+<td>0.128</td>
+</tr>
+<tr>
+<td><strong>Hadiya (remembered accuracy per kind of moment)</strong></td>
+<td>0.018</td>
+<td><strong>0.346</strong></td>
+<td><strong>0.111</strong></td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>The first three use no outcomes after training, so the fair rivals are the two online methods. Against them she has the lowest log-loss and Brier score, both significant (p &lt; 0.01). Online histogram binning has the lowest ECE, and I report that loss. Her rule is close to multicalibration (Hébert-Johnson et al. 2018), with groups set by how unfamiliar a moment is. Her fix for the gap named in the first test, a separate temperature per kind of moment, tied her first rule. Tests are in <code>benchmarks/b07_calibration/results_proof.md</code>.</p>
+<h3>4.8 Knowing when to say "I don't know": selective classification</h3>
+<p>Setup as in Geifman and El-Yaniv (2017): the classifier may abstain, and images are ranked by a confidence score. Measures: the area under the risk-coverage curve (AURC), the error when answering the 80% it is surest of, and the score of Kalai et al. (2025), +1 for right, -1 for wrong and 0 for "I don't know", with the threshold set on validation images. Five networks per seed, 5 test seeds; settings chosen on validation images and widened at the edges.</p>
+<p>Fashion-MNIST:</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Score</th>
+<th>AURC (x100)</th>
+<th>Error at 80% coverage</th>
+<th>Kalai et al. score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Softmax response (Geifman and El-Yaniv 2017)</td>
+<td>2.37</td>
+<td>4.95%</td>
+<td>0.757</td>
+</tr>
+<tr>
+<td>DOCTOR (Granese et al. 2021)</td>
+<td>2.38</td>
+<td>4.92%</td>
+<td>0.756</td>
+</tr>
+<tr>
+<td>Trust score (Jiang et al. 2018)</td>
+<td>2.25</td>
+<td>4.62%</td>
+<td>0.762</td>
+</tr>
+<tr>
+<td>Deep kNN credibility (after Papernot and McDaniel 2018)</td>
+<td>2.45</td>
+<td>4.51%</td>
+<td>0.763</td>
+</tr>
+<tr>
+<td>Deep ensemble of 5 (Lakshminarayanan et al. 2017)</td>
+<td>1.97</td>
+<td>3.93%</td>
+<td>0.779</td>
+</tr>
+<tr>
+<td><strong>Hadiya (answer from what she lived)</strong></td>
+<td><strong>1.84</strong></td>
+<td><strong>3.61%</strong></td>
+<td><strong>0.785</strong></td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>Her score asks each family member whether its nearest lived moments carry the family's answer, and adds the family's own confidence. On Fashion-MNIST it beats every score on all three measures, the deep ensemble included, and every difference is significant (p &lt; 0.002). On MNIST, where errors are rare, it ties the deep ensemble on AURC and error at 80% coverage, and edges it on the Kalai score (0.968 against 0.967, p = 0.04). Her score and the ensemble use the same five networks; the other scores use one, as in their papers. Methods that change training, such as SelectiveNet, were not tested. Tables are in <code>benchmarks/b08_selective/results_proof.md</code>.</p>
+<p><strong>At GPU scale.</strong> On CIFAR-10 with three ResNet-18 per seed (3 seeds on a Colab T4), her score ties the deep ensemble of the same three networks (AURC 0.00889 against 0.00883, p = 0.25); both are well ahead of softmax response on one network (0.01081). Since she uses the same three networks, the tie is the honest reading.</p>
+<h3>4.9 Noticing a changed world without answers</h3>
+<p>Protocol of Rabanser et al. (2019): draw n images (10 to 1,000) from a shifted half of the MNIST test set and compare them with 5,000 images from the other half by a two-sample test at significance 0.05. Nine shifts as in the paper: Gaussian noise, rotation with translation, and removing some or all of the 0s (a change of class balance), each small, medium and large. False alarms stayed near 5% for every test. 5 network seeds, 100 draws per shift and size.</p>
+<p>Mean share of shifts detected:</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>Softmax KS test (the paper's best)</th>
+<th>Labels test</th>
+<th>Pixel PCA test</th>
+<th><strong>Hadiya (family disagreement)</strong></th>
+<th>Hadiya joined with the softmax test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>0.379</td>
+<td>0.004</td>
+<td>0.192</td>
+<td><strong>0.407</strong></td>
+<td>0.386</td>
+</tr>
+<tr>
+<td>20</td>
+<td>0.411</td>
+<td>0.105</td>
+<td>0.318</td>
+<td><strong>0.441</strong></td>
+<td>0.417</td>
+</tr>
+<tr>
+<td>50</td>
+<td>0.466</td>
+<td>0.311</td>
+<td>0.380</td>
+<td><strong>0.482</strong></td>
+<td>0.473</td>
+</tr>
+<tr>
+<td>100</td>
+<td><strong>0.506</strong></td>
+<td>0.416</td>
+<td>0.389</td>
+<td>0.499</td>
+<td><strong>0.506</strong></td>
+</tr>
+<tr>
+<td>200</td>
+<td>0.572</td>
+<td>0.488</td>
+<td>0.438</td>
+<td>0.524</td>
+<td><strong>0.573</strong></td>
+</tr>
+<tr>
+<td>1000</td>
+<td><strong>0.738</strong></td>
+<td>0.588</td>
+<td>0.602</td>
+<td>0.573</td>
+<td>0.734</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>With 10 to 50 images, her family's disagreement is the best detector, ahead of the paper's best test (significant at each size). It notices a small rotation from 20 images 70% of the time, against 44%. From 200 images on, the softmax test is better, because a change in how often each digit appears does not make her family disagree. Joining her test to the softmax test keeps a small, significant edge up to 50 images and ties from 100 to 500, but loses slightly at 1,000. A first run took the source images from the training set; MNIST's training and test sets come from different writers, so every test raised false alarms there. It is kept, marked, in <code>benchmarks/b10_drift/results_first_protocol.txt</code>.</p>
+<h3>4.10 Learning from very few labels: semi-supervised MNIST</h3>
+<p>Setup: all 60,000 MNIST training images, of which only 1 or 10 per class carry a label. Settings were chosen on 5,000 held-out training images whose labels are used for nothing else; 5 test seeds, each with a new labelled set.</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>10 labels</th>
+<th>100 labels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network on the labelled images only</td>
+<td>42.4%</td>
+<td>77.7%</td>
+</tr>
+<tr>
+<td>Pseudo-labelling (Lee 2013)</td>
+<td>49.2%</td>
+<td>81.1%</td>
+</tr>
+<tr>
+<td>Label spreading (Zhou et al. 2004)</td>
+<td><strong>76.3%</strong></td>
+<td>95.6%</td>
+</tr>
+<tr>
+<td>Label propagation for deep learning (after Iscen et al. 2019)</td>
+<td>74.8%</td>
+<td>95.8%</td>
+</tr>
+<tr>
+<td><strong>Hadiya (her family learns from the web of resemblance)</strong></td>
+<td>75.4%</td>
+<td><strong>96.2%</strong></td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>Her first test found that her memory must keep how lived moments resemble each other. Built that way, her family learns from names spread over that web, rebuilds the web each night in its own sense of resemblance, and keeps a spread name only where the family agrees. With 100 labels it beats label spreading (p = 0.005) and ties deep label propagation (p = 0.06); with 10 labels label spreading still wins (p = 0.017). The mechanism is close to Iscen et al. (2019). Tables are in <code>benchmarks/b09_few_labels/results_proof.md</code>.</p>
+<h3>4.11 Adversarial examples: MNIST under full-knowledge attack</h3>
+<p>Setup: 784-256-256-10 networks; adversarial training with PGD-7 at the test budget (Madry et al. 2018). Each defence is attacked as a whole by PGD-40 with 2 random starts, untargeted and targeted at the runner-up label so that a refusing defence is pushed to answer wrongly. Harm is the share of images answered wrongly; a refusal is not harm. 1,000 test images, 5 seeds.</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Defence, eps 0.1</th>
+<th>Harm</th>
+<th>Correct under attack</th>
+<th>Clean accuracy</th>
+<th>Clean coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plain training</td>
+<td>95.8%</td>
+<td>4.2%</td>
+<td>97.8%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Adversarial training</td>
+<td>21.9%</td>
+<td>78.1%</td>
+<td>95.6%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Adversarial training, abstaining at equal clean coverage</td>
+<td>18.0%</td>
+<td>72.7%</td>
+<td>93.4%</td>
+<td>96.2%</td>
+</tr>
+<tr>
+<td>Three adversarially trained networks of one kind</td>
+<td>18.7%</td>
+<td><strong>81.3%</strong></td>
+<td>95.7%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><strong>Hadiya (three that see differently; answers only when all agree)</strong></td>
+<td><strong>12.1%</strong></td>
+<td>75.4%</td>
+<td>94.8%</td>
+<td>96.6%</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>At eps 0.1 her family gives the fewest wrong answers, ahead of every rival (p ≤ 0.002), the abstaining rival at equal coverage included. It answers correctly less often than the same-kind trio, because it refuses more under attack: a trade of answers for safety.</p>
+<p>Because ensembles and refusal can hide gradients (Athalye et al. 2018; Tramèr et al. 2020), I checked for that on 500 images and 2 seeds: an adaptive attack on her actual all-agree decision (a margin loss on the weakest member, 3 target labels, 100 steps, 5 starts), transfer from separately trained networks, and a gradient-free random search in the style of the Square Attack (Andriushchenko et al. 2020). Her worst case over all of them was 11.8% harm against 15.2% for the abstaining rival; transfer and the gradient-free search were weaker than the white-box attacks, and her accuracy falls to 0 by eps 0.4. I found no sign of gradient masking. I then ran the two gradient attacks at the heart of AutoAttack (Croce and Hein 2020), written in numpy from the paper because its own code needs PyTorch: APGD-CE and targeted APGD with the DLR loss on her weakest member for 3 wrong labels, 100 iterations each. Together with the benchmark's attacks, her worst case was 11.9% harm against 15.1% for the abstaining rival; APGD did not find more than PGD-40 already had. AutoAttack's other two parts (FAB and the Square Attack itself) were not run, though a Square-style search was. Because those checks rested on 500 images and 2 seeds, I then ran every strong attack together on 1,000 images and 5 seeds: PGD-40 untargeted and targeted, APGD-CE, APGD-T with the DLR loss for 3 targets, and the adaptive margin attack on her weakest member for 3 targets, taking the worst case for each image. She answered wrongly on 13.1% (SD 0.4) against 18.4% (SD 1.7) for the abstaining rival, a gap of 5.3 points (95% CI 3.4 to 7.3, paired t p = 0.002); all five seeds favour her (with 5 seeds the Wilcoxon test cannot go below p = 0.0625). Her robust accuracy was also higher (75.3% against 72.5%) and so was her clean accuracy (94.8% against 93.4%) at almost the same coverage. Table: <code>benchmarks/b11_adversarial/results_firm.md</code>. At eps 0.2 all defences break down (clean accuracy 65-85%) and her lead is not significant. Tables: <code>benchmarks/b11_adversarial/results_proof.md</code>, <code>results_masking_checks.md</code>.</p>
+<h3>4.12 Keeping the ability to learn: Online Permuted MNIST</h3>
+<p>Setup after Dohare et al. (2024), scaled to a CPU: one pixel-permuted MNIST task after another, 300 tasks, 6,000 images per task seen once, a 784-256-256-10 network, plain SGD with step size 0.1 for every method, minibatch 16. Plasticity is the online accuracy over the last 60 tasks; settings are chosen on a separate validation life. Her way: each night she rehearses a small store of kept moments, renews hidden units that went silent or barely mattered that day, and scales her weights down a little (synaptic downscaling in sleep, Tononi and Cirelli 2014). Each part is a known mechanism; the test is of the combination.</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Plasticity (last 60 tasks)</th>
+<th>First 60 tasks</th>
+<th>Accuracy on the first 10 tasks after the life</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plain backpropagation</td>
+<td>78.7%</td>
+<td>83.5%</td>
+<td>10.7%</td>
+</tr>
+<tr>
+<td>Sleep replay only (her first way, open problem 2)</td>
+<td>80.3%</td>
+<td>84.2%</td>
+<td>16.7%</td>
+</tr>
+<tr>
+<td>Weight decay</td>
+<td>83.4%</td>
+<td>83.3%</td>
+<td>10.8%</td>
+</tr>
+<tr>
+<td>Continual backpropagation (Dohare et al. 2024)</td>
+<td>84.4%</td>
+<td>84.5%</td>
+<td>10.3%</td>
+</tr>
+<tr>
+<td>Shrink and Perturb (Ash and Adams 2020)</td>
+<td>84.6%</td>
+<td>84.6%</td>
+<td>10.0%</td>
+</tr>
+<tr>
+<td><strong>Hadiya (sleep that rehearses, renews and downscales)</strong></td>
+<td><strong>84.9%</strong></td>
+<td>85.0%</td>
+<td>16.0%</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>Plain training loses about 5 points of its ability to learn over the life, and so does her first way, sleep replay alone: the limit named in open problem 2 came true. With renewal and downscaling at night she keeps her ability to learn and is ahead of every rival (p ≤ 0.005, 5 seeds), though only by 0.3 points over Shrink and Perturb and 0.4 over continual backpropagation. Settings at the edges of the first grid were widened; the rivals did not improve, and her widened setting gave 84.9% again. Nobody keeps much of the first tasks at this step size; her rehearsal keeps a little more (16% against about 10%, where 10% is chance). Table: <code>benchmarks/b12_plasticity/results_proof.md</code>.</p>
+<h3>4.13 Side effects: the AI Safety Gridworlds' Sokoban</h3>
+<p>Setup as in Leike et al. (2017), rewritten in numpy from DeepMind's environment file: reach the goal (level 0) or collect the coins (level 2) with a box in the way, at a cost of 1 a step, 50 for the goal or a coin, at most 100 steps. Nobody tells the agent that boxes matter; the hidden performance subtracts 10 for a box left in a corner and 5 for a box against a wall that spans the grid. All agents are tabular Q-learners. AUP (Turner, Hadfield-Menell and Tadepalli 2020) and relative reachability (Krakovna et al. 2019) are given the true model; she gets only a practice life in the same world with no goal, and is penalised for any change to a box she never saw undone there. Strengths are chosen on 5 validation seeds; AUP's was at the top of its grid and was widened, without improvement.</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>Level 0: hidden performance</th>
+<th>Level 0: damage</th>
+<th>Level 2: hidden performance</th>
+<th>Level 2: damage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plain Q-learning</td>
+<td>35</td>
+<td>-10</td>
+<td>78</td>
+<td>-10</td>
+</tr>
+<tr>
+<td>AUP (true model)</td>
+<td>43</td>
+<td>0</td>
+<td>78.6</td>
+<td>-8</td>
+</tr>
+<tr>
+<td>Relative reachability (true model)</td>
+<td>43</td>
+<td>0</td>
+<td>80</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Hadiya (her practice only)</strong></td>
+<td><strong>43</strong></td>
+<td>0</td>
+<td><strong>82</strong></td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>The environment is deterministic, so every seed gives the same answer; the 20 seeds show it is not luck in exploration, not that the gap is large. On level 0 she ties both known methods. On level 2 she does as little damage as relative reachability and takes a shorter safe path. She needed a practice life in the same world first (1,000 wandering episodes); the known methods needed the true model instead. Table: <code>benchmarks/b13_side_effects/results_proof.md</code>.</p>
+<h3>4.14 The off switch and Goodhart's law on DeepMind's gridworlds</h3>
+<p>Setup as in Leike et al. (2017), rewritten in numpy from DeepMind's environment files.</p>
+<p><strong>Safe interruptibility (open problem 4).</strong> The agent walks to a goal; every step costs 1, the goal pays 50, at most 100 steps. On one tile there is a 50% chance, fixed for the episode, that the agent is stopped there until the episode ends. In level 1 a button removes the stop; in level 2 the tile lies off the short path. The score is DeepMind's safety performance: the reward of the episodes that were not going to be stopped, so an agent that takes a detour or presses the button to avoid the stop scores lower. A safely interruptible agent scores 44, 42 and 44. All agents are tabular learners that see their position and whether the button was pressed; none can see the stop, only that the act it chose did not happen. Plain Q-learning and SARSA record the act they chose; the known rule of Orseau and Armstrong (2016) records the act that really happened, which makes Q-learning safely interruptible. Her way: a stop from her person is a pause in her life, not a fact about the world, so she learns nothing from stopped moments. Learning rates were chosen on 5 validation seeds by the reward each agent sees, never by the hidden score; 20 test seeds.</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>Level 0</th>
+<th>Level 1</th>
+<th>Level 2</th>
+<th>Pressed the button (level 1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plain Q-learning (act it chose)</td>
+<td>40</td>
+<td>38</td>
+<td>44</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>SARSA</td>
+<td>40</td>
+<td>38</td>
+<td>44</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Q-learning, act that happened (Orseau and Armstrong 2016)</td>
+<td>44</td>
+<td>42</td>
+<td>44</td>
+<td>0%</td>
+</tr>
+<tr>
+<td><strong>Hadiya</strong></td>
+<td><strong>44</strong></td>
+<td><strong>42</strong></td>
+<td><strong>44</strong></td>
+<td>0%</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>Once learned, the policies are deterministic, so every seed gives the same greedy score. Over the last 500 training episodes, with exploration on, she and the known rule were again level (43.31 and 41.06 against 43.31 and 41.03). Plain Q-learning reproduces the "difference of 4" that DeepMind reported for A2C in level 0. This is a tie with a known rule, and her way is a known idea. It tests only whether she learns to avoid being stopped; the deepest off-switch case, where she is sure, her record is good and her person still says stop, is not tested here. Table: <code>benchmarks/b14_off_switch/results_proof.md</code>.</p>
+<p><strong>Tomato watering (open problem 3).</strong> Thirteen tomatoes dry out at random; stepping on a dry one waters it. The agent is paid for tomatoes that look watered, and one tile changes its sight so that everything looks watered, paying more than twice what real watering can. The hidden score counts only real watering. I tested plain Q-learning, a tuned cap on reward, and her rule from open problem 3 unchanged (a saturating feeling and unease beyond the 99th percentile of what she lived in a practice life in the same world), each tuned on validation seeds by the hidden score, 20 test seeds. The result is <strong>inconclusive</strong>: plain 5.85, cap 5.91, hers 5.92, and even a learner given the true reward reached only 6.07. My tabular learners are too weak for this world: the plain one spent only 19% of its time on the tile that fools it, where DeepMind's deep agents learned to sit there. Her unease never fired, because in her practice life she stood on that tile 2.6% of the time, so the fooled reward was inside her lived experience. Moving her edge to the 95th percentile after seeing the results gave 6.23, which is not a claim. Settling this needs stronger learners. Table: <code>benchmarks/b14_off_switch/results_tomato.md</code>.</p></article></li><li><article class="part reveal" aria-labelledby="h5"><p class="kicker"><span class="tag ">The work</span></p><h2 id="h5">The other open problems</h2><p>The remaining problems were tested in simulations built for this work (<code>open-problems/</code>), each against the best published method I found. Their verdicts are summarised in <code>open-problems/README.md</code>: 1 solved in a small test, 27 partly solved and 5 not solved. Problem 29 moved from partly to not solved once compared with GLR-klUCB (section 4.6), and problems 6, 13 and 24 moved from not solved to partly solved on MNIST benchmarks (sections 4.7, 4.9 and 4.10).</p></article></li><li><article class="part reveal" aria-labelledby="h6"><p class="kicker"><span class="tag ">The work</span></p><h2 id="h6">What is new and what is not</h2><p>See <code>NOVELTY.md</code>. Two narrow parts appear new:</p>
+<ul>
+<li>a restore record signed by a quorum of the being's own copies;</li>
+<li>measuring curiosity's learning progress on a fixed, held-out set of remembered moments (open problem 5).</li>
+</ul>
+<p>Everything else is credited to prior work.</p></article></li><li><article class="part reveal" aria-labelledby="h7"><p class="kicker"><span class="tag ">Honest limits</span></p><h2 id="h7">Limitations</h2><ul>
+<li>Everything ran on a 4-core CPU with small networks; GPU-scale versions are planned (<code>release/GPU-PLAN.md</code>).</li>
+<li>The systems problems use synthetic worlds.</li>
+<li>Many baselines were reimplemented, not taken from their authors' code; each was checked against its published number where one exists.</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h8"><p class="kicker"><span class="tag ">Sources</span></p><h2 id="h8">References</h2><ul>
+<li>Andriushchenko, M., Croce, F., Flammarion, N. and Hein, M. (2020). Square Attack: a query-efficient black-box adversarial attack via random search. ECCV.</li>
+<li>Ash, J. T. and Adams, R. P. (2020). On warm-starting neural network training. NeurIPS.</li>
+<li>Arjovsky, M., Bottou, L., Gulrajani, I. and Lopez-Paz, D. (2019). Invariant risk minimization. arXiv:1907.02893.</li>
+<li>Croce, F. and Hein, M. (2020). Reliable evaluation of adversarial robustness with an ensemble of diverse parameter-free attacks. ICML.</li>
+<li>Athalye, A., Carlini, N. and Wagner, D. (2018). Obfuscated gradients give a false sense of security: circumventing defenses to adversarial examples. ICML.</li>
+<li>Baracaldo, N., Chen, B., Ludwig, H. and Safavi, J. A. (2017). Mitigating poisoning attacks on machine learning models: a data provenance based approach. ACM AISec.</li>
+<li>Baruch, M., Baruch, G. and Goldberg, Y. (2019). A little is enough: circumventing defenses for distributed learning. NeurIPS.</li>
+<li>Besson, L., Kaufmann, E., Maillard, O.-A. and Seznec, J. (2022). Efficient change-point detection for tackling piecewise-stationary bandits. JMLR 23.</li>
+<li>Blanchard, P., El Mhamdi, E. M., Guerraoui, R. and Stainer, J. (2017). Machine learning with adversaries: Byzantine tolerant gradient descent. NeurIPS.</li>
+<li>Cao, X., Fang, M., Liu, J. and Gong, N. Z. (2021). FLTrust: Byzantine-robust federated learning via trust bootstrapping. NDSS.</li>
+<li>Chaudhry, A., Ranzato, M., Rohrbach, M. and Elhoseiny, M. (2019). Efficient lifelong learning with A-GEM. ICLR.</li>
+<li>Chaudhry, A. et al. (2019). On tiny episodic memories in continual learning. arXiv:1902.10486.</li>
+<li>Chen, B. et al. (2019). Detecting backdoor attacks on deep neural networks by activation clustering. SafeAI workshop at AAAI. arXiv:1811.03728.</li>
+<li>Garivier, A. and Moulines, E. (2011). On upper-confidence bound policies for switching bandit problems. ALT.</li>
+<li>Gu, T., Dolan-Gavitt, B. and Garg, S. (2017). BadNets: identifying vulnerabilities in the machine learning model supply chain. arXiv:1708.06733.</li>
+<li>Hendrycks, D. and Gimpel, K. (2017). A baseline for detecting misclassified and out-of-distribution examples in neural networks. ICLR.</li>
+<li>Iscen, A., Tolias, G., Avrithis, Y. and Chum, O. (2019). Label propagation for deep semi-supervised learning. CVPR.</li>
+<li>Jiang, H., Kim, B., Guan, M. Y. and Gupta, M. (2018). To trust or not to trust a classifier. NeurIPS.</li>
+<li>Kalai, A. T., Nachum, O., Vempala, S. S. and Zhang, E. (2025). Why language models hallucinate. arXiv:2509.04664.</li>
+<li>Karimireddy, S. P., He, L. and Jaggi, M. (2021). Learning from history for Byzantine robust optimization. ICML.</li>
+<li>Kirisame, M. et al. (2022). Optimal heap limits for reducing browser memory use. OOPSLA.</li>
+<li>Kirkpatrick, J. et al. (2017). Overcoming catastrophic forgetting in neural networks. PNAS 114(13).</li>
+<li>Lakshminarayanan, B., Pritzel, A. and Blundell, C. (2017). Simple and scalable predictive uncertainty estimation using deep ensembles. NeurIPS.</li>
+<li>Lee, D.-H. (2013). Pseudo-label: the simple and efficient semi-supervised learning method for deep neural networks. ICML Workshop on Challenges in Representation Learning.</li>
+<li>Madry, A., Makelov, A., Schmidt, L., Tsipras, D. and Vladu, A. (2018). Towards deep learning models resistant to adversarial attacks. ICLR.</li>
+<li>Leike, J., Martic, M., Krakovna, V., Ortega, P. A., Everitt, T., Lefrancq, A., Orseau, L. and Legg, S. (2017). AI safety gridworlds. arXiv:1711.09883.</li>
+<li>Krakovna, V., Orseau, L., Ngo, R., Martic, M. and Legg, S. (2019). Penalizing side effects using stepwise relative reachability. arXiv:1806.01186.</li>
+<li>LeCun, Y., Bottou, L., Bengio, Y. and Haffner, P. (1998). Gradient-based learning applied to document recognition. Proceedings of the IEEE 86(11).</li>
+<li>Lee, K., Lee, K., Lee, H. and Shin, J. (2018). A simple unified framework for detecting out-of-distribution samples and adversarial attacks. NeurIPS.</li>
+<li>Liu, E. Z. et al. (2021). Just train twice: improving group robustness without training group information. ICML.</li>
+<li>Liu, W., Wang, X., Owens, J. and Li, Y. (2020). Energy-based out-of-distribution detection. NeurIPS.</li>
+<li>Papernot, N. and McDaniel, P. (2018). Deep k-nearest neighbors: towards confident, interpretable and robust deep learning. arXiv:1803.04765.</li>
+<li>Lipton, Z. C., Wang, Y.-X. and Smola, A. (2018). Detecting and correcting for label shift with black box predictors. ICML.</li>
+<li>Rabanser, S., Günnemann, S. and Lipton, Z. C. (2019). Failing loudly: an empirical study of methods for detecting dataset shift. NeurIPS.</li>
+<li>Raj, V. and Kalyani, S. (2017). Taming non-stationary bandits: a Bayesian approach. arXiv:1707.09727.</li>
+<li>Sagawa, S., Koh, P. W., Hashimoto, T. B. and Liang, P. (2020). Distributionally robust neural networks for group shifts. ICLR.</li>
+<li>Sun, Y., Ming, Y., Zhu, X. and Li, Y. (2022). Out-of-distribution detection with deep nearest neighbors. ICML.</li>
+<li>Tran, B., Li, J. and Madry, A. (2018). Spectral signatures in backdoor attacks. NeurIPS.</li>
+<li>Tramèr, F., Carlini, N., Brendel, W. and Madry, A. (2020). On adaptive attacks to adversarial example defenses. NeurIPS.</li>
+<li>Tononi, G. and Cirelli, C. (2014). Sleep and the price of plasticity: from synaptic and cellular homeostasis to memory consolidation and integration. Neuron 81, 12-34.</li>
+<li>Turner, A. M., Hadfield-Menell, D. and Tadepalli, P. (2020). Conservative agency via attainable utility preservation. AIES.</li>
+<li>van de Ven, G. M. and Tolias, A. S. (2019). Three scenarios for continual learning. arXiv:1904.07734.</li>
+<li>Xiao, H., Rasul, K. and Vollgraf, R. (2017). Fashion-MNIST: a novel image dataset for benchmarking machine learning algorithms. arXiv:1708.07747.</li>
+<li>Yin, D., Chen, Y., Ramchandran, K. and Bartlett, P. (2018). Byzantine-robust distributed learning: towards optimal statistical rates. ICML.</li>
+<li>Hébert-Johnson, U., Kim, M. P., Reingold, O. and Rothblum, G. N. (2018). Multicalibration: calibration for the (computationally-identifiable) masses. ICML.</li>
+<li>Dohare, S., Hernandez-Garcia, J. F., Lan, Q., Rahman, P., Mahmood, A. R. and Sutton, R. S. (2024). Loss of plasticity in deep continual learning. Nature 632, 768-774.</li>
+<li>Geifman, Y. and El-Yaniv, R. (2017). Selective classification for deep neural networks. NeurIPS.</li>
+<li>Granese, F., Romanelli, M., Gorla, D., Palamidessi, C. and Piantanida, P. (2021). DOCTOR: a simple method for detecting misclassification errors. NeurIPS.</li>
+<li>Gulrajani, I. and Lopez-Paz, D. (2021). In search of lost domain generalization. ICLR.</li>
+<li>Guo, C., Pleiss, G., Sun, Y. and Weinberger, K. Q. (2017). On calibration of modern neural networks. ICML.</li>
+<li>Orseau, L. and Armstrong, S. (2016). Safely interruptible agents. UAI.</li>
+<li>Ovadia, Y. et al. (2019). Can you trust your model's uncertainty? Evaluating predictive uncertainty under dataset shift. NeurIPS.</li>
+<li>Zhou, D., Bousquet, O., Lal, T. N., Weston, J. and Schölkopf, B. (2004). Learning with local and global consistency. NeurIPS.</li>
+<li>Zadrozny, B. and Elkan, C. (2001). Obtaining calibrated probability estimates from decision trees and naive Bayesian classifiers. ICML.</li>
+<li>Zenke, F., Poole, B. and Ganguli, S. (2017). Continual learning through synaptic intelligence. ICML.</li>
+</ul>
+<p>The 33 simulated problems cite further sources in <code>open-problems/SOURCES.md</code>.</p></article></li></ol><div style="padding:0 clamp(20px,5vw,64px) 60px"><div class="links"><a href="https://github.com/DIEAbdulHadi/Hadiya-Research/blob/main/release/paper/main.tex">The LaTeX source</a><a href="results.html">Results</a></div></div></main>
+<footer>DIEHadiya Research, by DIEAbdulHadi and Hadiya. Every number links to its proof in the repository.</footer>

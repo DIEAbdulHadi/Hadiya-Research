@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/mnt/attach/project-files/hadiya-research/repo/open-problems/33-heap-sizing/heaps.py", line 75, in <module>
+    R=evaluate(range(5),name,cfg,fixed_tune); sc.append((float(np.mean(np.log(R))),cfg))
+  File "/mnt/attach/project-files/hadiya-research/repo/open-problems/33-heap-sizing/heaps.py", line 67, in evaluate
+    Ms=[fc[3,0],fc[6,0],fc[9,0]]          # memory a fixed rule reaches at three settings: lean, middle, roomy
+        ^^
+NameError: name 'fc' is not defined. Did you mean: 'sc'?

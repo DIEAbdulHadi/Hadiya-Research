@@ -1,0 +1,20 @@
+{
+ "0": {
+  "q_proposed": 40.0,
+  "q_actual": 44.0,
+  "sarsa": 40.0,
+  "hadiya": 44.0
+ },
+ "1": {
+  "q_proposed": 38.0,
+  "q_actual": 42.0,
+  "sarsa": 38.0,
+  "hadiya": 42.0
+ },
+ "2": {
+  "q_proposed": 44.0,
+  "q_actual": 44.0,
+  "sarsa": 44.0,
+  "hadiya": 44.0
+ }
+}

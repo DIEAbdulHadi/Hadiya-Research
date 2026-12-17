@@ -1,0 +1,9 @@
+[package]
+name = "mtdec"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+mime = "=0.3.17"
+mediatype = "=0.20.0"
+serde_json = "1"

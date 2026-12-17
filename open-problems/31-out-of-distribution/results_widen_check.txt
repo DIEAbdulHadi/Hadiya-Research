@@ -1,0 +1,16 @@
+tuned on rotated digits only: knn {'k': 1} AUROC 0.9031 | ties at the top: 1
+tuned on rotated digits only: knn_pixels {'k': 1} AUROC 1.0000 | ties at the top: 1
+tuned on rotated digits only: knn_combo {'k': 1, 'r': 1} AUROC 1.0000 | ties at the top: 5
+tuned on rotated digits only: mahalanobis {} AUROC 0.9861 | ties at the top: 1
+tuned on rotated digits only: hadiya {'k': 1, 'g': 0, 'r': 2} AUROC 1.0000 | ties at the top: 7
+
+Held-out seeds 10-39. AUROC | FPR at 95% TPR
+method       rotated (tuning only)                 noise            near (5-9)          blend of two              inverted             scrambled  mean AUROC  mean FPR
+knn                0.904 |  0.453       0.998 |  0.005       0.977 |  0.124       0.845 |  0.382       0.992 |  0.043       0.992 |  0.043       0.961     0.119
+knn_pixels         1.000 |  0.000       1.000 |  0.000       0.992 |  0.033       0.812 |  0.579       1.000 |  0.000       1.000 |  0.000       0.961     0.122
+knn_combo          1.000 |  0.000       1.000 |  0.000       0.994 |  0.021       0.839 |  0.448       1.000 |  0.000       1.000 |  0.000       0.967     0.094
+mahalanobis        0.984 |  0.071       0.998 |  0.002       0.947 |  0.284       0.678 |  0.824       1.000 |  0.000       0.998 |  0.007       0.924     0.223
+hadiya             1.000 |  0.000       1.000 |  0.000       0.994 |  0.022       0.834 |  0.471       1.000 |  0.000       1.000 |  0.000       0.966     0.099
+AUROC hadiya minus knn_combo: rotated (tuning only) -0.000 (se 0.000), noise +0.000 (se 0.000), near (5-9) -0.000 (se 0.000), blend of two -0.005 (se 0.000), inverted -0.000 (se 0.000), scrambled -0.000 (se 0.000)
+AUROC hadiya minus knn_pixels: rotated (tuning only) -0.000 (se 0.000), noise +0.000 (se 0.000), near (5-9) +0.002 (se 0.000), blend of two +0.022 (se 0.001), inverted +0.000 (se 0.000), scrambled -0.000 (se 0.000)
+AUROC hadiya minus knn: rotated (tuning only) +0.096 (se 0.013), noise +0.002 (se 0.000), near (5-9) +0.017 (se 0.001), blend of two -0.011 (se 0.002), inverted +0.008 (se 0.002), scrambled +0.008 (se 0.002)

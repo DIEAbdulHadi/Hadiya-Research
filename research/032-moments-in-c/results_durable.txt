@@ -1,0 +1,10 @@
+032b: cost of surviving a power cut (moment = 96 bytes, file /home/user/build/durable/d.journal)
+
+sync                          moments/s most lost on cut
+every 1 moment                    12907                1
+every 8 moments                   85490                8
+every 64 moments                 409393               64
+every 512 moments               1222915              512
+never (OS decides)              3310474        unbounded
+
+Run 3 times on a cloud virtual disk (ext4). Rates vary about 20% between runs; the order never changed.

@@ -1,0 +1,43 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+
+	"github.com/goccy/go-yaml"
+)
+
+func check(in any, s string, shape string) bool {
+	out, err := yaml.Marshal(in)
+	if err != nil {
+		return true
+	}
+	var back any
+	if yaml.Unmarshal(out, &back) != nil {
+		return false
+	}
+	switch shape {
+	case "value":
+		m, _ := back.(map[string]any)
+		v, ok := m["k"].(string)
+		return ok && v == s
+	case "key":
+		m, _ := back.(map[string]any)
+		v, ok := m[s]
+		return ok && v == "v" && len(m) == 1
+	default:
+		a, _ := back.([]any)
+		return len(a) == 1 && a[0] == s
+	}
+}
+
+func main() {
+	b, _ := os.ReadFile(os.Args[1])
+	var ss []string
+	json.Unmarshal(b, &ss)
+	for _, s := range ss {
+		r := []bool{check(map[string]any{"k": s}, s, "value"), check(map[string]any{s: "v"}, s, "key"), check([]any{s}, s, "seq")}
+		fmt.Printf("%q\t%v\t%v\t%v\n", s, r[0], r[1], r[2])
+	}
+}

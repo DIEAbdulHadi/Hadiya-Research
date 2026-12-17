@@ -1,0 +1,17 @@
+20,000 query strings (tools/gen.py, seed 1), Node v22.23.5, Python 3.13.18, Go 1.24.7, Ruby 3.3.6 (rack 3.2.9), Rust form_urlencoded 1.2.3
+20000 cases: invalid-escape 4019, invalid-utf8 3977, valid 12004
+  node-usp               invalid-escape: right 3332, invalid-escape: wrong 687, invalid-utf8: right 3195, invalid-utf8: wrong 782, valid: right 12004
+  whatwg-url             invalid-escape: right 4019, invalid-utf8: right 3977, valid: right 12004
+  rust-form_urlencoded   invalid-escape: right 4019, invalid-utf8: right 3977, valid: right 12004
+  python                 invalid-escape: right 4019, invalid-utf8: right 3977, valid: right 12004
+  go                     invalid-escape: refused 3987, invalid-escape: right 32, invalid-utf8: refused 491, invalid-utf8: right 2189, invalid-utf8: wrong 1297, valid: refused 1623, valid: right 10381
+  ruby-uri               invalid-escape: refused 994, invalid-escape: right 2849, invalid-escape: wrong 176, invalid-utf8: refused 932, invalid-utf8: right 2896, invalid-utf8: wrong 149, valid: refused 3040, valid: right 8347, valid: wrong 617
+  ruby-rack              invalid-escape: refused 3986, invalid-escape: right 32, invalid-escape: wrong 1, invalid-utf8: right 3870, invalid-utf8: wrong 107, valid: right 11604, valid: wrong 400
+  query-string           invalid-escape: right 3576, invalid-escape: wrong 443, invalid-utf8: right 3542, invalid-utf8: wrong 435, valid: right 10531, valid: wrong 1473
+  fast-querystring       invalid-escape: right 928, invalid-escape: wrong 3091, invalid-utf8: wrong 3977, valid: right 12004
+  qs                     invalid-escape: right 870, invalid-escape: wrong 3149, invalid-utf8: wrong 3977, valid: right 11200, valid: wrong 804
+  node-querystring       invalid-escape: right 3330, invalid-escape: wrong 689, invalid-utf8: right 3195, invalid-utf8: wrong 782, valid: right 12004
+
+Node 26.15.0 (same cases):
+  node26-usp             invalid-escape: right 3333, invalid-escape: wrong 686, invalid-utf8: right 3195, invalid-utf8: wrong 782, valid: right 12004
+  node26-querystring     invalid-escape: right 3333, invalid-escape: wrong 686, invalid-utf8: right 3195, invalid-utf8: wrong 782, valid: right 12004

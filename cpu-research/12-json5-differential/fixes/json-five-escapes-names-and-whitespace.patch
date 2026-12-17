@@ -1,0 +1,239 @@
+diff --git a/json5/parser.py b/json5/parser.py
+index bf36142..62c7faf 100644
+--- a/json5/parser.py
++++ b/json5/parser.py
+@@ -63,6 +63,52 @@ ESCAPE_SEQUENCES = {
+ #     pass
+ 
+ 
++_ESCAPE_RE = re.compile(r'\\(?:x(?P<x>[0-9a-fA-F]{2})?|u(?P<u>[0-9a-fA-F]{4})?|(?P<lt>\r\n|[\n\r\u2028\u2029])|(?P<c>.))', re.DOTALL)
++
++
++# A line terminator that is not part of an escape sequence. Escape pairs are consumed first, so the
++# newline in a backslash-backslash-newline sequence is still found (a lookbehind for one backslash misses it).
++# U+2028 and U+2029 are allowed unescaped in JSON5 strings, so only CR and LF count (issue #62).
++_ESCAPE_OR_TERMINATOR_RE = re.compile(r'\\(?:\r\n|[\s\S])|([\r\n])')
++
++
++def _find_bare_line_terminator(contents: str) -> typing.Any:
++    for match in _ESCAPE_OR_TERMINATOR_RE.finditer(contents):
++        if match.group(1) is not None:
++            return match
++    return None
++
++
++_SURROGATE_PAIR_RE = re.compile('[\ud800-\udbff][\udc00-\udfff]')
++
++
++def unescape_string_contents(contents: str) -> str:
++    """Decode every escape sequence of a JSON5 string body in a single pass, so that the result of one escape is never
++    read as part of another (an escaped backslash followed by "x41" stays as the text \\x41)."""
++
++    def replace(m: re.Match[str]) -> str:
++        if m.group(0) == '\\x':
++            raise JSON5DecodeError("'\\x' MUST be followed by two hexadecimal digits", None)
++        if m.group(0) == '\\u':
++            raise JSON5DecodeError("'\\u' MUST be followed by four hexadecimal digits", None)
++        if m.group('x') is not None:
++            return chr(int(m.group('x'), 16))
++        if m.group('u') is not None:
++            return chr(int(m.group('u'), 16))
++        if m.group('lt') is not None:
++            return ''  # line continuation
++        c = m.group('c')
++        if c == '0' and m.string[m.end():m.end() + 1] in tuple('0123456789'):
++            raise JSON5DecodeError("'\\0' MUST NOT be followed by a decimal digit", None)
++        if c in '123456789':
++            raise JSON5DecodeError(f"'\\{c}' is not a valid escape sequence", None)
++        return ESCAPE_SEQUENCES.get(c, c)
++
++    decoded = _ESCAPE_RE.sub(replace, contents)
++    # an astral character written as a surrogate pair escape becomes one code point, as in Python's json module
++    return _SURROGATE_PAIR_RE.sub(lambda m: chr(0x10000 + ((ord(m.group(0)[0]) - 0xD800) << 10) + (ord(m.group(0)[1]) - 0xDC00)), decoded)
++
++
+ def replace_escape_literals(matchobj: re.Match[str]) -> str:
+     s = matchobj.group(0)
+     if s.startswith('\\0') and len(s) == 3:
+@@ -442,11 +488,14 @@ class JSONParser(Parser):  # type: ignore[misc]
+         self.expecting[-1].pop()
+         self.expecting[-1].append('COMMA')
+ 
+-    @_('NAME')
++    @_('NAME', 'TRUE', 'FALSE', 'NULL', 'INFINITY', 'NAN', 'EXPONENT')
+     def identifier(self, p: T_IdentifierProduction) -> Identifier:
+         raw_value = p[0]
+         name = re.sub(r'\\u[0-9a-fA-F]{4}', unicode_escape_replace, raw_value)
+-        pattern = r'[\w_\$]([\w_\d\$\p{Pc}\p{Mn}\p{Mc}\u200C\u200D])*'
++        # ES5.1 IdentifierName, which JSON5 uses: a name starts with a Unicode letter (Lu, Ll, Lt, Lm, Lo, Nl), $ or _,
++        # and may go on with those, combining marks, digits, connector punctuation, ZWNJ and ZWJ. \w also matches
++        # digits and marks, so a name such as \u0031 ("1") or one starting with U+0300 was accepted.
++        pattern = r'[\p{L}\p{Nl}_\$]([\p{L}\p{Nl}\p{Mn}\p{Mc}\p{Nd}\p{Pc}\$\u200C\u200D])*'
+         if not re.fullmatch(pattern, name):
+             self.errors.append(JSON5DecodeError("Invalid identifier name", p._slice[0]))
+         return Identifier(name=name, raw_value=raw_value, tok=p._slice[0])
+@@ -506,9 +555,9 @@ class JSONParser(Parser):  # type: ignore[misc]
+     def double_quoted_string(self, p: T_StringTokenProduction) -> DoubleQuotedString:
+         raw_value = p[0]
+         contents = raw_value[1:-1]
+-        terminator_in_string = re.search(r'(?<!\\)([\u000D\u2028\u2029]|(?<!\r)\n)', contents)
++        terminator_in_string = _find_bare_line_terminator(contents)
+         if terminator_in_string:
+-            end = terminator_in_string.span()[0]
++            end = terminator_in_string.start(1)
+             before_terminator = terminator_in_string.string[:end]
+             tok = p._slice[0]
+             pos = tok.index + len(before_terminator)
+@@ -518,13 +567,8 @@ class JSONParser(Parser):  # type: ignore[misc]
+             index = pos + 1
+             errmsg = f"Illegal line terminator (line {lineno} column {colno} (char {index}) without continuation"
+             self.errors.append(JSON5DecodeError(errmsg, tok))
+-        contents = re.sub(r'\\(\r\n|[\u000A\u000D\u2028\u2029])', '', contents)
+         try:
+-            contents = re.sub(r'(\\x[a-fA-F0-9]{0,2}|\\u[0-9a-fA-F]{4})', latin_unicode_escape_replace, contents)
+-        except JSON5DecodeError as exc:
+-            self.errors.append(JSON5DecodeError(exc.args[0], p._slice[0]))
+-        try:
+-            contents = re.sub(r'\\(0\d|.)', replace_escape_literals, contents)
++            contents = unescape_string_contents(contents)
+         except JSON5DecodeError as exc:
+             self.errors.append(JSON5DecodeError(exc.args[0], p._slice[0]))
+         return DoubleQuotedString(contents, raw_value=raw_value, tok=p._slice[0])
+@@ -533,9 +577,9 @@ class JSONParser(Parser):  # type: ignore[misc]
+     def single_quoted_string(self, p: T_StringTokenProduction) -> SingleQuotedString:
+         raw_value = p[0]
+         contents = raw_value[1:-1]
+-        terminator_in_string = re.search(r'(?<!\\)([\u000D\u2028\u2029]|(?<!\r)\n)', contents)
++        terminator_in_string = _find_bare_line_terminator(contents)
+         if terminator_in_string:
+-            end = terminator_in_string.span()[0]
++            end = terminator_in_string.start(1)
+             before_terminator = terminator_in_string.string[:end]
+             tok = p._slice[0]
+             pos = tok.index + len(before_terminator)
+@@ -545,13 +589,8 @@ class JSONParser(Parser):  # type: ignore[misc]
+             index = pos + 1
+             errmsg = f"Illegal line terminator (line {lineno} column {colno} (char {index}) without continuation"
+             self.errors.append(JSON5DecodeError(errmsg, tok))
+-        contents = re.sub(r'\\(\r\n|[\u000A\u000D\u2028\u2029])', '', contents)
+-        try:
+-            contents = re.sub(r'(\\x[a-fA-F0-9]{0,2}|\\u[0-9a-fA-F]{4})', latin_unicode_escape_replace, contents)
+-        except JSON5DecodeError as exc:
+-            self.errors.append(JSON5DecodeError(exc.args[0], p._slice[0]))
+         try:
+-            contents = re.sub(r'\\(0\d|.)', replace_escape_literals, contents)
++            contents = unescape_string_contents(contents)
+         except JSON5DecodeError as exc:
+             self.errors.append(JSON5DecodeError(exc.args[0], p._slice[0]))
+         return SingleQuotedString(contents, raw_value=raw_value, tok=p._slice[0])
+diff --git a/json5/tokenizer.py b/json5/tokenizer.py
+index 1bb82ef..7b95541 100644
+--- a/json5/tokenizer.py
++++ b/json5/tokenizer.py
+@@ -113,21 +113,23 @@ class JSONLexer(Lexer):  # type: ignore[misc]
+         self.lineno += tok.value.count('\n')
+         return tok
+ 
+-    LINE_COMMENT = r"//[^\n]*"
++    # a line comment ends at any line terminator: LF, CR, U+2028 or U+2029 (issue #61)
++    LINE_COMMENT = r"//[^\n\r\u2028\u2029]*"
+ 
+     @_(r'/\*((.|\n))*?\*/')
+     def BLOCK_COMMENT(self, tok: JSON5Token) -> JSON5Token:
+         self.lineno += tok.value.count('\n')
+         return tok
+ 
+-    @_("[\u0009\u000A\u000B\u000C\u000D\u0020\u00A0\u2028\u2029\ufeff]+")
++    # any Unicode space separator (category Zs) is whitespace too (issue #63)
++    @_("[\u0009\u000A\u000B\u000C\u000D\u0020\u00A0\u2028\u2029\ufeff\\p{Zs}]+")
+     def WHITESPACE(self, tok: JSON5Token) -> JSON5Token:
+         self.lineno += tok.value.count('\n')
+         return tok
+ 
+     MINUS = r'\-'
+     PLUS = r'\+'
+-    EXPONENT = r"(e|E)(\-|\+)?\d+"
++    EXPONENT = r"(e|E)(\-|\+)?\d+(?![\w$\\\p{Pc}\p{Mn}\p{Mc}\u200C\u200D])"
+     HEXADECIMAL = r'0(x|X)[0-9a-fA-F]+'
+     OCTAL = r'(0\d+|0o\d+)'
+     FLOAT = r'(\d+\.\d*)|(\d*\.\d+)'  # 23.45
+diff --git a/tests/test_regressions.py b/tests/test_regressions.py
+index 3034c1c..672709d 100644
+--- a/tests/test_regressions.py
++++ b/tests/test_regressions.py
+@@ -21,3 +21,75 @@ def test_no_hang3():
+     json_string = '[true, {foo:]false}'
+     with pytest.raises(JSON5DecodeError):
+         loads(json_string)
++
++
++@pytest.mark.parametrize(
++    'json_string, expected',
++    [
++        # an escaped backslash is never read again as the start of another escape
++        (r'"\\x41"', '\\x41'),
++        (r'"\\u0041"', '\\u0041'),
++        (r"'\\x41'", '\\x41'),
++        (r'"\x5cn"', '\\n'),
++        # an escaped surrogate pair is one character, as in the json module
++        (r'"\ud83d\ude00"', '\U0001F600'),
++    ],
++)
++def test_escapes_are_decoded_once(json_string, expected):
++    assert loads(json_string) == expected
++
++
++@pytest.mark.parametrize('json_string', [r'"\8"', r'"\9"', r'"\u12"', r'"\u"', r'"\x4"'])
++def test_invalid_escapes_rejected(json_string):
++    with pytest.raises(JSON5DecodeError):
++        loads(json_string)
++
++
++def test_keywords_and_exponent_like_names_as_keys():
++    doc = '{true: 1, false: 2, null: 3, Infinity: 4, NaN: 5, e400: 6, E2: 7, while: 8}'
++    assert loads(doc) == {'true': 1, 'false': 2, 'null': 3, 'Infinity': 4, 'NaN': 5, 'e400': 6, 'E2': 7, 'while': 8}
++    assert loads('[1e4, 2.5E-1]') == [10000.0, 0.25]
++
++
++@pytest.mark.parametrize('json_string', ['"\\\\\n"', "'\\\\\nx'", '"a\\\\\r\nb"'])
++def test_line_terminator_after_escaped_backslash_rejected(json_string):
++    # backslash, backslash, newline: the backslash is escaped, so the newline is a bare line terminator
++    with pytest.raises(JSON5DecodeError):
++        loads(json_string)
++
++
++def test_line_continuation_still_allowed():
++    assert loads('"a\\\nb"') == 'ab'
++    assert loads('"a\\\r\nb"') == 'ab'
++    assert loads('"a\\\\\\\nb"') == 'a\\b'
++
++
++def test_unescaped_ls_ps_allowed_in_strings():
++    # issue #62: JSON5 strings may contain U+2028 and U+2029 unescaped
++    assert loads('"a\u2028b\u2029c"') == 'a\u2028b\u2029c'
++    # an escaped backslash followed by U+2028 keeps both characters
++    assert loads("'\\\\\u2028'") == '\\\u2028'
++
++
++@pytest.mark.parametrize('sep', ['\r', '\u2028', '\u2029'])
++def test_line_comment_ends_at_every_line_terminator(sep):
++    # issue #61: the value after the comment must not be swallowed
++    assert loads('[1, // note' + sep + '2]') == [1, 2]
++
++
++@pytest.mark.parametrize('space', ['\u1680', '\u2000', '\u2009', '\u202f', '\u205f', '\u3000'])
++def test_unicode_space_separators_are_whitespace(space):
++    # issue #63
++    assert loads(space + '{a:' + space + '1}' + space) == {'a': 1}
++
++
++@pytest.mark.parametrize('key', [r'\u0031', r'\u0031a', '\u0300a', '\u0660', r'a\u002d'])
++def test_invalid_identifier_keys_rejected(key):
++    # a name may not start with a digit or a combining mark, even through a \u escape, and may not contain '-'
++    with pytest.raises(JSON5DecodeError):
++        loads('{' + key + ': 1}')
++
++
++def test_valid_identifier_keys_accepted():
++    doc = '{' + r'\u0061b' + ': 1, a\u0300: 2, \u2160x: 3, _a\u0661: 4, $\u200d: 5}'
++    assert loads(doc) == {'ab': 1, 'a\u0300': 2, '\u2160x': 3, '_a\u0661': 4, '$\u200d': 5}

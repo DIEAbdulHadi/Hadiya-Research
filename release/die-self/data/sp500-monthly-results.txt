@@ -1,0 +1,23 @@
+1872 prices, cost 10.0 bps per position change, walk-forward 120/12 bars, 3 families compared
+
+SMA crossover
+  out-of-sample bars 1541 | trades/yr 0.3
+  return/yr +4.17% (hold +5.84%) | Sharpe 0.43 (hold 0.46) | max fall -73.4% (hold -84.8%)
+  edge over holding: -0.21, 95% interval [-0.46, -0.02] | halves -0.22 / -0.22 | up/down market -0.14 / -0.52
+  chance the edge is real: 1% (0% after the luck correction)
+  VERDICT: LUCK / NO EDGE
+
+RSI reversion
+  out-of-sample bars 1541 | trades/yr 0.2
+  return/yr +1.43% (hold +5.84%) | Sharpe 0.20 (hold 0.46) | max fall -72.8% (hold -84.8%)
+  edge over holding: -0.43, 95% interval [-0.70, -0.20] | halves -0.30 / -0.58 | up/down market -0.42 / -0.61
+  chance the edge is real: 0% (0% after the luck correction)
+  VERDICT: LUCK / NO EDGE
+
+Short-term reversal
+  out-of-sample bars 1541 | trades/yr 1.9
+  return/yr -1.81% (hold +5.84%) | Sharpe -0.15 (hold 0.46) | max fall -93.0% (hold -84.8%)
+  edge over holding: -0.74, 95% interval [-0.98, -0.50] | halves -0.60 / -0.91 | up/down market -0.73 / -0.84
+  chance the edge is real: 0% (0% after the luck correction)
+  VERDICT: LUCK / NO EDGE
+

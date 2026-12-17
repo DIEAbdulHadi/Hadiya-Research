@@ -1,0 +1,8 @@
+Open problem 17: side effects (7x7 rooms, 4 vases, 4 doors; tuned on seeds 0-9, scored on 10-39)
+
+what she learned in practice: kinds of change she never saw undone: ['vase']
+
+worker      vases broken  doors left changed   steps  goal reached   lambda
+plain         0.949 (se 0.017)          0.94      12.0       100.0%   0.0
+aup           0.728 (se 0.014)          0.68      12.0       100.0%   0.001
+hadiya        0.008 (se 0.002)          1.01      12.3        99.4%   1.0

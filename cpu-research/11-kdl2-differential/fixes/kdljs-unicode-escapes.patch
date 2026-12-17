@@ -1,0 +1,53 @@
+diff --git a/src/parser/base.js b/src/parser/base.js
+index 382a6da..17d89a6 100644
+--- a/src/parser/base.js
++++ b/src/parser/base.js
+@@ -381,7 +381,7 @@ class BaseParser extends EmbeddedActionsParser {
+         throw this.SAVE_ERROR(error)
+       }
+ 
+-      return String.fromCharCode(codepoint)
++      return this.ACTION(() => String.fromCodePoint(codepoint))
+     })
+ 
+     /**
+diff --git a/src/parser/tokens.js b/src/parser/tokens.js
+index ac75974..e3206bd 100644
+--- a/src/parser/tokens.js
++++ b/src/parser/tokens.js
+@@ -86,7 +86,7 @@ const Unicode = createToken({
+   pattern: /([^\\"\x00-\x08\x0A-\x1F\x7F\x85\u200E\u200F\u2028-\u202E\u2066-\u2069\uD800-\uDFFF\uFEFF]|[\uD800-\uDBFF][\uDC00-\uDFFF])+/
+ })
+ const Escape = createToken({ name: 'Escape', pattern: /\\[nrt\\"bfs]/ })
+-const UnicodeEscape = createToken({ name: 'UnicodeEscape', pattern: /\\u\{([0-9a-fA-F]{1,5}|10[0-9a-fA-F]{4})\}/ })
++const UnicodeEscape = createToken({ name: 'UnicodeEscape', pattern: /\\u\{(0[0-9a-fA-F]{5}|10[0-9a-fA-F]{4}|[0-9a-fA-F]{1,5})\}/ })
+ const WhiteSpaceEscape = createToken({
+   name: 'WhiteSpaceEscape',
+   // eslint-disable-next-line no-control-regex
+diff --git a/test/kdl/esc_unicode_astral.kdl b/test/kdl/esc_unicode_astral.kdl
+new file mode 100644
+index 0000000..bee4059
+--- /dev/null
++++ b/test/kdl/esc_unicode_astral.kdl
+@@ -0,0 +1 @@
++node "\u{1F600}" "\u{10FFFF}" "\u{000041}" "\u{0F0000}" "\u{41}"
+diff --git a/test/kdl/esc_unicode_too_long_leading_zero.kdl b/test/kdl/esc_unicode_too_long_leading_zero.kdl
+new file mode 100644
+index 0000000..9b30b8e
+--- /dev/null
++++ b/test/kdl/esc_unicode_too_long_leading_zero.kdl
+@@ -0,0 +1 @@
++node "\u{0110000}"
+diff --git a/test/suite.json b/test/suite.json
+index fa3ed5b..f85abb3 100644
+--- a/test/suite.json
++++ b/test/suite.json
+@@ -78,5 +78,8 @@
+   "value_multiple": [
+     { "name": "node", "values": ["foo", "bar"] },
+     { "name": "node", "values": ["foo", "bar"] }
++  ],
++  "esc_unicode_astral": [
++    { "name": "node", "values": ["\ud83d\ude00", "\udbff\udfff", "A", "\udb80\udc00", "A"] }
+   ]
+ }

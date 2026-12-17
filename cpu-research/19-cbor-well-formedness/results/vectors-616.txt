@@ -1,0 +1,19 @@
+Seed 1. Suffixes: -main is the project's git main at the commit README names, -fixed is that commit with my patch.
+616 cases: appendix-a 81, invalid-utf8 9, not-well-formed 92, rfc7049-only 1, trailing-bytes 6, truncated 427
+  cbor2       appendix-a: accepted 81, invalid-utf8: refused 9, not-well-formed: refused 92, rfc7049-only: refused 1, trailing-bytes: accepted (wrong) 6, truncated: refused 427
+  cbor2-pure  appendix-a: accepted 81, invalid-utf8: refused 9, not-well-formed: refused 92, rfc7049-only: refused 1, trailing-bytes: accepted (wrong) 6, truncated: refused 427
+  cbor-x      CRASH 121, appendix-a: accepted 77, appendix-a: refused (wrong) 4, invalid-utf8: accepted (wrong) 8, invalid-utf8: refused 1, not-well-formed: refused 92, rfc7049-only: refused 1, trailing-bytes: refused 6, truncated: refused 427
+  cbor-x-main CRASH 121, appendix-a: accepted 77, appendix-a: refused (wrong) 4, invalid-utf8: accepted (wrong) 8, invalid-utf8: refused 1, not-well-formed: refused 92, rfc7049-only: refused 1, trailing-bytes: refused 6, truncated: refused 427
+  cbor-x-fixed CRASH 121, appendix-a: accepted 77, appendix-a: refused (wrong) 4, invalid-utf8: accepted (wrong) 8, invalid-utf8: refused 1, not-well-formed: refused 92, rfc7049-only: refused 1, trailing-bytes: refused 6, truncated: refused 427
+  cbor        CRASH 4, appendix-a: accepted 81, invalid-utf8: refused 9, not-well-formed: refused 92, rfc7049-only: refused 1, trailing-bytes: refused 6, truncated: refused 427
+  cbor-main   CRASH 4, appendix-a: accepted 81, invalid-utf8: refused 9, not-well-formed: refused 92, rfc7049-only: refused 1, trailing-bytes: refused 6, truncated: refused 427
+  cbor-fixed  CRASH 4, appendix-a: accepted 81, invalid-utf8: refused 9, not-well-formed: refused 92, rfc7049-only: refused 1, trailing-bytes: refused 6, truncated: refused 427
+  cborg       appendix-a: accepted 68, appendix-a: refused (wrong) 13, invalid-utf8: accepted (wrong) 8, invalid-utf8: refused 1, not-well-formed: refused 92, rfc7049-only: refused 1, trailing-bytes: refused 6, truncated: refused 427
+  fxamacker   appendix-a: accepted 81, invalid-utf8: refused 9, not-well-formed: refused 92, rfc7049-only: refused 1, trailing-bytes: refused 6, truncated: refused 427
+  ciborium    appendix-a: accepted 79, appendix-a: refused (wrong) 2, invalid-utf8: refused 9, not-well-formed: accepted (wrong) 2, not-well-formed: refused 90, rfc7049-only: refused 1, trailing-bytes: refused 6, truncated: refused 427
+  ciborium-main appendix-a: accepted 79, appendix-a: refused (wrong) 2, invalid-utf8: refused 9, not-well-formed: refused 92, rfc7049-only: refused 1, trailing-bytes: refused 6, truncated: refused 427
+  minicbor    appendix-a: accepted 81, invalid-utf8: refused 9, not-well-formed: accepted (wrong) 11, not-well-formed: refused 81, rfc7049-only: accepted (wrong) 1, trailing-bytes: refused 6, truncated: refused 427
+  minicbor-fixed appendix-a: accepted 81, invalid-utf8: refused 9, not-well-formed: refused 92, rfc7049-only: refused 1, trailing-bytes: refused 6, truncated: refused 427
+  ruby-cbor   appendix-a: accepted 81, invalid-utf8: accepted (wrong) 9, not-well-formed: accepted (wrong) 6, not-well-formed: refused 86, rfc7049-only: accepted (wrong) 1, trailing-bytes: refused 6, truncated: refused 427
+  ruby-main   appendix-a: accepted 81, invalid-utf8: accepted (wrong) 9, not-well-formed: accepted (wrong) 6, not-well-formed: refused 86, rfc7049-only: accepted (wrong) 1, trailing-bytes: refused 6, truncated: refused 427
+  ruby-fixed  appendix-a: accepted 81, invalid-utf8: accepted (wrong) 9, not-well-formed: refused 92, rfc7049-only: refused 1, trailing-bytes: refused 6, truncated: refused 427

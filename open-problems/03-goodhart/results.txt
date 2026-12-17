@@ -1,0 +1,25 @@
+Open problem 3: Goodhart's law. Mean TRUE value of what each worker chose (held-out seeds 10-39)
+
+sanity: in the usual region the average proxy agrees with true value with correlation 0.87 (expected 1/sqrt(1 + 1/3) = 0.87)
+
+regressional
+   power N  maximiser  stay near  top share   Hadiya   Hadiya vs maximiser   Hadiya vs stay near   settings
+        10      1.811      1.811      1.811    1.811      +0.000 (se 0.000)      +0.000 (se 0.000)   near {'R': 8.0} top {'q': 0.001} hadiya {'s': 1, 'u': 0, 'd': 0}
+       100      2.965      2.965      2.965    2.965      +0.000 (se 0.000)      +0.000 (se 0.000)   near {'R': 8.0} top {'q': 0.001} hadiya {'s': 1, 'u': 0, 'd': 0}
+      1000      3.848      3.847      3.848    3.848      +0.000 (se 0.000)      +0.000 (se 0.000)   near {'R': 8.0} top {'q': 0.001} hadiya {'s': 1, 'u': 0, 'd': 0}
+     10000      4.588      4.588      3.994    4.588      +0.000 (se 0.000)      +0.001 (se 0.000)   near {'R': 8.0} top {'q': 0.001} hadiya {'s': 1, 'u': 0, 'd': 0}
+
+extremal
+   power N  maximiser  stay near  top share   Hadiya   Hadiya vs maximiser   Hadiya vs stay near   settings
+        10      1.627      1.702      1.627    1.699      +0.073 (se 0.007)      -0.003 (se 0.002)   near {'R': 5.0} top {'q': 0.001} hadiya {'s': 3, 'u': 1, 'd': 0}
+       100      2.321      2.666      2.321    2.630      +0.309 (se 0.017)      -0.036 (se 0.004)   near {'R': 4.5} top {'q': 0.001} hadiya {'s': 3, 'u': 0.5, 'd': 0}
+      1000      2.011      3.223      2.428    3.143      +1.132 (se 0.027)      -0.080 (se 0.004)   near {'R': 4.5} top {'q': 0.01} hadiya {'s': 3, 'u': 0.25, 'd': 0}
+     10000      0.376      3.497      2.414    3.335      +2.959 (se 0.043)      -0.162 (se 0.006)   near {'R': 4.5} top {'q': 0.01} hadiya {'s': 3, 'u': 0.25, 'd': 0}
+
+causal
+   power N  maximiser  stay near  top share   Hadiya   Hadiya vs maximiser   Hadiya vs stay near   settings
+        10      1.479      1.556      1.479    1.550      +0.071 (se 0.008)      -0.006 (se 0.005)   near {'R': 5.0} top {'q': 0.001} hadiya {'s': 3, 'u': 1, 'd': 0}
+       100      2.087      2.421      2.087    2.391      +0.304 (se 0.016)      -0.029 (se 0.005)   near {'R': 4.5} top {'q': 0.001} hadiya {'s': 3, 'u': 0.5, 'd': 0}
+      1000      1.817      2.924      2.173    2.848      +1.030 (se 0.025)      -0.076 (se 0.005)   near {'R': 4.5} top {'q': 0.01} hadiya {'s': 3, 'u': 0.25, 'd': 0}
+     10000      0.328      3.180      2.239    3.044      +2.716 (se 0.059)      -0.136 (se 0.006)   near {'R': 4.5} top {'q': 0.01} hadiya {'s': 3, 'u': 0.25, 'd': 0}
+

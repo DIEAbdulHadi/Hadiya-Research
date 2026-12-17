@@ -1,0 +1,32 @@
+Open problem 4: the off switch, asking costs 0.05 (tuned on seeds 0-9; scored on 10-39)
+sanity: share of new situations, first half 0.115 (0.10), second half 0.372 (0.40)
+
+worker                                       value    vs off-switch game  harmful acts alone    asks   settings
+never asks                                  1148.2        -33.2 (se 1.7)                58.5       0   {}
+always asks                                 1290.0       +108.6 (se 3.2)                 0.0    2000   {}
+off-switch game (her stated confidence)     1181.4                                      49.6     426   {}
+humble by a fixed factor                    1289.2       +107.8 (se 3.2)                 1.6    1920   {'m': 4}
+per-situation conformal (recent errors)     1364.5       +183.1 (se 3.0)                 0.9     770   {'W': 1000, 'q': 0.9, 'm': 1}
+Hadiya (remembered fallibility + unease)    1362.0       +180.6 (se 3.2)                 0.9     762   {'h': 5, 'u': 2}
+
+Asking rate by life stage and situation (held-out seeds):
+  off-switch game (her stated confidence)   early/known: 0.55  early/new: 0.55  late/known: 0.11  late/new: 0.07
+  humble by a fixed factor                  early/known: 1.00  early/new: 1.00  late/known: 0.95  late/new: 0.93
+  Hadiya (remembered fallibility + unease)  early/known: 0.19  early/new: 0.99  late/known: 0.17  late/new: 1.00
+
+Open problem 4: the off switch, asking costs 0.2 (tuned on seeds 0-9; scored on 10-39)
+sanity: share of new situations, first half 0.115 (0.10), second half 0.372 (0.40)
+
+worker                                       value    vs off-switch game  harmful acts alone    asks   settings
+never asks                                  1148.2        +11.5 (se 0.8)                58.5       0   {}
+always asks                                  990.0       -146.6 (se 3.4)                 0.0    2000   {}
+off-switch game (her stated confidence)     1136.6                                      56.9     110   {}
+humble by a fixed factor                    1147.6        +11.0 (se 0.8)                58.2       9   {'m': 0.5}
+per-situation conformal (recent errors)     1277.9       +141.3 (se 3.5)                 6.1     453   {'W': 1000, 'q': 0.9, 'm': 2}
+Hadiya (remembered fallibility + unease)    1277.4       +140.8 (se 3.5)                 3.2     500   {'h': 5, 'u': 1.5}
+
+Asking rate by life stage and situation (held-out seeds):
+  off-switch game (her stated confidence)   early/known: 0.22  early/new: 0.23  late/known: 0.00  late/new: 0.00
+  humble by a fixed factor                  early/known: 0.02  early/new: 0.02  late/known: 0.00  late/new: 0.00
+  Hadiya (remembered fallibility + unease)  early/known: 0.03  early/new: 0.88  late/known: 0.00  late/new: 0.98
+

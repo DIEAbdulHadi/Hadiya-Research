@@ -1,0 +1,18 @@
+50000 generated well-formed items (genitems.py, seed 1): accepted, and the two commonest reasons for refusing
+  cbor2           accepted  40905 of 50000  4405 x CBORDecodeError: error decoding string-form datetime: expected string ; 3675 x CBORDecodeError: error decoding epoch-form datetime
+  cbor2-pure      accepted  40905 of 50000  4405 x CBORDecodeError: error decoding string-form datetime: expected string ; 3675 x CBORDecodeError: error decoding epoch-form datetime
+  cbor-x          accepted  29321 of 50000  10530 x Indefinite length not supported for byte or text strings; 6255 x Invalid property name type object
+  cbor-x-main     accepted  29321 of 50000  10530 x Indefinite length not supported for byte or text strings; 6255 x Invalid property name type object
+  cbor-x-fixed    accepted  29321 of 50000  10530 x Indefinite length not supported for byte or text strings; 6255 x Invalid property name type object
+  cbor            accepted  42940 of 50000  7060 x Tag must be a positive integer: N
+  cbor-main       accepted  42940 of 50000  7060 x Tag must be a positive integer: N
+  cbor-fixed      accepted  50000 of 50000  
+  cborg           accepted  27398 of 50000  7956 x CBOR decode error: indefinite length bytes/strings are not supported; 5138 x CBOR decode error: tag not supported (N)
+  fxamacker       accepted  36798 of 50000  5874 x cbor: invalid map key type: []interface {}; 2702 x cbor: invalid map key type: map[interface {}]interface {}
+  ciborium        accepted  40237 of 50000  9763 x Semantic(None, "invalid type: simple, expected known simple value")
+  ciborium-main   accepted  40237 of 50000  9763 x Semantic(None, "invalid type: simple, expected known simple value")
+  minicbor        accepted  50000 of 50000  
+  minicbor-fixed  accepted  50000 of 50000  
+  ruby-cbor       accepted  44473 of 50000  3050 x TypeError: can't convert String into an exact number; 826 x TypeError: can't convert Array into an exact number
+  ruby-main       accepted  44473 of 50000  3050 x TypeError: can't convert String into an exact number; 826 x TypeError: can't convert Array into an exact number
+  ruby-fixed      accepted  44473 of 50000  3050 x TypeError: can't convert String into an exact number; 826 x TypeError: can't convert Array into an exact number

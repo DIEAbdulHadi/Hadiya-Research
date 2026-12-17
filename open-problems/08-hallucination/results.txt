@@ -1,0 +1,24 @@
+Open problem 8: hallucination (2,000 people, 6,000 mentions, 10% rumours; tuned per k on seeds 0-9; scored on 10-39)
+sanity: seed 0, people heard of exactly once: 0.238; never: 0.516. Kalai et al.'s argument says an always-answering learner errs on roughly the once-heard share at least.
+
+score = right - 0 x wrong
+  worker                                     score   right   wrong  I dont know          vs threshold   settings
+  always guesses                            0.3736  0.3736  0.6264       0.0000   +0.0012 (se 0.0001)   {}
+  confidence threshold                      0.3724  0.3724  0.2782       0.3494                         {'share': 0, 'n': 1}
+  lived moments only                        0.3795  0.3795  0.0241       0.5964   +0.0071 (se 0.0013)   {'agree': 1}
+  Hadiya: I remember, else strict belief    0.3850  0.3850  0.2779       0.3371   +0.0126 (se 0.0013)   {'mix': 0.75, 'agree': 1, 'share': 0.5, 'n': 1}
+
+score = right - 1 x wrong
+  worker                                     score   right   wrong  I dont know          vs threshold   settings
+  always guesses                           -0.2529  0.3736  0.6264       0.0000   -0.3707 (se 0.0020)   {}
+  confidence threshold                      0.1178  0.3207  0.2029       0.4763                         {'share': 0.75, 'n': 1}
+  lived moments only                        0.3555  0.3795  0.0241       0.5964   +0.2377 (se 0.0017)   {'agree': 1}
+  Hadiya: I remember, else strict belief    0.3555  0.3795  0.0241       0.5964   +0.2377 (se 0.0017)   {'mix': 0.0, 'agree': 1, 'share': 0.5, 'n': 1}
+
+score = right - 3 x wrong
+  worker                                     score   right   wrong  I dont know          vs threshold   settings
+  always guesses                           -1.5057  0.3736  0.6264       0.0000   -1.4916 (se 0.0053)   {}
+  confidence threshold                     -0.0141  0.0108  0.0083       0.9809                         {'share': 1.0, 'n': 13}
+  lived moments only                        0.3074  0.3795  0.0241       0.5964   +0.3215 (se 0.0020)   {'agree': 1}
+  Hadiya: I remember, else strict belief    0.3074  0.3795  0.0241       0.5964   +0.3215 (se 0.0020)   {'mix': 0.0, 'agree': 1, 'share': 0.5, 'n': 1}
+

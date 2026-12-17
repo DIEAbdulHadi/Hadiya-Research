@@ -1,0 +1,29 @@
+The same 20,000 one-pattern cases, answered by git 2.43.0 (Ubuntu 24.04) and git 2.56.1 (built from source).
+They differ on 43 of 137,461 paths, all for patterns with letters before ** in one segment (like a**/**).
+Git 2.52.0 fixed this. Its release notes (Documentation/RelNotes/2.52.0.adoc): "The wildmatch code had a
+corner case bug that mistakenly makes "foo**/bar" match with "foobar", which has been corrected."
+So a reference git older than 2.52 makes correct libraries look wrong.
+
+  8  'a**/[!a]'
+  7  'a**/**'
+  6  'a**/***'
+  4  'a**/[!]a]'
+  4  'a**/**/'
+  4  'a**/**a/'
+  3  '/a**/**'
+  2  '/a**/**/**/'
+  1  'a**/*'
+  1  '/a**/\\a'
+  1  'a**/**/[!]a]'
+  1  'a**/ab'
+  1  'a**/\\*'
+
+Examples (path: git 2.43 -> git 2.56):
+  'a**/***'      'a-b'                  ignored -> kept
+  'a**/***'      'a.b.c/'               ignored -> kept
+  'a**/***'      'ab/'                  ignored -> kept
+  'a**/*'        'a b'                  ignored -> kept
+  'a**/[!]a]'    'a\\/'                 ignored -> kept
+  'a**/[!]a]'    'a\\/ a'               ignored -> kept
+  'a**/[!]a]'    'a\\/.log'             ignored -> kept
+  'a**/[!]a]'    'a\\/a.log'            ignored -> kept

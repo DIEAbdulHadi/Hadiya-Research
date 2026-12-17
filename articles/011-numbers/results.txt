@@ -1,0 +1,18 @@
+Schumann, ideal cavity: f_n = c/(2 pi a) * sqrt(n(n+1))
+  n=1:  10.59 Hz
+  n=2:  18.34 Hz
+  n=3:  25.94 Hz
+  n=4:  33.49 Hz
+  n=5:  41.02 Hz
+  measured (approx.): 7.83, 14.3, 20.8, 27.3, 33.8 Hz
+
+wavelength of 7.83 Hz: 38,288 km; Earth's mean circumference 40,030 km
+
+Nernst, potassium 28x richer inside, 310 K: -89.0 mV
+rotating field speed, 50 Hz, 4 poles: 1500 rpm
+
+Power from the planet's own charge (global atmospheric electric circuit):
+  about 250 MW over 5.10e+14 m2 = 4.9e-07 W per m2
+  area of planet whose whole share would run a 20 W being: 41 km2
+  solar panel at 20% under 200 W/m2 average sunlight for 20 W: 0.5 m2
+  brain day: 20 W x 86,400 s = 1.73 MJ = 0.48 kWh

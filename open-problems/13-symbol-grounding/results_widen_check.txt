@@ -1,0 +1,4 @@
+told 1: selftrain  0.716 vs label spreading 0.830: -0.115 (se 0.010)  {'nights': 6, 'margin': 0.6, 'share': 0.6}
+told 1: hadiya     0.731 vs label spreading 0.830: -0.099 (se 0.009)  {'nights': 6, 'margin': 0.6, 'share': 0.6}
+told 5: selftrain  0.887 vs label spreading 0.933: -0.046 (se 0.006)  {'nights': 10, 'margin': 0.6, 'share': 0.9}
+told 5: hadiya     0.888 vs label spreading 0.933: -0.044 (se 0.005)  {'nights': 6, 'margin': 0.6, 'share': 0.6}

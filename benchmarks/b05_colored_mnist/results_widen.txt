@@ -1,0 +1,21 @@
+jtt {'T1': 200, 'up': 5}   train-env validation 0.7576  test 0.5317
+jtt {'T1': 200, 'up': 2}   train-env validation 0.8101  test 0.3398
+jtt {'T1': 400, 'up': 2}   train-env validation 0.8131  test 0.3200
+jtt {'T1': 400, 'up': 5}   train-env validation 0.7540  test 0.5157
+jtt chose {'T1': 400, 'up': 2}
+hadiya {'T1': 200, 'up': 5}   train-env validation 0.7564  test 0.5312
+hadiya {'T1': 200, 'up': 2}   train-env validation 0.8094  test 0.3448
+hadiya {'T1': 400, 'up': 2}   train-env validation 0.8108  test 0.3320
+hadiya {'T1': 400, 'up': 5}   train-env validation 0.7541  test 0.5252
+hadiya chose {'T1': 400, 'up': 2}
+### Widened grid, settings chosen on the training environments
+
+| Method | Mean | SD | 95% CI | n |
+|---|---|---|---|---|
+| jtt | 0.3200 | 0.0514 | [0.2561, 0.3838] | 5 |
+| **hadiya** | 0.3320 | 0.0418 | [0.2801, 0.3840] | 5 |
+
+| Hers minus | Difference | 95% CI | paired t p | Wilcoxon p | Verdict |
+|---|---|---|---|---|---|
+| jtt | 0.0120 | [-0.0080, 0.0321] | 0.17 | 0.188 | tie (not significant) |
+

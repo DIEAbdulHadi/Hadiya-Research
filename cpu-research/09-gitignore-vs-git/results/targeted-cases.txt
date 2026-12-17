@@ -1,0 +1,54 @@
+Small hand-written cases. I = ignored, . = kept. A mark after a library's answer: * differs from git 2.56.1.
+
+patterns                 path           git2.56       git2.43       pathspec-main ignore-js     go-git-v5     go-git-main   sabhiram      ignore-rs    
+["x/**/"]                'x/'           .             .             .             .             I*            I*            I*            .            
+                         'x/f'          .             .             .             .             I*            I*            I*            .            
+                         'x/d/'         I             I             I             I             I             I             I             I            
+                         'x/d/g'        I             I             I             I             I             I             I             I            
+["x/**"]                 'x/'           .             .             .             .             I*            I*            I*            .            
+                         'x/f'          I             I             I             I             I             I             I             I            
+["/a\\  "]               'a '           I             I             I             I             .*            .*            .*            I            
+                         'a'            .             .             .             .             .             .             .             .            
+["a\\ "]                 'a '           I             I             I             I             I             I             .*            I            
+                         'a'            .             .             .             .             .             .             .             .            
+["a\\ \\ "]              'a  '          I             I             I             I             I             I             .*            I            
+                         'a '           .             .             .             .             .             .             .             .            
+["a\\/"]                 'a/'           .             .             .             .             .             .             I*            I*           
+                         'b/'           .             .             .             .             .             .             .             .            
+                         'b/a/'         .             .             .             .             .             .             I*            I*           
+["a\\/b"]                'a/'           .             .             .             .             .             .             .             .            
+                         'a/b'          I             I             I             I             .*            .*            I             I            
+                         'c/'           .             .             .             .             .             .             .             .            
+                         'c/a/'         .             .             .             .             .             .             .             .            
+                         'c/a/b'        .             .             .             .             .             .             I*            .            
+["a\\"]                  'a'            .             .             .             .             .             .             .             .            
+                         'a\\'          .             .             .             .             .             .             .             .            
+["\\a/"]                 'a/'           I             I             I             I             I             I             .*            I            
+["b", "!a"]              'a/'           .             .             .             .             .             .             .             .            
+                         'a/b'          I             I             I             I             .*            .*            .*            I            
+["[a-c]", "!ab"]         'ab/'          .             .             .             .             .             .             .             .            
+                         'ab/b'         I             I             I             I             .*            .*            .*            I            
+["*.log", "!logs"]       'logs/'        .             .             .             .             .             .             .             .            
+                         'logs/x.log'   I             I             I             I             .*            .*            .*            I            
+["!logs", "*.log"]       'logs/'        .             .             .             .             .             .             .             .            
+                         'logs/x.log'   I             I             I             I             I             I             I             I            
+["/**"]                  'x'            I             I             I             I             .*            I             .*            I            
+                         'd/'           I             I             I             I             .*            I             I             I            
+                         'd/y'          I             I             I             I             .*            I             I             I            
+["[!a]"]                 'a'            .             .             .             .             I*            .             I*            .            
+                         'b'            I             I             I             I             .*            I             .*            I            
+                         '!'            I             I             I             I             I             I             I             I            
+[" a"]                   ' a'           I             I             I             I             I             I             .*            I            
+                         'a'            .             .             .             .             .             .             I*            .            
+["a?"]                   'ab'           I             I             I             I             I             I             .*            I            
+                         'a'            .             .             .             .             .             .             .             .            
+                         'xab'          .             .             .             .             .             .             .             .            
+["\\?"]                  '?'            I             I             I             I             I             I             .*            I            
+                         'x'            .             .             .             .             .             .             .             .            
+["a.b"]                  'a.b'          I             I             I             I             I             I             I             I            
+                         'axb'          .             .             .             .             .             .             .             .            
+["a+"]                   'a+'           I             I             I             I             I             I             .*            I            
+                         'aa'           .             .             .             .             .             .             I*            .            
+["*.log"]                'x.log'        I             I             I             I             I             I             I             I            
+                         'd/'           .             .             .             .             .             .             .             .            
+                         'd/x.log'      I             I             I             I             I             I             I             I            

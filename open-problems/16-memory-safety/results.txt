@@ -1,0 +1,12 @@
+With the two hidden bugs, 50 runs each: how each run ended
+  plain 1: caught at the bug by a locked page 0, caught by her marks 0, crashed elsewhere 13, library abort 37, silent 0
+  guard 100: caught at the bug by a locked page 3, caught by her marks 0, crashed elsewhere 20, library abort 27, silent 0
+  guard 10: caught at the bug by a locked page 27, caught by her marks 0, crashed elsewhere 10, library abort 13, silent 0
+  immune 1: caught at the bug by a locked page 0, caught by her marks 50, crashed elsewhere 0, library abort 0, silent 0
+  asan: 50/50 reported at the bug
+Time for the same 200,000 messages with no bugs (mean of 5 runs, ms)
+  plain 1: 21.3
+  guard 100: 34.3
+  guard 10: 127.8
+  immune 1: 47.0
+  asan: 119.6

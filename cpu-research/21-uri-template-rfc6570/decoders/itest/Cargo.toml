@@ -1,0 +1,12 @@
+[package]
+name = "itest"
+version = "0.1.0"
+edition = "2021"
+
+# Runs iri-string's own tests/template.rs against a checkout of iri-string, without its development dependencies.
+[dependencies]
+iri-string = { path = "../src/iri-string" }
+
+[features]
+default = ["alloc"]
+alloc = []

@@ -1,0 +1,21 @@
+Writers: 20,000 random tables (tools/genrows.py, seed 1), each written and then read back by a strict RFC 4180 reader (tools/rfcparse.py)
+python-csv: round trip ok 20000
+papaparse: round trip ok 18609, row with one empty field lost 1024, different table 367
+     e.g. row with one empty field lost: [[""]] -> ''
+     e.g. different table: [["#\t"], [""], [""], [""]] -> '\x85#\t\r\n\r\n\r\n'
+csv-stringify: round trip ok 20000
+d3-dsv: round trip ok 18609, row with one empty field lost 1024, different table 367
+     e.g. row with one empty field lost: [[""]] -> ''
+     e.g. different table: [["#\t"], [""], [""], [""]] -> '\x85#\t\n\n\n'
+go-csv: round trip ok 20000
+rust-csv: round trip ok 20000
+ruby-csv: round trip ok 20000
+
+With my d3-dsv patch: d3-dsv round trip ok 20000
+
+Each JS library's own write-then-read (decoders/js/self.mjs):
+papaparse self round trip ok 19644 lost or changed 356
+d3-dsv self round trip ok 18609 lost or changed 1391
+csv self round trip ok 20000 lost or changed 0
+patched d3-dsv:
+d3-dsv self round trip ok 20000 lost or changed 0

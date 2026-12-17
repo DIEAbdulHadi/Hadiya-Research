@@ -1,0 +1,58 @@
+== go-mime
+   5732  backslash kept unless before a tspecial (MSIE paths; Go, Django)
+   1777  refuses an empty parameter (";;" or a trailing ";", allowed since RFC 9110)
+== rust-mime
+  12066  refuses a tab (OWS)
+   4658  refuses an empty parameter (";;" or a trailing ";", allowed since RFC 9110)
+   2027  refuses leading or trailing whitespace
+    377  refuses whitespace before ";"
+    157  backslash kept unless before a tspecial (MSIE paths; Go, Django)
+     51  OTHER wrong
+     19  OTHER refused
+     16  refuses a type or subtype not starting with a letter or digit (RFC 6838 names)
+     15  quoted pairs not unescaped
+      3  refuses obs-text (0x80-0xFF) in a value
+== rust-mediatype
+   9021  refuses a tab (OWS)
+   3861  refuses an empty parameter (";;" or a trailing ";", allowed since RFC 9110)
+   1564  refuses leading or trailing whitespace
+    144  refuses a type or subtype not starting with a letter or digit (RFC 6838 names)
+    129  refuses whitespace before ";"
+     79  OTHER refused
+      6  refuses obs-text (0x80-0xFF) in a value
+== content-type-1
+   8759  refuses a tab (OWS)
+   4769  refuses an empty parameter (";;" or a trailing ";", allowed since RFC 9110)
+== media-typer-0.3
+  12066  refuses a tab (OWS)
+   4781  refuses an empty parameter (";;" or a trailing ";", allowed since RFC 9110)
+    929  refuses leading or trailing whitespace
+    225  refuses a type or subtype not starting with a letter or digit (RFC 6838 names)
+    187  refuses whitespace before ";"
+    132  OTHER refused
+      9  refuses obs-text (0x80-0xFF) in a value
+      9  type or subtype differs
+== email-policy
+   1895  refuses an empty parameter (";;" or a trailing ";", allowed since RFC 9110)
+    689  refuses a tab (OWS)
+     66  refuses leading or trailing whitespace
+     22  refuses whitespace before ";"
+      7  refuses a type or subtype not starting with a letter or digit (RFC 6838 names)
+      5  OTHER refused
+      3  refuses obs-text (0x80-0xFF) in a value
+== email-message
+   4785  backslash kept unless before a tspecial (MSIE paths; Go, Django)
+   3282  empty parameter reported as name ""
+   1442  OTHER wrong
+    223  quoted pairs not unescaped
+      9  only \\ and \" unescaped (cgi.parse_header)
+== django
+   6149  backslash kept unless before a tspecial (MSIE paths; Go, Django)
+    283  quoted pairs not unescaped
+     18  OTHER wrong
+      9  only \\ and \" unescaped (cgi.parse_header)
+== requests
+   4064  backslash kept unless before a tspecial (MSIE paths; Go, Django)
+   2440  OTHER wrong
+   1172  quotes and spaces stripped, nothing unescaped (requests)
+    249  quoted pairs not unescaped

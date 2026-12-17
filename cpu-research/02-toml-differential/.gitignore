@@ -1,0 +1,5 @@
+work/
+decoders/rust/target/
+decoders/js/node_modules/
+decoders/js/package-lock.json
+decoders/go/tomldec

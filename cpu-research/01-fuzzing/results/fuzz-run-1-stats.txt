@@ -1,0 +1,24 @@
+tomlc99: Done 4934065 runs in 601 second(s)
+tomlc99: stat::number_of_executed_units: 4934065
+tomlc99: stat::average_exec_per_sec:     8209
+tomlc99: stat::new_units_added:          10632
+tomlc99: stat::slowest_unit_time_sec:    0
+tomlc99: stat::peak_rss_mb:              875
+parson: Done 8497189 runs in 601 second(s)
+parson: stat::number_of_executed_units: 8497189
+parson: stat::average_exec_per_sec:     14138
+parson: stat::new_units_added:          8849
+parson: stat::slowest_unit_time_sec:    0
+parson: stat::peak_rss_mb:              640
+tinyexpr: Done 10541651 runs in 601 second(s)
+tinyexpr: stat::number_of_executed_units: 10541651
+tinyexpr: stat::average_exec_per_sec:     17540
+tinyexpr: stat::new_units_added:          6056
+tinyexpr: stat::slowest_unit_time_sec:    0
+tinyexpr: stat::peak_rss_mb:              561
+picohttpparser: Done 179505633 runs in 601 second(s)
+picohttpparser: stat::number_of_executed_units: 179505633
+picohttpparser: stat::average_exec_per_sec:     298678
+picohttpparser: stat::new_units_added:          5425
+picohttpparser: stat::slowest_unit_time_sec:    0
+picohttpparser: stat::peak_rss_mb:              590

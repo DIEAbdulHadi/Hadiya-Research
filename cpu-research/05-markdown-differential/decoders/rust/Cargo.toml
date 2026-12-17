@@ -1,0 +1,12 @@
+[package]
+name = "mddec"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+comrak = { version = "1.4", default-features = false }
+serde_json = "1"
+
+[profile.release]
+debug = false

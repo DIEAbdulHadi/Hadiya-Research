@@ -1,0 +1,4 @@
+danger + fever  first grid: half-life 0.25 d, k 0.25: cost 1174, attacks through 13.8%, honest refused 10.9%
+                widened:    half-life 0.125 d, k 0.025: cost 1129, attacks through 12.2%, honest refused 11.3%
+full            first grid: half-life 0.25 d, k 0.25: cost 967, attacks through 8.9%, honest refused 10.9%
+                widened:    half-life 0.03 d, k 0.05: cost 985, attacks through 11.7%, honest refused 9.3%

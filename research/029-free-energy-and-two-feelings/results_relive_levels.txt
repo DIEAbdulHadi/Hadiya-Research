@@ -1,0 +1,18 @@
+029c: learning the spell levels by reliving her days in sleep (tuned on seeds 0-9; scored on 10-39)
+
+worker                                       squared error  surprise       vs fixed filter
+fixed filter (tuned)                                0.8109     2.122                      
+two feelings, told the levels                       0.6639     1.797   -0.1469 (se 0.0075)
+two feelings, levels from reliving                  0.9053     1.860   +0.0944 (se 0.0404)
+
+reliving vs told: +0.2414 (se 0.0406);  settings {'hz': 0.00125, 'keep': 5000, 'young': True}
+  seed 10 after night at moment 50: change 0.1 / 1 (true 0.01 / 1), fog 0.12 / 0.25 (true 0.25 / 4)
+  seed 10 after night at moment 400: change 0.001 / 1 (true 0.01 / 1), fog 0.25 / 8 (true 0.25 / 4)
+  seed 10 after night at moment 1500: change 0.003 / 1 (true 0.01 / 1), fog 0.25 / 4 (true 0.25 / 4)
+  seed 10 after night at moment 3000: change 0.01 / 1 (true 0.01 / 1), fog 0.25 / 8 (true 0.25 / 4)
+  seed 10 after night at moment 4500: change 0.003 / 1 (true 0.01 / 1), fog 0.25 / 4 (true 0.25 / 4)
+  seed 10 after night at moment 4500: change 0.003 / 1 (true 0.01 / 1), fog 0.25 / 4 (true 0.25 / 4)
+
+Second half of life only (moments 2,500-5,000), squared error:
+  fixed filter 0.8314; told the levels 0.6722; levels from reliving 0.6917
+  reliving vs fixed filter -0.1396 (se 0.0131);  reliving vs told +0.0195 (se 0.0084)

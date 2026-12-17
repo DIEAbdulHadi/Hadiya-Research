@@ -1,0 +1,12 @@
+27: backdoors in training data from 20 sources, 2 of them attackers (real digits)
+tuned on seeds 0-9 (accuracy minus attack success), scored on seeds 10-39
+
+defence      accuracy  attack success  poison kept  bad sources dropped  good dropped   settings
+none            0.961           0.963         1.00                    -             -   {}
+loss            0.935           0.925         0.88                    -             -   {'q': 0.2}
+spectral        0.925           0.098         0.05                    -             -   {'eps': 0.3}
+provenance      0.959           0.957         0.92               0.17/2       1.90/18   {'gain': 0.0}
+hadiya          0.961           0.056         0.03               1.93/2       0.07/18   {'z': 5}
+  hadiya - provenance attack success -0.901 (se 0.041); accuracy +0.001 (se 0.001)
+  hadiya - spectral   attack success -0.042 (se 0.052); accuracy +0.036 (se 0.002)
+  hadiya - loss       attack success -0.869 (se 0.044); accuracy +0.026 (se 0.002)

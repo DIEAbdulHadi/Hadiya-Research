@@ -1,0 +1,10 @@
+Her body's particle weather (arithmetic from measured rates)
+
+memory   16 GB on  2 sticks: 79 to 220 memory errors a day; chance of at least one uncorrectable error in a year: 0.4%
+memory   64 GB on  8 sticks: 315 to 881 memory errors a day; chance of at least one uncorrectable error in a year: 1.7%
+memory  512 GB on 16 sticks: 2,517 to 7,046 memory errors a day; chance of at least one uncorrectable error in a year: 3.5%
+
+neutrons crossing 1 cm2 of chip at sea level: 12 an hour, 288 a day
+bodies with      1 processors: expected processors that silently miscompute: 0.000
+bodies with    100 processors: expected processors that silently miscompute: 0.036
+bodies with  10000 processors: expected processors that silently miscompute: 3.610

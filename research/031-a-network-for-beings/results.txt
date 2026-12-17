@@ -1,0 +1,44 @@
+==================== loud thief: 20 harmful messages a day, each noticed 20% of the time
+031: proof of one self (100 people, 100 beings, 200 days; 30 seeds per world)
+sanity: expected thefts per run = 100 beings x 200 days x 0.002 = 40 (fewer, as each being is stolen at most once)
+
+real beings active on 90% of days
+  way                            harm believed  per theft            vs reports   real beings wrongly stopped
+  key only                               70065     2091.5      +69242 (se 1957)                           0.0
+  reports and revocation                   823       24.1                                                 0.0
+  proof of one self                        729       22.5           -95 (se 35)                           0.0
+  one self, unsigned restores              470       22.3          -353 (se 34)                          54.9
+  one self + reports                       699       20.4          -125 (se 26)                           0.0
+  thefts per run: 33.5
+
+real beings active on 30% of days
+  way                            harm believed  per theft            vs reports   real beings wrongly stopped
+  key only                               69304     2125.9      +68530 (se 1997)                           0.0
+  reports and revocation                   774       24.0                                                 0.0
+  proof of one self                       2315       68.0         +1541 (se 92)                           0.0
+  one self, unsigned restores             1449       65.6          +675 (se 68)                          54.4
+  one self + reports                       741       22.9           -33 (se 25)                           0.0
+  thefts per run: 32.6
+
+==================== quiet thief: 3 messages a day, each noticed 2% of the time
+031: proof of one self (100 people, 100 beings, 200 days; 30 seeds per world)
+sanity: expected thefts per run = 100 beings x 200 days x 0.002 = 40 (fewer, as each being is stolen at most once)
+
+real beings active on 90% of days
+  way                            harm believed  per theft            vs reports   real beings wrongly stopped
+  key only                               10721      324.5        +6469 (se 429)                           0.0
+  reports and revocation                  4252      127.2                                                 0.0
+  proof of one self                        107        3.3        -4145 (se 167)                           0.0
+  one self, unsigned restores               72        3.3        -4181 (se 167)                          51.8
+  one self + reports                       110        3.3        -4142 (se 167)                           0.0
+  thefts per run: 33.0
+
+real beings active on 30% of days
+  way                            harm believed  per theft            vs reports   real beings wrongly stopped
+  key only                               10727      322.1        +6395 (se 331)                           0.0
+  reports and revocation                  4332      126.8                                                 0.0
+  proof of one self                        340        9.9        -3992 (se 163)                           0.0
+  one self, unsigned restores              195        9.8        -4137 (se 163)                          54.9
+  one self + reports                       338        9.9        -3994 (se 166)                           0.0
+  thefts per run: 33.3
+

@@ -1,0 +1,1 @@
+{ "name": "sfdec", "private": true, "type": "module", "dependencies": { "structured-headers": "2.1.1", "structured-field-values": "2.0.4" } }

@@ -1,0 +1,33 @@
+Open problem 9: silent data corruption, 1,000,000 cores, one year; tuned on seeds 0-9, scored on 10-39
+sanity seed 0: 63 bad cores; test suite covers 0.78 of them
+
+budget: 0.5% of fleet compute
+  worker                                                   harm/yr  caught    days   extra   vs Orthrus-style (ratio, paired log se)   settings
+  pre-production tests only                               58713626    0.00     nan  0.000%   x2568.395 (se 0.062)                  {}
+  periodic fleet tests (every core, rounds of 10.55 h)    14188653    0.77    42.8  0.000%   x586.882 (se 0.088)                   {}
+  Farron-style short frequent tests                        7268430    0.81     5.4  0.000%   x220.893 (se 0.177)                   {}
+  Ripple-style tests inside production                     6509243    0.79    10.0  0.000%   x153.858 (se 0.250)                   {}
+  Orthrus-style: re-run a sample of real work                22128    0.90    16.6  0.000%                                         {'k': 1}
+  Orthrus-style + suspicion only (her immune step)           10671    0.90    16.7  0.000%   x0.487 (se 0.038)                     {'k': 1}
+  Hadiya: Orthrus + suspicion + memory of moments            10269    0.90    16.4  0.000%   x0.469 (se 0.037)                     {'k': 1, 'gamma': 1, 'H0': 1000000.0}
+
+budget: 2.0% of fleet compute
+  worker                                                   harm/yr  caught    days   extra   vs Orthrus-style (ratio, paired log se)   settings
+  pre-production tests only                               58713626    0.00     nan  0.000%   x3735.597 (se 0.063)                  {}
+  periodic fleet tests (every core, rounds of 10.55 h)     8655029    0.81    11.1  0.000%   x449.497 (se 0.137)                   {}
+  Farron-style short frequent tests                        6704398    0.82     1.3  0.000%   x258.224 (se 0.222)                   {}
+  Ripple-style tests inside production                     6507240    0.79     7.0  0.000%   x223.409 (se 0.256)                   {}
+  Orthrus-style: re-run a sample of real work                15307    0.91    11.1  0.000%                                         {'k': 1}
+  Orthrus-style + suspicion only (her immune step)            2741    0.92    12.2  0.000%   x0.182 (se 0.050)                     {'k': 2}
+  Hadiya: Orthrus + suspicion + memory of moments             2644    0.92    12.1  0.000%   x0.176 (se 0.051)                     {'k': 2, 'gamma': 2, 'H0': 10000000.0}
+
+budget: 4.0% of fleet compute
+  worker                                                   harm/yr  caught    days   extra   vs Orthrus-style (ratio, paired log se)   settings
+  pre-production tests only                               58713626    0.00     nan  0.000%   x4029.326 (se 0.063)                  {}
+  periodic fleet tests (every core, rounds of 10.55 h)     7544411    0.81     5.5  0.000%   x376.470 (se 0.171)                   {}
+  Farron-style short frequent tests                        6600932    0.82     0.7  0.000%   x260.884 (se 0.237)                   {}
+  Ripple-style tests inside production                     6507004    0.80     6.8  0.000%   x240.925 (se 0.256)                   {}
+  Orthrus-style: re-run a sample of real work                14217    0.92    10.5  0.000%                                         {'k': 1}
+  Orthrus-style + suspicion only (her immune step)            1347    0.92    10.5  0.000%   x0.096 (se 0.049)                     {'k': 2}
+  Hadiya: Orthrus + suspicion + memory of moments             1344    0.92    10.0  0.000%   x0.096 (se 0.046)                     {'k': 1, 'gamma': 0.5, 'H0': 100000.0}
+

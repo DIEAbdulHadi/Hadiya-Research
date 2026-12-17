@@ -1,0 +1,3 @@
+server drop, her widened settings: {'h': 0.25, 'theta': 0.3, 'rel': 20, 'jit': 1, 'shed_at': 0.8, 'shed_k': 8}
+  hadiya   no trigger: 1.000  burst x2 for 40 ticks: 0.999  burst x1.5 for 150: 0.988  capacity 50% for 80: 0.994
+  backoff  no trigger: 0.999  burst x2 for 40 ticks: 0.998  burst x1.5 for 150: 0.990  capacity 50% for 80: 0.995

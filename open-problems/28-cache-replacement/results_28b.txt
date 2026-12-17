@@ -1,0 +1,15 @@
+28b: surprise makes her let go faster. Best setting on seeds 0-4: {'H': 100000, 'adm': 1.0, 'theta': 0.1, 'warp': 0.5}
+fresh seeds 20-34, hit ratio:
+
+policy        zipf 1%     zipf 5%    shift 1%    shift 5%     scan 1%     scan 5%     loop 1%     loop 5%    mean
+wtinylfu        0.415       0.573       0.392       0.477       0.259       0.360       0.590       0.633   0.462
+hadiya          0.443       0.586       0.328       0.474       0.286       0.369       0.609       0.601   0.462
+hadiya2         0.442       0.575       0.371       0.499       0.266       0.351       0.602       0.549   0.457
+  zipf 1%: hadiya2 - wtinylfu +0.0266 (se 0.0004)
+  zipf 5%: hadiya2 - wtinylfu +0.0020 (se 0.0006)
+  shift 1%: hadiya2 - wtinylfu -0.0217 (se 0.0017)
+  shift 5%: hadiya2 - wtinylfu +0.0220 (se 0.0005)
+  scan 1%: hadiya2 - wtinylfu +0.0069 (se 0.0006)
+  scan 5%: hadiya2 - wtinylfu -0.0087 (se 0.0004)
+  loop 1%: hadiya2 - wtinylfu +0.0123 (se 0.0010)
+  loop 5%: hadiya2 - wtinylfu -0.0837 (se 0.0042)

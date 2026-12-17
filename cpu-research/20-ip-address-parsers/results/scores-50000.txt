@@ -1,0 +1,15 @@
+Seed 1. -main is the project's git main at the commit README names.
+50000 strings: 27948 valid by the grammar, 18430 invalid, 3622 with a zone (%)
+  parser              valid ok wrong value  refused invalid accepted zone accepted not RFC 5952 text
+  inet_pton              27948           0        0                0             0               642
+  ipaddress              27948           0        0                0           587                 0
+  go-netip               27948           0        0                0          1243                 0
+  go-net                 27948           0        0                0             0                57
+  rust-std               27948           0        0                0             0                 0
+  ruby-ipaddr            27854           0       94             1255           537               641
+  ruby-ipaddr-main       27948           0        0             1262           539               642
+  node-net               27948           0        0                0           573                 0
+  is-ip                  27948           0        0                0           513                 0
+  ipaddr.js              27568         380        0             1949           530                57
+  ipaddr.js-main         27948           0        0             1949           530                57
+  ip-address             27948           0        0                2          1458                57

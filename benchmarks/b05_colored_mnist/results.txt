@@ -1,0 +1,8 @@
+Colored MNIST, 5 seeds. Test accuracy (mean +- se) under two ways of choosing settings. Paper: ERM 17%, IRM 67%, grayscale 73%, best possible 75%.
+method    chosen on training environments      chosen on the test environment (oracle) train accuracy
+erm       0.1448 +- 0.0107  {}                 0.1448 +- 0.0107  {}                 0.869
+gray      0.7219 +- 0.0017  {}                 0.7219 +- 0.0017  {}                 0.755
+irm       0.4559 +- 0.0108  {'lam': 100.0, 'anneal': 190} 0.6553 +- 0.0061  {'lam': 91257.0, 'anneal': 190} 0.797
+groupdro  0.1883 +- 0.0091  {'eta': 0.01}      0.3109 +- 0.0194  {'eta': 1}         0.876
+jtt       0.5317 +- 0.0209  {'T1': 200, 'up': 5} 0.9003 +- 0.0026  {'T1': 50, 'up': 100} 0.850
+hadiya    0.5312 +- 0.0202  {'T1': 200, 'up': 5} 0.8993 +- 0.0031  {'T1': 50, 'up': 100} 0.850

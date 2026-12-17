@@ -1,0 +1,75 @@
+diff --git a/src/date.ts b/src/date.ts
+index bea3e5d..825d443 100644
+--- a/src/date.ts
++++ b/src/date.ts
+@@ -52,6 +52,10 @@ export class TomlDate extends Date {
+ 		let c
+ 
+ 		if (typeof date === 'string') {
++			// Date keeps milliseconds, and V8 misreads a fraction of more than 9 digits that starts with a zero
++			// (`.0300457898` gives .300). TOML lets extra precision be truncated, so keep 3 digits.
++			date = date.replace(/(\.\d{3})\d+/, '$1')
++
+ 			if (fasttype) prep: {
+ 				// Date-time
+ 				if (fasttype < 3) {
+diff --git a/src/primitive.ts b/src/primitive.ts
+index 0df0b9d..5d42c7e 100644
+--- a/src/primitive.ts
++++ b/src/primitive.ts
+@@ -70,17 +70,21 @@ export function parseString(ctx: ParseContext): string {
+ 		// The string might terminate while we're parsing through a newline escape.
+ 		// It must have encountered a newline; otherwise, it'll simply fail in another branch.
+ 		else if ((!state || state === 3) && c === first && (!isMultiline || (ctx.s.charCodeAt(ctx.p + 1) === first && ctx.s.charCodeAt(ctx.p + 2) === first))) {
++			let extraQuotes = 0
+ 			if (isMultiline) {
+ 				// If the string ends with 4-5 quotes, then the first 1-2 are part of the string
+-				if (ctx.s.charCodeAt(ctx.p + 3) === first) ctx.p++
+-				if (ctx.s.charCodeAt(ctx.p + 3) === first) ctx.p++
++				if (ctx.s.charCodeAt(ctx.p + 3) === first) { ctx.p++; extraQuotes++ }
++				if (ctx.s.charCodeAt(ctx.p + 3) === first) { ctx.p++; extraQuotes++ }
+ 			}
+ 
+-			// If we're in a newline escape still, then there's nothing to add.
+ 			if (!state) {
+ 				// Avoid a useless concat operation if the string can be used as-is.
+ 				let s = ctx.s.slice(sliceStart, ctx.p)
+ 				parsed = parsed ? parsed + s : s
++			} else if (extraQuotes) {
++				// Still in a newline escape: the skipped whitespace adds nothing, but the 1-2 extra quotes
++				// before the closing delimiter are part of the string (`"""a\<newline>""""` is `a"`).
++				parsed += extraQuotes === 1 ? '"' : '""'
+ 			}
+ 
+ 			ctx.p += isMultiline ? 3 : 1
+diff --git a/test/date.test.ts b/test/date.test.ts
+index 7cb01cd..a932a9e 100644
+--- a/test/date.test.ts
++++ b/test/date.test.ts
+@@ -45,3 +45,11 @@ it('handles extreme datetimes', () => {
+ 	expect(new TomlDate('9999-12-31 23:59:59').toISOString()).toBe('9999-12-31T23:59:59.000')
+ 	expect(new TomlDate('9999-12-31').toISOString()).toBe('9999-12-31')
+ })
++
++it('keeps the milliseconds of a fraction longer than 9 digits that starts with a zero', () => {
++	// V8 reads `.0300457898` as .300 when the whole fraction is handed to Date
++	expect(new TomlDate('1979-05-27T00:59:59.0300457898Z').toISOString()).toBe('1979-05-27T00:59:59.030Z')
++	expect(new TomlDate('1979-05-27T00:59:59.0012345678912').toISOString()).toBe('1979-05-27T00:59:59.001')
++	expect(new TomlDate('00:59:59.0012345678912').toISOString()).toBe('00:59:59.001')
++	expect(new TomlDate('1979-05-27T00:59:59.00000000001+05:30').getTime()).toBe(Date.UTC(1979, 4, 26, 19, 29, 59, 0))
++})
+diff --git a/test/string.test.ts b/test/string.test.ts
+index 2bb077a..b82d603 100644
+--- a/test/string.test.ts
++++ b/test/string.test.ts
+@@ -107,3 +107,10 @@ it('trims initial whitespace in multiline strings', () => {
+ 	expect(parseString('"""\nuwu\n"""', 0)).toStrictEqual(['uwu\n', 11])
+ 	expect(() => parseString('"""\ruwu"""', 0)).toThrow()
+ })
++
++it('keeps the extra quotes before the closing delimiter after an escaped line return', () => {
++	expect(parseString('"""a\\\n""""', 0)).toStrictEqual(['a"', 10])
++	expect(parseString('"""a\\\n  """""', 0)).toStrictEqual(['a""', 13])
++	expect(parseString('"""a\\\r\n\r\n""""', 0)).toStrictEqual(['a"', 13])
++	expect(parseString('"""a\\  \n""""', 0)).toStrictEqual(['a"', 12])
++})

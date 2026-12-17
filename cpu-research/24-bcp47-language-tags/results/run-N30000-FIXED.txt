@@ -1,0 +1,20 @@
+
+added 7 packages in 263ms
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: ./cpu-research/24-bcp47-language-tags/work/venv/bin/python3 -m pip install --upgrade pip
+== Well-formedness against the RFC 5646 reference
+   (language-tags .valid() is a registry-validity check, so its 'rejects well-formed' column counts tags with
+    unregistered subtags, not a fault; read its 'accepts malformed' column for the bug and the fix.)
+library                  right  accepts malformed  rejects well-formed
+bcp47                    30000                  0                    0
+rust-language-tags       30000                  0                    0
+langcodes                26985                 53                 2962
+go-xtext                 24737                 66                 5197
+language-tags-before      9506                482                20012
+language-tags-after       9937                 51                20012
+== language-tags regression, unpatched
+before: all assertions pass
+== language-tags regression, patched
+empty-subtag cases now rejected: 9/9
+after: all assertions pass

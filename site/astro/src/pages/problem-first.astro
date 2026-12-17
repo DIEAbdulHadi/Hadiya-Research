@@ -1,0 +1,7 @@
+---
+import Page from '../layouts/Page.astro';
+import body from '../bodies/problem-first.html?raw';
+const title = "Problem first | DIEHadiya Research";
+const description = "Each open problem solved on its own terms first: the real-world best rebuilt and checked, then my own improvement, before Hadiya comes in.";
+---
+<Page title={title} description={description}><Fragment set:html={body} /></Page>

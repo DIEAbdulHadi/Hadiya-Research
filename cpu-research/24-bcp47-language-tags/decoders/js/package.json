@@ -1,0 +1,9 @@
+{
+  "name": "bcp47-decoders",
+  "private": true,
+  "dependencies": {
+    "bcp-47": "3.0.1",
+    "bcp47": "1.1.2",
+    "language-tags": "2.1.0"
+  }
+}

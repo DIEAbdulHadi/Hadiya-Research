@@ -1,0 +1,7 @@
+Documents whose result changed with each fix, out of 40,000. 'Majority' is the answer given by at least 4 of the other 6 libraries.
+kdl-rb: 2490 documents changed: 2475 changed to the majority, 15 changed, no clear majority
+kdljs: 330 documents changed: 2 changed away from the majority, 320 changed to the majority, 6 changed, neither matches the majority, 2 changed, no clear majority
+gokdl2: 507 documents changed: 21 changed away from the majority, 485 changed to the majority, 1 changed, neither matches the majority
+kdl-rs: 74 documents changed: 74 changed to the majority
+
+The 2 kdljs and 21 gokdl2 changes away from the majority are documents that are invalid for a second reason the library does not check: kdljs accepts raw strings such as ##"""## and gokdl2 does not check values behind /-. Before the fix the library rejected them for the wrong reason (a valid escape or a valid newline).

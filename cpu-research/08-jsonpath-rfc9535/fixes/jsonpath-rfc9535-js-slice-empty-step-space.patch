@@ -1,0 +1,13 @@
+diff --git a/src/parser/grammars/grammar.peggy b/src/parser/grammars/grammar.peggy
+index 7f9911a..14bf16b 100644
+--- a/src/parser/grammars/grammar.peggy
++++ b/src/parser/grammars/grammar.peggy
+@@ -68,7 +68,7 @@ slice_selector
+       type: 'SliceSelector',
+       start: values.start === "" ? null : Number.parseInt(values.start.trim(), 10),
+       end: values.end === "" ? null : Number.parseInt(values.end.trim(), 10),
+-      step: values.step === "" || values.step === null ? null : Number.parseInt(values.step.trim(), 10),
++      step: values.step === null || values.step.trim() === "" ? null : Number.parseInt(values.step.trim(), 10),
+   	}
+ }
+ 

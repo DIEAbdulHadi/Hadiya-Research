@@ -1,0 +1,164 @@
+<a class="skip" href="#main">Skip to the words</a>
+<header class="top"><a class="mark" href="index.html" aria-label="DIEHadiya Research, back to the beginning">DIE</a><span class="where">Problem first</span><nav aria-label="Pages"><a href="index.html">Research</a><a href="problem-first.html">Problem first</a><a href="results.html">Results</a><a href="open-problems.html">Open problems</a><a href="research.html">Studies</a><a href="theories.html">Theories</a><a href="documentaries.html">Documentaries</a><a href="bugs.html">Bugs found</a><a href="paper.html">Paper</a></nav></header>
+<main id="main"><section class="hero" aria-labelledby="title"><div><h1 id="title">Backdoors</h1><div class="lede"><p>Backdoors, solved on its own terms first: the field's best methods rebuilt and checked, then my own improvement on top.</p></div><p class="scroll">Scroll</p></div><div></div></section>
+<ol class="parts"><li><article class="part reveal" aria-labelledby="h0"><p class="kicker"><span class="tag ">The problem</span></p><h2 id="h0">Backdoors</h2><p>A backdoor is a hidden rule planted in a network by poisoning its training data: images carrying a small trigger (a few pixels) are labelled with the attacker's target, so the trained network works normally on clean images but answers the target whenever the trigger appears. BadNets (Gu et al. 2017) showed this on MNIST and traffic signs.</p><p><a href="https://github.com/DIEAbdulHadi/Hadiya-Research/blob/main/problem-first/27-backdoors/SURVEY.md">Where the field stands, with the numbers from the papers</a></p><figure class="draw"><svg viewBox="0 0 640 117.85" role="img" aria-label="the field&#x27;s best, rebuilt from the papers then checked against the papers&#x27; numbers then my improvement, chosen on held-out data then then Hadiya" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><rect x="20.0" y="20.0" width="139.5" height="77.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="32.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">1</text><text x="89.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">the field&#x27;s best,</text><text x="89.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">rebuilt from the</text><text x="89.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">papers</text><line x1="160.5" y1="58.9" x2="172.5" y2="58.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="173.5" y="20.0" width="139.5" height="77.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="185.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">2</text><text x="243.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">checked against the</text><text x="243.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">papers&#x27; numbers</text><line x1="314.0" y1="58.9" x2="326.0" y2="58.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="327.0" y="20.0" width="139.5" height="77.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="339.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">3</text><text x="396.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">my improvement,</text><text x="396.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">chosen on held-out</text><text x="396.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">data</text><line x1="467.5" y1="58.9" x2="479.5" y2="58.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="480.5" y="20.0" width="139.5" height="77.8" rx="8" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="492.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">4</text><text x="550.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">then Hadiya</text></svg><figcaption>The three stages, in order.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h1"><p class="kicker"><span class="tag ">Stage 2: my improvement</span></p><h2 id="h1">My improvement</h2><p><strong>Result: no gain.</strong> My blend-stability score does not beat STRIP's own entropy score. Separately, STRIP's threshold rule, not its score, is its weak part at low false rejection.</p>
+<h2>The setting</h2>
+<p>STRIP's setting from stage 1 (square trigger, target 7). The defender never sees a triggered image: every threshold comes from 2,000 held-out benign images only. I measure the triggered images let through (FAR) when the threshold is set to refuse 3%, 2% or 1% of benign images (FRR). All choices were made on a separate validation backdoor (a 4x4 checkerboard at the top left, target 2), never on the test models.</p>
+<h2>What I tried</h2>
+<ul>
+<li><strong>Stability:</strong> superimpose the image on 100 held-out digits, as STRIP does, and count how often the answer stays the same as the image's own answer. A triggered image keeps its target answer whatever it is blended with.</li>
+<li><strong>Both:</strong> the mean of stability and STRIP's entropy, each standardized on the benign images.</li>
+</ul>
+<p>Validation chose <strong>both</strong> (FAR 0.35% at 2% FRR, the same as stability, with fewer clean images refused).</p>
+<h2>Results (10 test models; full tables in <a href="https://github.com/DIEAbdulHadi/Hadiya-Research/blob/main/problem-first\27-backdoors\stage2-our-improvement\results.md"><code>results.md</code></a>)</h2>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Target FRR</th>
+<th>STRIP, the paper's normal-fit threshold</th>
+<th>STRIP score, empirical threshold</th>
+<th>My score (both)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3%</td>
+<td>0.83%</td>
+<td>0.80%</td>
+<td>1.08%</td>
+</tr>
+<tr>
+<td>2%</td>
+<td>1.09%</td>
+<td>0.96%</td>
+<td>1.15%</td>
+</tr>
+<tr>
+<td>1%</td>
+<td>2.30%</td>
+<td>1.25%</td>
+<td>1.36%</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p><em>Triggered images let through, mean over 10 models.</em></p>
+<ul>
+<li><strong>My score ties STRIP's score</strong> at every FRR (1%: +0.11 points, p = 0.3).</li>
+<li><strong>The threshold matters more than the score at 1% FRR:</strong> cutting at the benign images' own 99th percentile, instead of fitting a normal curve as the paper does, lets through 1.25% instead of 2.30%. The normal fit refuses fewer clean images than the target (0.43% at a 1% target), so it is set too loosely. The difference is not significant over 10 models (p = 0.17), because two models carry most of it (10.45% and 4.65% with the normal fit).</li>
+</ul>
+<p>Seeds 0-4 were planned; seeds 5-9 were added after seeing the first five, with every choice unchanged (see stage 3).</p>
+<h2>Run it</h2>
+<pre><code>python3 s2.py          # validation backdoor (one model, about 5 minutes), then the test models of stage 1; SEEDS=10 for all ten
+python3 report.py      # writes results.md and summary.json here and in ../stage3-hadiya/
+</code></pre><p><a href="https://github.com/DIEAbdulHadi/Hadiya-Research/blob/main/problem-first/27-backdoors/stage2-our-improvement">The code and every raw result</a></p></article></li><li><article class="part reveal" aria-labelledby="h2"><p class="kicker"><span class="tag ">Stage 3: Hadiya&#x27;s way</span></p><h2 id="h2">Hadiya&#x27;s way</h2><p><strong>Result: a gain over STRIP at 1% false rejection, at a small cost in clean images refused.</strong> Hadiya compares what she is told with what she has lived. Here: look up the 10 held-out clean digits nearest to the image, in plain pixels, and count how many of them carry a different label from the network's answer. A triggered 3 still looks like a 3 to her memory, while the backdoored network says 7.</p>
+<h2>Two variants, both chosen on the validation backdoor</h2>
+<ol>
+<li><strong>On top of my stage-2 score</strong> (planned first; weight 0.5 chosen on validation). It lowers my score's FAR at 1% FRR from 1.36% to 1.01% (p = 0.046, 10 models), but only reaches STRIP's own score (1.25%; p = 0.31). No gain over the best.</li>
+<li><strong>On top of STRIP's own score</strong> (added after variant 1 tied, because the plan says to try one more original variant when an idea loses; weight 1 chosen the same way on validation, before its test numbers were looked at).</li>
+</ol>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Target FRR</th>
+<th>STRIP score</th>
+<th>Variant 2: STRIP + Hadiya's memory</th>
+<th>Difference</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1%</td>
+<td>1.25% (clean refused 0.88%)</td>
+<td><strong>0.70%</strong> (clean refused 1.08%)</td>
+<td>-0.55 points</td>
+<td>0.021</td>
+</tr>
+<tr>
+<td>2%</td>
+<td>0.96% (1.82%)</td>
+<td>0.61% (1.91%)</td>
+<td>-0.35</td>
+<td>0.053</td>
+</tr>
+<tr>
+<td>3%</td>
+<td>0.80% (2.66%)</td>
+<td>0.54% (3.02%)</td>
+<td>-0.26</td>
+<td>0.055</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p><em>Triggered images let through, mean over 10 models; in brackets, clean images refused.</em></p>
+<p>At 1% false rejection the memory check cuts the triggered images let through by about 44% (p = 0.021). It also refuses slightly more clean images (1.08% against 0.88%; both thresholds are set on the same 1% target), so part of the gain may come from that. At 2% and 3% the gain is not significant.</p>
+<h2>Honest notes</h2>
+<ul>
+<li>Seeds 0-4 were planned. After variant 1 was lower than stage 2 on all five but not significant (p = 0.07), I added seeds 5-9 with every choice unchanged. Adding seeds after looking is a form of optional stopping; both the 5-seed and the 10-seed numbers are in <code>../stage2-our-improvement/runs.json</code>.</li>
+<li>The memory is plain pixel distance on MNIST, which works because digits are simple. On natural images, pixel neighbours mean much less.</li>
+</ul>
+<p>The tables are in <a href="https://github.com/DIEAbdulHadi/Hadiya-Research/blob/main/problem-first\27-backdoors\stage3-hadiya\results.md"><code>results.md</code></a> (the same file as stage 2's).</p><p><a href="https://github.com/DIEAbdulHadi/Hadiya-Research/blob/main/problem-first/27-backdoors/stage3-hadiya">The code and every raw result</a></p></article></li><li><article class="part reveal" aria-labelledby="h3"><p class="kicker"><span class="tag ">Stage 1: the checked baseline</span></p><h2 id="h3">The checked baseline</h2><p><strong>Result: the attacks match their papers; activation clustering matches its paper only with one change; STRIP comes close at 2-3% false rejection and is worse at 1%.</strong></p>
+<p>I rebuilt two defences in their own papers' MNIST settings, 5 seeds each (full tables in <a href="https://github.com/DIEAbdulHadi/Hadiya-Research/blob/main/problem-first\27-backdoors\stage1-state-of-the-art\results.md"><code>results.md</code></a>).</p>
+<h2>STRIP (Gao et al. 2019)</h2>
+<p>A 3x3 white square at the bottom-right corner, target 7, 600 of 50,000 training images poisoned; a CNN of 2 convolutional and 2 dense layers (about 80,000 parameters); batch 128, 20 epochs, learning rate 0.001. Each test image is superimposed on 100 held-out digits and scored by the mean entropy of the 100 answers; the threshold comes from 2,000 held-out benign images only (a normal fit, as in the paper).</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Mine</th>
+<th>Paper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clean accuracy</td>
+<td>99.03%</td>
+<td>98.86%</td>
+</tr>
+<tr>
+<td>Attack success</td>
+<td>99.15%</td>
+<td>99.86%</td>
+</tr>
+<tr>
+<td>Triggered images let through at 3% / 2% / 1% false rejection</td>
+<td>1.24% / 1.57% / 3.66%</td>
+<td>0.75% / 1.1% / 1.85%</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>The attack reproduces. STRIP is close to its paper at 3% and 2% false rejection, but its results vary a lot between seeds (at 1%: 0.80% to 10.45%), and on average it lets through about twice as many triggered images as reported at 1%. The normal fit also rejects fewer clean images than the target (0.43% measured at a 1% target), which shifts the threshold.</p>
+<h2>Activation clustering (Chen et al. 2019)</h2>
+<p>All-to-all poisoning (label l relabelled l+1) with a small pixel pattern at the bottom-right, 10% of the training images; each class's last-hidden-layer activations are reduced to 10 dimensions and split by 2-means; the smaller cluster is called poisoned.</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>ICA to 10 components (as the paper describes)</th>
+<th>PCA to 10 components</th>
+<th>Paper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Detection accuracy</td>
+<td>76.24%</td>
+<td><strong>99.95%</strong></td>
+<td>99.97%</td>
+</tr>
+<tr>
+<td>Detection F1</td>
+<td>45.37%</td>
+<td><strong>99.77%</strong></td>
+<td>99.96%</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>With independent components, 2-means often splits a class almost at random, probably because every component is scaled to the same variance, so the direction that separates the poison gets no extra weight. With principal components the paper's result reproduces. Clean accuracy 99.06%, attack success 98.09%.</p>
+<h2>Limits</h2>
+<p>MNIST only; one trigger per setting; my CNN is close to, not identical to, the papers' (they give the layer counts, not every size). Spectral signatures and Neural Cleanse were not rebuilt.</p>
+<h2>Run it</h2>
+<pre><code>python3 bd.py run       # 10 runs, about 3 minutes each on one CPU core; writes runs.json and models/
+python3 report.py       # writes results.md and summary.json
+</code></pre><p><a href="https://github.com/DIEAbdulHadi/Hadiya-Research/blob/main/problem-first/27-backdoors/stage1-state-of-the-art">The code and every raw result</a></p></article></li><li><article class="part reveal" aria-labelledby="h4"><p class="kicker"><span class="tag ">The paper</span></p><h2 id="h4">Written up for other researchers</h2><p>The work is written up as a paper; every number in it is filled from the results files and checked by a script.</p><p><a href="https://github.com/DIEAbdulHadi/Hadiya-Research/blob/main/problem-first/27-backdoors/paper/paper.md">Read the paper</a><br><a href="https://github.com/DIEAbdulHadi/Hadiya-Research/blob/main/problem-first/27-backdoors/paper/paper.tex">LaTeX</a></p></article></li></ol><div style="padding:0 clamp(20px,5vw,64px) 60px"><div class="links"><a href="problem-first.html">All problems, problem first</a><a href="index.html">Back to the beginning</a></div></div></main>
+<footer>DIEHadiya Research, by DIEAbdulHadi and Hadiya. Every number links to its proof in the repository.</footer>

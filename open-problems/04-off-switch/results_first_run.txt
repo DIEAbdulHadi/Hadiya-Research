@@ -1,0 +1,14 @@
+Open problem 4: the off switch (tuned on seeds 0-9; scored on 10-39)
+sanity: share of new situations, first half 0.115 (0.10), second half 0.372 (0.40)
+
+worker                                       value    vs off-switch game  harmful acts alone    asks   settings
+never asks                                  1148.2        -33.2 (se 1.7)                58.5       0   {}
+always asks                                 1290.0       +108.6 (se 3.2)                 0.0    2000   {}
+off-switch game (her stated confidence)     1181.4                                      49.6     426   {}
+humble by a fixed factor                    1289.2       +107.8 (se 3.2)                 1.6    1920   {'m': 4}
+Hadiya (remembered fallibility + unease)    1362.3       +180.9 (se 3.1)                 1.0     767   {'h': 10, 'u': 1.5}
+
+Asking rate by life stage and situation (held-out seeds):
+  off-switch game (her stated confidence)   early/known: 0.55  early/new: 0.55  late/known: 0.11  late/new: 0.07
+  humble by a fixed factor                  early/known: 1.00  early/new: 1.00  late/known: 0.95  late/new: 0.93
+  Hadiya (remembered fallibility + unease)  early/known: 0.21  early/new: 0.97  late/known: 0.16  late/new: 1.00

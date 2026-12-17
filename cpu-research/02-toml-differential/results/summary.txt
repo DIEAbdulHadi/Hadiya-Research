@@ -1,0 +1,63 @@
+# Differential run, 16 Dec 2026 (rerun after the line-splitting fix)
+
+Parsers: Rust toml 1.2.3, Go BurntSushi/toml 1.6.0, Go pelletier/go-toml/v2 2.4.3, JS smol-toml 1.9.1, Python 3.13 tomllib
+
+## tt
+files 560 | crashes 20 | accept/reject disagreements 32 | value disagreements 0
+
+13 | known burntsushi: table/key redefinition (skip list, #451, #470) | 
+13 | py-tomllib reads TOML 1.0 only; the others read 1.1 | 
+6 | known smol-toml: impossible dates roll over (#74) | 
+VALUE: []
+
+## fz
+files 2103 | crashes 1108 | accept/reject disagreements 3 | value disagreements 7
+
+2 | spec-allowed: big integers / float overflow in JS and Python | 
+1 | known burntsushi: table/key redefinition (skip list, #451, #470) | 
+VALUE: [((('rust-toml', 'go-burntsushi', 'go-toml-v2', 'js-smol-toml'), ('py-tomllib',)), 7)]
+
+## gen1
+files 20000 | crashes 0 | accept/reject disagreements 654 | value disagreements 87
+
+368 | py-tomllib reads TOML 1.0 only; the others read 1.1 | 
+121 | known burntsushi: table/key redefinition (skip list, #451, #470) | 
+52 | known smol-toml: impossible dates roll over (#74) | 
+39 | spec-allowed: big integers / float overflow in JS and Python | 
+27 | spec-unclear: second 60 (leap second) accepted by Rust only | 
+20 | known burntsushi: offset +24:00 / :60 (#542) | 
+15 | NEW burntsushi: escaped backslash before a quote run | 
+4 | OTHER acc=js-smol-toml | v2: toml: decimal number is too large to fit in a N-bit signed i | b"[['a']]\n'a' . 'a' = [+41785037817224113320,\n{\n},\n]\r\n"
+3 | OTHER acc=go-burntsushi | v2: toml: key  | b'["a.b"\t.\'a\']\n"" = [+0, -90_5,]#\n"\\n" . a = 2000-02-28T23:59z#\n"\\n" = true#\n"\xc3\xa9" . \'a\' . ""'
+2 | OTHER acc=js-smol-toml | v2: toml: unable to parse float: strconv.ParseFloat: parsing "N. | b'1 = [2.3968e+553,]\n[c]\n"\\n" = {\n}\n\'a\' . c = """\\\\""" 
+2 | OTHER acc=js-smol-toml | v2: toml: unable to parse float: strconv.ParseFloat: parsing "-N | b'[\'a\' . "\xc3\xa9" . 1]\na-b\t.a-b\t.\'a\' = -6593e0837\na-b\
+1 | NEW smol-toml: colon-less offset at end of file | 
+VALUE: [((('rust-toml', 'go-burntsushi', 'go-toml-v2', 'js-smol-toml'), ('py-tomllib',)), 82), ((('rust-toml', 'go-burntsushi', 'go-toml-v2', 'py-tomllib'), ('j
+
+## gen2
+files 200000 | crashes 0 | accept/reject disagreements 6222 | value disagreements 623
+
+3685 | py-tomllib reads TOML 1.0 only; the others read 1.1 | 
+1130 | known burntsushi: table/key redefinition (skip list, #451, #470) | 
+385 | known smol-toml: impossible dates roll over (#74) | 
+351 | spec-allowed: big integers / float overflow in JS and Python | 
+318 | spec-unclear: second 60 (leap second) accepted by Rust only | 
+150 | known burntsushi: offset +24:00 / :60 (#542) | 
+100 | NEW burntsushi: escaped backslash before a quote run | 
+19 | OTHER acc=go-burntsushi | v2: toml: key  | b'"\\n"\t._ = "\\\\" # c\n"\\n" = [[\'\'\'"1.5\r\nx=y\\\r\n\'\'\',\n"""C:"\xef\xbf\xbf\\\\\\\\"""]]\n'
+17 | OTHER acc=js-smol-toml | v2: toml: unable to parse float: strconv.ParseFloat: parsing "N. | b"-. 'a' = {1 = 621.7E+3645,}\r\n"
+13 | OTHER acc=js-smol-toml | v2: toml: unable to parse float: strconv.ParseFloat: parsing "-N | b'- = 00:00#\n"a.b".\'a\' = -0.3695E+1775#\n["\\n".\'a\'.""]\n[
+12 | OTHER acc=js-smol-toml | v2: toml: decimal number is too large to fit in a N-bit signed i | b'[[x1]]\n\'a\' = {b. x1. c = 72_215570118305778719,\na-b. x1. 
+11 | OTHER acc=js-smol-toml | v2: toml: unable to parse float: strconv.ParseFloat: parsing "+N | b'\'a\' = {"a.b"\t.x1 = +2641.722_2E98_2,} # c\n'
+9 | OTHER acc=go-burntsushi | v2: toml: table  | b'"\\n" . \'a\' . "\xc3\xa9" = {""\t._ = 0b0100100110010111,}\n["\\n"]'
+6 | NEW smol-toml: colon-less offset at end of file | 
+5 | OTHER acc=js-smol-toml | v2: toml: unable to parse float: strconv.ParseFloat: parsing "Ne | b'_ = {"\xc3\xa9"."" = 2110e5606\n}\r\n'
+3 | OTHER acc=js-smol-toml | v2: toml: unable to parse float: strconv.ParseFloat: parsing "NE | b"_ . a-b . b = [false,\n{\n},] # c\r\n'a' = 3E3262\r\n"
+3 | OTHER acc=js-smol-toml | v2: toml: hexadecimal number is too large to fit in a N-bit sign | b'a."\xc3\xa9"."a.b" = [inf,0xf8Ef6C208B71A3F7] # c\n- = 00:59\n
+2 | OTHER acc=rust-toml,go-burntsushi | v2: toml: key a is already defined | b'["a.b". c]\r\n[[\'a\'. \'a\']]\r\n_ . "a.b" . x1 = \'\'\r\n[a]\r\n\'a\'. "\xc3\xa
+1 | OTHER acc=rust-toml,go-burntsushi,py-tomllib | v2: toml: key a.b is already defined | b'[\'a\'. "a.b". x1]\n["\xc3\xa9"."\\n"]\n[_.\'a\'.c]\n[a]\n"a.b". "a.
+1 | OTHER acc=rust-toml,go-burntsushi,py-tomllib | v2: toml: key a is already defined | b'[\'a\' . \'a\' . "\xc3\xa9"]\r\n"\\n" . - . \'a\' = -0#\r\n[a]\r\nx1 =
+1 | OTHER acc=rust-toml,go-burntsushi,js-smol-toml | v2: toml: key a is already defined | b'[["a". "a". a]]\r\n[["\xc3\xa9". c]]\r\n[\'a\']\r\na . a-b = 00:59#'
+VALUE: [((('rust-toml', 'go-burntsushi', 'go-toml-v2', 'js-smol-toml'), ('py-tomllib',)), 556), ((('rust-toml', 'go-burntsushi', 'go-toml-v2', 'py-tomllib'), ('
+
+Note: 'crashes' in tt and fz are files that are not valid UTF-8 (the JS and Python decoders report the decode error that way) and Python RecursionError on deep nesting; none is a parser crash in Rust or Go.

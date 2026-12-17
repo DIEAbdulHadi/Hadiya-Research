@@ -1,0 +1,1270 @@
+{
+ "n_train": 125973,
+ "n_test": 22544,
+ "test_attacks": 12833,
+ "test_new_type_attacks": 3750,
+ "seeds": [
+  {
+   "held_out_types_for_tuning": [
+    "back",
+    "buffer_overflow",
+    "imap",
+    "multihop",
+    "portsweep",
+    "teardrop"
+   ],
+   "settings": {
+    "knn": {
+     "k": 1
+    },
+    "lof": {
+     "k": 10
+    },
+    "isolation_forest": {
+     "trees": 200
+    },
+    "ocsvm": {
+     "nu": 0.01
+    },
+    "pca": {
+     "k": 15
+    },
+    "autoencoder": {
+     "h": 32
+    },
+    "negative_selection": {
+     "rs": 0.02,
+     "sigma": 0.3
+    },
+    "layered": {
+     "innate": "knn",
+     "combine": "max"
+    }
+   },
+   "test": {
+    "knn": {
+     "detect_all": 0.8311384711291202,
+     "detect_known_types": 0.8515908840691402,
+     "detect_new_types": 0.7816,
+     "false_alarms_test": 0.08629389352280918,
+     "auroc": 0.9534686829485913
+    },
+    "lof": {
+     "detect_all": 0.5326112366554976,
+     "detect_known_types": 0.6515468457558076,
+     "detect_new_types": 0.24453333333333332,
+     "false_alarms_test": 0.08938317372052312,
+     "auroc": 0.8841317753295438
+    },
+    "isolation_forest": {
+     "detect_all": 0.5757811891217953,
+     "detect_known_types": 0.6073984366398767,
+     "detect_new_types": 0.4992,
+     "false_alarms_test": 0.012666048810627124,
+     "auroc": 0.9507307793855371
+    },
+    "ocsvm": {
+     "detect_all": 0.6427959167770592,
+     "detect_known_types": 0.7128701970714522,
+     "detect_new_types": 0.4730666666666667,
+     "false_alarms_test": 0.06744928431675419,
+     "auroc": 0.8618366032769225
+    },
+    "pca": {
+     "detect_all": 0.33250214291280294,
+     "detect_known_types": 0.2930749752284488,
+     "detect_new_types": 0.428,
+     "false_alarms_test": 0.011327360724951087,
+     "auroc": 0.961816925254561
+    },
+    "autoencoder": {
+     "detect_all": 0.5420400529883893,
+     "detect_known_types": 0.5401299130243312,
+     "detect_new_types": 0.5466666666666666,
+     "false_alarms_test": 0.010400576665636907,
+     "auroc": 0.9615613348421931
+    },
+    "negative_selection": {
+     "detect_all": 0.08244369983635938,
+     "detect_known_types": 0.0766266651987229,
+     "detect_new_types": 0.09653333333333333,
+     "false_alarms_test": 0.0167850890742457,
+     "auroc": 0.1782990997290727
+    },
+    "memory_only": {
+     "detect_all": 0.8038650354554664,
+     "detect_known_types": 0.8456457117692392,
+     "detect_new_types": 0.7026666666666667,
+     "false_alarms_test": 0.04407373082071877,
+     "auroc": 0.9662586231372088
+    },
+    "layered_memory_plus_innate": {
+     "detect_all": 0.8718927764357516,
+     "detect_known_types": 0.9201805570846636,
+     "detect_new_types": 0.7549333333333333,
+     "false_alarms_test": 0.08557306147667594,
+     "auroc": 0.9594041106773247
+    },
+    "layered_memory_plus_negative_selection": {
+     "detect_all": 0.8033195667419933,
+     "detect_known_types": 0.862820653968953,
+     "detect_new_types": 0.6592,
+     "false_alarms_test": 0.04119040263618577,
+     "auroc": 0.9674458563303119
+    }
+   }
+  },
+  {
+   "held_out_types_for_tuning": [
+    "ftp_write",
+    "land",
+    "phf",
+    "pod",
+    "portsweep",
+    "rootkit"
+   ],
+   "settings": {
+    "knn": {
+     "k": 1
+    },
+    "lof": {
+     "k": 10
+    },
+    "isolation_forest": {
+     "trees": 200
+    },
+    "ocsvm": {
+     "nu": 0.01
+    },
+    "pca": {
+     "k": 15
+    },
+    "autoencoder": {
+     "h": 32
+    },
+    "negative_selection": {
+     "rs": 0.02,
+     "sigma": 0.3
+    },
+    "layered": {
+     "innate": "pca",
+     "combine": "max"
+    }
+   },
+   "test": {
+    "knn": {
+     "detect_all": 0.8258396321982389,
+     "detect_known_types": 0.8457558075525707,
+     "detect_new_types": 0.7776,
+     "false_alarms_test": 0.08361651735145711,
+     "auroc": 0.9529466532529043
+    },
+    "lof": {
+     "detect_all": 0.46551858489830905,
+     "detect_known_types": 0.5555433226907409,
+     "detect_new_types": 0.24746666666666667,
+     "false_alarms_test": 0.08979507774688497,
+     "auroc": 0.8629486968046537
+    },
+    "isolation_forest": {
+     "detect_all": 0.5630016364061404,
+     "detect_known_types": 0.619619068589673,
+     "detect_new_types": 0.42586666666666667,
+     "false_alarms_test": 0.016682113067655237,
+     "auroc": 0.9468783830252145
+    },
+    "ocsvm": {
+     "detect_all": 0.6390555598846723,
+     "detect_known_types": 0.7119894308048001,
+     "detect_new_types": 0.4624,
+     "false_alarms_test": 0.0671403562969828,
+     "auroc": 0.8879062556122546
+    },
+    "pca": {
+     "detect_all": 0.31411205485856775,
+     "detect_known_types": 0.27171639326213803,
+     "detect_new_types": 0.4168,
+     "false_alarms_test": 0.01050355267222737,
+     "auroc": 0.9620162090637774
+    },
+    "autoencoder": {
+     "detect_all": 0.5186628224109717,
+     "detect_known_types": 0.5482770009908621,
+     "detect_new_types": 0.44693333333333335,
+     "false_alarms_test": 0.007826176500875297,
+     "auroc": 0.9582701789822176
+    },
+    "negative_selection": {
+     "detect_all": 0.08104106600171433,
+     "detect_known_types": 0.06969063084883849,
+     "detect_new_types": 0.10853333333333333,
+     "false_alarms_test": 0.01740294511378849,
+     "auroc": 0.15709277075774783
+    },
+    "memory_only": {
+     "detect_all": 0.841424452583184,
+     "detect_known_types": 0.8480678190025323,
+     "detect_new_types": 0.8253333333333334,
+     "false_alarms_test": 0.09309030995777984,
+     "auroc": 0.9634987329569915
+    },
+    "layered_memory_plus_innate": {
+     "detect_all": 0.7659939219200499,
+     "detect_known_types": 0.8192227237696796,
+     "detect_new_types": 0.6370666666666667,
+     "false_alarms_test": 0.03727731438574812,
+     "auroc": 0.9606882294235777
+    },
+    "layered_memory_plus_negative_selection": {
+     "detect_all": 0.786410036624328,
+     "detect_known_types": 0.8306726852361555,
+     "detect_new_types": 0.6792,
+     "false_alarms_test": 0.04530944289980435,
+     "auroc": 0.9602561843720041
+    }
+   }
+  },
+  {
+   "held_out_types_for_tuning": [
+    "back",
+    "land",
+    "pod",
+    "portsweep",
+    "smurf",
+    "teardrop"
+   ],
+   "settings": {
+    "knn": {
+     "k": 1
+    },
+    "lof": {
+     "k": 10
+    },
+    "isolation_forest": {
+     "trees": 200
+    },
+    "ocsvm": {
+     "nu": 0.01
+    },
+    "pca": {
+     "k": 15
+    },
+    "autoencoder": {
+     "h": 32
+    },
+    "negative_selection": {
+     "rs": 0.02,
+     "sigma": 0.3
+    },
+    "layered": {
+     "innate": "knn",
+     "combine": "mean"
+    }
+   },
+   "test": {
+    "knn": {
+     "detect_all": 0.8183589184134653,
+     "detect_known_types": 0.8345260376527579,
+     "detect_new_types": 0.7792,
+     "false_alarms_test": 0.08474925342395222,
+     "auroc": 0.9501042490638215
+    },
+    "lof": {
+     "detect_all": 0.41923166835502224,
+     "detect_known_types": 0.5045689750082571,
+     "detect_new_types": 0.21253333333333332,
+     "false_alarms_test": 0.08783853362166615,
+     "auroc": 0.8670181548392749
+    },
+    "isolation_forest": {
+     "detect_all": 0.5706381983947635,
+     "detect_known_types": 0.6238027083562699,
+     "detect_new_types": 0.4418666666666667,
+     "false_alarms_test": 0.0182267531665122,
+     "auroc": 0.9451582632411614
+    },
+    "ocsvm": {
+     "detect_all": 0.6356268993999844,
+     "detect_known_types": 0.7126500055047892,
+     "detect_new_types": 0.44906666666666667,
+     "false_alarms_test": 0.06724333230357327,
+     "auroc": 0.8818195495258302
+    },
+    "pca": {
+     "detect_all": 0.4047377853970233,
+     "detect_known_types": 0.3516459319608059,
+     "detect_new_types": 0.5333333333333333,
+     "false_alarms_test": 0.01421068890948409,
+     "auroc": 0.9626652636316164
+    },
+    "autoencoder": {
+     "detect_all": 0.5876256526143536,
+     "detect_known_types": 0.6022239348232963,
+     "detect_new_types": 0.5522666666666667,
+     "false_alarms_test": 0.007826176500875297,
+     "auroc": 0.96830548892768
+    },
+    "negative_selection": {
+     "detect_all": 0.02665004285825606,
+     "detect_known_types": 0.02532203016624463,
+     "detect_new_types": 0.029866666666666666,
+     "false_alarms_test": 0.019462465245597776,
+     "auroc": 0.1354848730749904
+    },
+    "memory_only": {
+     "detect_all": 0.8395542741369906,
+     "detect_known_types": 0.8456457117692392,
+     "detect_new_types": 0.8248,
+     "false_alarms_test": 0.09535578210277006,
+     "auroc": 0.9626723611363174
+    },
+    "layered_memory_plus_innate": {
+     "detect_all": 0.8612171744720643,
+     "detect_known_types": 0.8896840251018386,
+     "detect_new_types": 0.7922666666666667,
+     "false_alarms_test": 0.09484090206981773,
+     "auroc": 0.955606500312872
+    },
+    "layered_memory_plus_negative_selection": {
+     "detect_all": 0.05376763032806047,
+     "detect_known_types": 0.048662336232522294,
+     "detect_new_types": 0.06613333333333334,
+     "false_alarms_test": 0.025332097621254247,
+     "auroc": 0.2659809064846341
+    }
+   }
+  },
+  {
+   "held_out_types_for_tuning": [
+    "land",
+    "neptune",
+    "nmap",
+    "pod",
+    "satan",
+    "warezclient"
+   ],
+   "settings": {
+    "knn": {
+     "k": 1
+    },
+    "lof": {
+     "k": 10
+    },
+    "isolation_forest": {
+     "trees": 200
+    },
+    "ocsvm": {
+     "nu": 0.01
+    },
+    "pca": {
+     "k": 5
+    },
+    "autoencoder": {
+     "h": 32
+    },
+    "negative_selection": {
+     "rs": 0.02,
+     "sigma": 0.3
+    },
+    "layered": {
+     "innate": "knn",
+     "combine": "max"
+    }
+   },
+   "test": {
+    "knn": {
+     "detect_all": 0.8205407932673576,
+     "detect_known_types": 0.8370582406693824,
+     "detect_new_types": 0.7805333333333333,
+     "false_alarms_test": 0.08547008547008547,
+     "auroc": 0.9507765179686872
+    },
+    "lof": {
+     "detect_all": 0.5215460141821866,
+     "detect_known_types": 0.6496752174391721,
+     "detect_new_types": 0.2112,
+     "false_alarms_test": 0.08701472556894244,
+     "auroc": 0.8703125204243838
+    },
+    "isolation_forest": {
+     "detect_all": 0.5830281306007948,
+     "detect_known_types": 0.623142133656281,
+     "detect_new_types": 0.48586666666666667,
+     "false_alarms_test": 0.01699104108742663,
+     "auroc": 0.9455115737352141
+    },
+    "ocsvm": {
+     "detect_all": 0.6276786410036624,
+     "detect_known_types": 0.7134206759881097,
+     "detect_new_types": 0.42,
+     "false_alarms_test": 0.06744928431675419,
+     "auroc": 0.8907070457149837
+    },
+    "pca": {
+     "detect_all": 0.30818982311228865,
+     "detect_known_types": 0.30474512826158756,
+     "detect_new_types": 0.31653333333333333,
+     "false_alarms_test": 0.004736896303161363,
+     "auroc": 0.960405962183195
+    },
+    "autoencoder": {
+     "detect_all": 0.6163796462245773,
+     "detect_known_types": 0.6300781680061653,
+     "detect_new_types": 0.5832,
+     "false_alarms_test": 0.016682113067655237,
+     "auroc": 0.9640167023503845
+    },
+    "negative_selection": {
+     "detect_all": 0.027585132081352763,
+     "detect_known_types": 0.01860618738302323,
+     "detect_new_types": 0.04933333333333333,
+     "false_alarms_test": 0.017299969107198023,
+     "auroc": 0.08789386125865215
+    },
+    "memory_only": {
+     "detect_all": 0.8546715499103873,
+     "detect_known_types": 0.860618738302323,
+     "detect_new_types": 0.8402666666666667,
+     "false_alarms_test": 0.09412007002368449,
+     "auroc": 0.9647700368756494
+    },
+    "layered_memory_plus_innate": {
+     "detect_all": 0.8917634224265565,
+     "detect_known_types": 0.9370252119343829,
+     "detect_new_types": 0.7821333333333333,
+     "false_alarms_test": 0.0946349500566368,
+     "auroc": 0.9585945778771318
+    },
+    "layered_memory_plus_negative_selection": {
+     "detect_all": 0.7856307956050806,
+     "detect_known_types": 0.8199933942530001,
+     "detect_new_types": 0.7024,
+     "false_alarms_test": 0.0503552672227371,
+     "auroc": 0.9566887835184272
+    }
+   }
+  },
+  {
+   "held_out_types_for_tuning": [
+    "back",
+    "ipsweep",
+    "nmap",
+    "phf",
+    "rootkit",
+    "warezclient"
+   ],
+   "settings": {
+    "knn": {
+     "k": 1
+    },
+    "lof": {
+     "k": 10
+    },
+    "isolation_forest": {
+     "trees": 200
+    },
+    "ocsvm": {
+     "nu": 0.01
+    },
+    "pca": {
+     "k": 5
+    },
+    "autoencoder": {
+     "h": 32
+    },
+    "negative_selection": {
+     "rs": 0.02,
+     "sigma": 0.3
+    },
+    "layered": {
+     "innate": "knn",
+     "combine": "mean"
+    }
+   },
+   "test": {
+    "knn": {
+     "detect_all": 0.8178913738019169,
+     "detect_known_types": 0.8348563250027524,
+     "detect_new_types": 0.7768,
+     "false_alarms_test": 0.08413139738440943,
+     "auroc": 0.9500927582478441
+    },
+    "lof": {
+     "detect_all": 0.46162237980207277,
+     "detect_known_types": 0.550038533524166,
+     "detect_new_types": 0.24746666666666667,
+     "false_alarms_test": 0.08629389352280918,
+     "auroc": 0.8694218417606632
+    },
+    "isolation_forest": {
+     "detect_all": 0.5406374191537443,
+     "detect_known_types": 0.586260046240229,
+     "detect_new_types": 0.4301333333333333,
+     "false_alarms_test": 0.007002368448151581,
+     "auroc": 0.9443963587497906
+    },
+    "ocsvm": {
+     "detect_all": 0.6396789527000701,
+     "detect_known_types": 0.7120995265881317,
+     "detect_new_types": 0.46426666666666666,
+     "false_alarms_test": 0.06909690042220162,
+     "auroc": 0.89419891371186
+    },
+    "pca": {
+     "detect_all": 0.3261902906569002,
+     "detect_known_types": 0.3287460090278542,
+     "detect_new_types": 0.32,
+     "false_alarms_test": 0.005457728349294614,
+     "auroc": 0.9606332508441998
+    },
+    "autoencoder": {
+     "detect_all": 0.6128730616379646,
+     "detect_known_types": 0.6268853902895519,
+     "detect_new_types": 0.5789333333333333,
+     "false_alarms_test": 0.013180928843579446,
+     "auroc": 0.962121110905448
+    },
+    "negative_selection": {
+     "detect_all": 0.06304059845710278,
+     "detect_known_types": 0.021138390399647693,
+     "detect_new_types": 0.16453333333333334,
+     "false_alarms_test": 0.018329729173102667,
+     "auroc": 0.1561013147491532
+    },
+    "memory_only": {
+     "detect_all": 0.8484376217564092,
+     "detect_known_types": 0.8544533744357591,
+     "detect_new_types": 0.8338666666666666,
+     "false_alarms_test": 0.0949438780764082,
+     "auroc": 0.9644415134839389
+    },
+    "layered_memory_plus_innate": {
+     "detect_all": 0.8993220603132549,
+     "detect_known_types": 0.9418694264009688,
+     "detect_new_types": 0.7962666666666667,
+     "false_alarms_test": 0.09370816599732262,
+     "auroc": 0.9574094350175218
+    },
+    "layered_memory_plus_negative_selection": {
+     "detect_all": 0.08641782903452037,
+     "detect_known_types": 0.04040515248265991,
+     "detect_new_types": 0.19786666666666666,
+     "false_alarms_test": 0.026155905673977964,
+     "auroc": 0.2795404504927863
+    }
+   }
+  },
+  {
+   "held_out_types_for_tuning": [
+    "guess_passwd",
+    "land",
+    "multihop",
+    "pod",
+    "spy",
+    "teardrop"
+   ],
+   "settings": {
+    "knn": {
+     "k": 1
+    },
+    "lof": {
+     "k": 10
+    },
+    "isolation_forest": {
+     "trees": 200
+    },
+    "ocsvm": {
+     "nu": 0.01
+    },
+    "pca": {
+     "k": 15
+    },
+    "autoencoder": {
+     "h": 32
+    },
+    "negative_selection": {
+     "rs": 0.02,
+     "sigma": 0.3
+    },
+    "layered": {
+     "innate": "autoencoder",
+     "combine": "max"
+    }
+   },
+   "test": {
+    "knn": {
+     "detect_all": 0.8118132938517884,
+     "detect_known_types": 0.8275900033028735,
+     "detect_new_types": 0.7736,
+     "false_alarms_test": 0.08155699721964782,
+     "auroc": 0.949930703238018
+    },
+    "lof": {
+     "detect_all": 0.5062728902049404,
+     "detect_known_types": 0.5990311571066829,
+     "detect_new_types": 0.2816,
+     "false_alarms_test": 0.08474925342395222,
+     "auroc": 0.8774953998018781
+    },
+    "isolation_forest": {
+     "detect_all": 0.5608976856541729,
+     "detect_known_types": 0.617417152923043,
+     "detect_new_types": 0.424,
+     "false_alarms_test": 0.016682113067655237,
+     "auroc": 0.9510603459379159
+    },
+    "ocsvm": {
+     "detect_all": 0.6401464973116184,
+     "detect_known_types": 0.7120995265881317,
+     "detect_new_types": 0.46586666666666665,
+     "false_alarms_test": 0.06508083616517352,
+     "auroc": 0.8836826425037918
+    },
+    "pca": {
+     "detect_all": 0.2922153822177199,
+     "detect_known_types": 0.24991742816250137,
+     "detect_new_types": 0.39466666666666667,
+     "false_alarms_test": 0.00813510452064669,
+     "auroc": 0.9624039839814496
+    },
+    "autoencoder": {
+     "detect_all": 0.5375204550767553,
+     "detect_known_types": 0.5619288781239679,
+     "detect_new_types": 0.4784,
+     "false_alarms_test": 0.006178560395427865,
+     "auroc": 0.9563439908324471
+    },
+    "negative_selection": {
+     "detect_all": 0.07511883425543521,
+     "detect_known_types": 0.0895078718485082,
+     "detect_new_types": 0.040266666666666666,
+     "false_alarms_test": 0.012666048810627124,
+     "auroc": 0.1682927254556873
+    },
+    "memory_only": {
+     "detect_all": 0.8280994311540559,
+     "detect_known_types": 0.8496091599691732,
+     "detect_new_types": 0.776,
+     "false_alarms_test": 0.047265987025023166,
+     "auroc": 0.967327337229763
+    },
+    "layered_memory_plus_innate": {
+     "detect_all": 0.7657601496142757,
+     "detect_known_types": 0.8223054057029616,
+     "detect_new_types": 0.6288,
+     "false_alarms_test": 0.03614457831325301,
+     "auroc": 0.967273578345936
+    },
+    "layered_memory_plus_negative_selection": {
+     "detect_all": 0.7817345905088444,
+     "detect_known_types": 0.8455356159859078,
+     "detect_new_types": 0.6272,
+     "false_alarms_test": 0.04005766656369066,
+     "auroc": 0.9622982034775238
+    }
+   }
+  },
+  {
+   "held_out_types_for_tuning": [
+    "back",
+    "multihop",
+    "perl",
+    "pod",
+    "portsweep",
+    "rootkit"
+   ],
+   "settings": {
+    "knn": {
+     "k": 1
+    },
+    "lof": {
+     "k": 30
+    },
+    "isolation_forest": {
+     "trees": 200
+    },
+    "ocsvm": {
+     "nu": 0.01
+    },
+    "pca": {
+     "k": 15
+    },
+    "autoencoder": {
+     "h": 32
+    },
+    "negative_selection": {
+     "rs": 0.02,
+     "sigma": 0.3
+    },
+    "layered": {
+     "innate": "lof",
+     "combine": "max"
+    }
+   },
+   "test": {
+    "knn": {
+     "detect_all": 0.8102548118132938,
+     "detect_known_types": 0.8253880876362435,
+     "detect_new_types": 0.7736,
+     "false_alarms_test": 0.0821748532591906,
+     "auroc": 0.9509450165017184
+    },
+    "lof": {
+     "detect_all": 0.33312553572820075,
+     "detect_known_types": 0.40900583507651656,
+     "detect_new_types": 0.14933333333333335,
+     "false_alarms_test": 0.07949747708783854,
+     "auroc": 0.8704458323456408
+    },
+    "isolation_forest": {
+     "detect_all": 0.5808462557469025,
+     "detect_known_types": 0.616976769789717,
+     "detect_new_types": 0.49333333333333335,
+     "false_alarms_test": 0.014107712902893626,
+     "auroc": 0.9449671040486888
+    },
+    "ocsvm": {
+     "detect_all": 0.6459128808540482,
+     "detect_known_types": 0.7097875151381702,
+     "detect_new_types": 0.4912,
+     "false_alarms_test": 0.06796416434970652,
+     "auroc": 0.8656013219830712
+    },
+    "pca": {
+     "detect_all": 0.32673575937037325,
+     "detect_known_types": 0.26422987999559616,
+     "detect_new_types": 0.47813333333333335,
+     "false_alarms_test": 0.008444032540418082,
+     "auroc": 0.9621550216514818
+    },
+    "autoencoder": {
+     "detect_all": 0.6569001792254344,
+     "detect_known_types": 0.7023010018716284,
+     "detect_new_types": 0.5469333333333334,
+     "false_alarms_test": 0.0167850890742457,
+     "auroc": 0.9630485208611631
+    },
+    "negative_selection": {
+     "detect_all": 0.06140419231668355,
+     "detect_known_types": 0.04359793019927337,
+     "detect_new_types": 0.10453333333333334,
+     "false_alarms_test": 0.021933889403768923,
+     "auroc": 0.12971841731374525
+    },
+    "memory_only": {
+     "detect_all": 0.8326969531676147,
+     "detect_known_types": 0.8406914015193218,
+     "detect_new_types": 0.8133333333333334,
+     "false_alarms_test": 0.04417670682730924,
+     "auroc": 0.9656467331742578
+    },
+    "layered_memory_plus_innate": {
+     "detect_all": 0.7689550377931894,
+     "detect_known_types": 0.8107453484531543,
+     "detect_new_types": 0.6677333333333333,
+     "false_alarms_test": 0.08917722170734219,
+     "auroc": 0.9349514376210423
+    },
+    "layered_memory_plus_negative_selection": {
+     "detect_all": 0.7943582950206499,
+     "detect_known_types": 0.8163602334030606,
+     "detect_new_types": 0.7410666666666667,
+     "false_alarms_test": 0.04675110699207085,
+     "auroc": 0.9597955005479282
+    }
+   }
+  },
+  {
+   "held_out_types_for_tuning": [
+    "back",
+    "ipsweep",
+    "nmap",
+    "portsweep",
+    "satan",
+    "warezclient"
+   ],
+   "settings": {
+    "knn": {
+     "k": 1
+    },
+    "lof": {
+     "k": 10
+    },
+    "isolation_forest": {
+     "trees": 200
+    },
+    "ocsvm": {
+     "nu": 0.01
+    },
+    "pca": {
+     "k": 5
+    },
+    "autoencoder": {
+     "h": 32
+    },
+    "negative_selection": {
+     "rs": 0.02,
+     "sigma": 0.3
+    },
+    "layered": {
+     "innate": "knn",
+     "combine": "mean"
+    }
+   },
+   "test": {
+    "knn": {
+     "detect_all": 0.8262292527078625,
+     "detect_known_types": 0.8457558075525707,
+     "detect_new_types": 0.7789333333333334,
+     "false_alarms_test": 0.08526413345690455,
+     "auroc": 0.950927748180501
+    },
+    "lof": {
+     "detect_all": 0.47938907504091016,
+     "detect_known_types": 0.5962787625233954,
+     "detect_new_types": 0.19626666666666667,
+     "false_alarms_test": 0.08969210174029452,
+     "auroc": 0.8734152012245294
+    },
+    "isolation_forest": {
+     "detect_all": 0.5655731317696564,
+     "detect_known_types": 0.6229219420896179,
+     "detect_new_types": 0.4266666666666667,
+     "false_alarms_test": 0.014313664916074555,
+     "auroc": 0.9468573432769655
+    },
+    "ocsvm": {
+     "detect_all": 0.6461466531598223,
+     "detect_known_types": 0.7159528790047341,
+     "detect_new_types": 0.4770666666666667,
+     "false_alarms_test": 0.06827309236947791,
+     "auroc": 0.8864303758500667
+    },
+    "pca": {
+     "detect_all": 0.32954102703966337,
+     "detect_known_types": 0.3318286909611362,
+     "detect_new_types": 0.324,
+     "false_alarms_test": 0.005560704355885079,
+     "auroc": 0.9604773304215349
+    },
+    "autoencoder": {
+     "detect_all": 0.6561209382061872,
+     "detect_known_types": 0.655620389739073,
+     "detect_new_types": 0.6573333333333333,
+     "false_alarms_test": 0.00906188857996087,
+     "auroc": 0.9653688793059336
+    },
+    "negative_selection": {
+     "detect_all": 0.08010597677861762,
+     "detect_known_types": 0.0968842893317186,
+     "detect_new_types": 0.039466666666666664,
+     "false_alarms_test": 0.024817217588301927,
+     "auroc": 0.18711296482366735
+    },
+    "memory_only": {
+     "detect_all": 0.8145406374191537,
+     "detect_known_types": 0.8461961906858967,
+     "detect_new_types": 0.7378666666666667,
+     "false_alarms_test": 0.05941715580269797,
+     "auroc": 0.9649064421695036
+    },
+    "layered_memory_plus_innate": {
+     "detect_all": 0.8750876646146654,
+     "detect_known_types": 0.9096113618848398,
+     "detect_new_types": 0.7914666666666667,
+     "false_alarms_test": 0.09267840593141798,
+     "auroc": 0.9585450518183241
+    },
+    "layered_memory_plus_negative_selection": {
+     "detect_all": 0.09569079716356269,
+     "detect_known_types": 0.10954530441484091,
+     "detect_new_types": 0.06213333333333333,
+     "false_alarms_test": 0.024817217588301927,
+     "auroc": 0.3208567184879197
+    }
+   }
+  },
+  {
+   "held_out_types_for_tuning": [
+    "back",
+    "ftp_write",
+    "imap",
+    "loadmodule",
+    "neptune",
+    "teardrop"
+   ],
+   "settings": {
+    "knn": {
+     "k": 1
+    },
+    "lof": {
+     "k": 10
+    },
+    "isolation_forest": {
+     "trees": 200
+    },
+    "ocsvm": {
+     "nu": 0.01
+    },
+    "pca": {
+     "k": 5
+    },
+    "autoencoder": {
+     "h": 32
+    },
+    "negative_selection": {
+     "rs": 0.02,
+     "sigma": 0.3
+    },
+    "layered": {
+     "innate": "knn",
+     "combine": "max"
+    }
+   },
+   "test": {
+    "knn": {
+     "detect_all": 0.8536585365853658,
+     "detect_known_types": 0.8804359793019927,
+     "detect_new_types": 0.7888,
+     "false_alarms_test": 0.08866234167438987,
+     "auroc": 0.9473545858703102
+    },
+    "lof": {
+     "detect_all": 0.4174394140107535,
+     "detect_known_types": 0.4705493779588242,
+     "detect_new_types": 0.2888,
+     "false_alarms_test": 0.09257542992482752,
+     "auroc": 0.8621892838624177
+    },
+    "isolation_forest": {
+     "detect_all": 0.5447673965557547,
+     "detect_known_types": 0.6064075745898933,
+     "detect_new_types": 0.3954666666666667,
+     "false_alarms_test": 0.009679744619503656,
+     "auroc": 0.9518772089478824
+    },
+    "ocsvm": {
+     "detect_all": 0.6404581937193173,
+     "detect_known_types": 0.7012000440383134,
+     "detect_new_types": 0.49333333333333335,
+     "false_alarms_test": 0.06518381217176399,
+     "auroc": 0.8755574319608685
+    },
+    "pca": {
+     "detect_all": 0.3136445102470194,
+     "detect_known_types": 0.3113508752614775,
+     "detect_new_types": 0.3192,
+     "false_alarms_test": 0.004839872309751828,
+     "auroc": 0.9607789643409408
+    },
+    "autoencoder": {
+     "detect_all": 0.7081742382919037,
+     "detect_known_types": 0.726301882637895,
+     "detect_new_types": 0.6642666666666667,
+     "false_alarms_test": 0.01977139326536917,
+     "auroc": 0.9644156390872077
+    },
+    "negative_selection": {
+     "detect_all": 0.04994934933374893,
+     "detect_known_types": 0.049543102499174284,
+     "detect_new_types": 0.05093333333333333,
+     "false_alarms_test": 0.02028627329832149,
+     "auroc": 0.18826914793826155
+    },
+    "memory_only": {
+     "detect_all": 0.8771136912647082,
+     "detect_known_types": 0.895959484751734,
+     "detect_new_types": 0.8314666666666667,
+     "false_alarms_test": 0.09741530223457934,
+     "auroc": 0.9633371594059355
+    },
+    "layered_memory_plus_innate": {
+     "detect_all": 0.9038416582248889,
+     "detect_known_types": 0.9530991963007817,
+     "detect_new_types": 0.7845333333333333,
+     "false_alarms_test": 0.09741530223457934,
+     "auroc": 0.9567291899456996
+    },
+    "layered_memory_plus_negative_selection": {
+     "detect_all": 0.801137691888101,
+     "detect_known_types": 0.8424529340526258,
+     "detect_new_types": 0.7010666666666666,
+     "false_alarms_test": 0.05488621151271754,
+     "auroc": 0.9602785401075578
+    }
+   }
+  },
+  {
+   "held_out_types_for_tuning": [
+    "back",
+    "buffer_overflow",
+    "ftp_write",
+    "ipsweep",
+    "neptune",
+    "phf"
+   ],
+   "settings": {
+    "knn": {
+     "k": 1
+    },
+    "lof": {
+     "k": 10
+    },
+    "isolation_forest": {
+     "trees": 200
+    },
+    "ocsvm": {
+     "nu": 0.01
+    },
+    "pca": {
+     "k": 5
+    },
+    "autoencoder": {
+     "h": 32
+    },
+    "negative_selection": {
+     "rs": 0.02,
+     "sigma": 0.3
+    },
+    "layered": {
+     "innate": "knn",
+     "combine": "max"
+    }
+   },
+   "test": {
+    "knn": {
+     "detect_all": 0.8072157718382296,
+     "detect_known_types": 0.824617417152923,
+     "detect_new_types": 0.7650666666666667,
+     "false_alarms_test": 0.08114509319328596,
+     "auroc": 0.9493320092575213
+    },
+    "lof": {
+     "detect_all": 0.45234941167303044,
+     "detect_known_types": 0.521964108774634,
+     "detect_new_types": 0.28373333333333334,
+     "false_alarms_test": 0.09617959015549377,
+     "auroc": 0.8650465932125885
+    },
+    "isolation_forest": {
+     "detect_all": 0.5845086885373646,
+     "detect_known_types": 0.6342618077727623,
+     "detect_new_types": 0.464,
+     "false_alarms_test": 0.016579137061064772,
+     "auroc": 0.9532344612812984
+    },
+    "ocsvm": {
+     "detect_all": 0.6419387516558872,
+     "detect_known_types": 0.7080259826048663,
+     "detect_new_types": 0.48186666666666667,
+     "false_alarms_test": 0.06703738029039234,
+     "auroc": 0.8890463981254948
+    },
+    "pca": {
+     "detect_all": 0.3310995090781579,
+     "detect_known_types": 0.33414070241109767,
+     "detect_new_types": 0.3237333333333333,
+     "false_alarms_test": 0.0051488003295232215,
+     "auroc": 0.9605950310421745
+    },
+    "autoencoder": {
+     "detect_all": 0.5525598067482272,
+     "detect_known_types": 0.6269954860728834,
+     "detect_new_types": 0.3722666666666667,
+     "false_alarms_test": 0.008958912573370404,
+     "auroc": 0.9658641238453827
+    },
+    "negative_selection": {
+     "detect_all": 0.15522481103405283,
+     "detect_known_types": 0.20885170097985248,
+     "detect_new_types": 0.025333333333333333,
+     "false_alarms_test": 0.06580166821130677,
+     "auroc": 0.2342099437717944
+    },
+    "memory_only": {
+     "detect_all": 0.8061248344112835,
+     "detect_known_types": 0.8453154244192448,
+     "detect_new_types": 0.7112,
+     "false_alarms_test": 0.07774688497580064,
+     "auroc": 0.9653177764696543
+    },
+    "layered_memory_plus_innate": {
+     "detect_all": 0.8482038494506351,
+     "detect_known_types": 0.9048772432015854,
+     "detect_new_types": 0.7109333333333333,
+     "false_alarms_test": 0.085367109463495,
+     "auroc": 0.9647231187185127
+    },
+    "layered_memory_plus_negative_selection": {
+     "detect_all": 0.8440738720486246,
+     "detect_known_types": 0.9210613233513156,
+     "detect_new_types": 0.6576,
+     "false_alarms_test": 0.09412007002368449,
+     "auroc": 0.9386837942735341
+    }
+   }
+  }
+ ],
+ "paired": {
+  "layered_memory_plus_innate_minus_memory_only:all_attacks": {
+   "diff": 0.010550923400607806,
+   "ci95": [
+    0.007176225356502765,
+    0.013964193875165587
+   ],
+   "seeds_ahead": 7
+  },
+  "layered_memory_plus_innate_minus_memory_only:new_types": {
+   "diff": -0.05506666666666667,
+   "ci95": [
+    -0.059841333333333344,
+    -0.05021333333333334
+   ],
+   "seeds_ahead": null
+  },
+  "layered_memory_plus_innate_minus_memory_only:known_types": {
+   "diff": 0.0376417483210393,
+   "ci95": [
+    0.033336452713861056,
+    0.04201337663767477
+   ],
+   "seeds_ahead": null
+  },
+  "layered_memory_plus_innate_minus_memory_only:normal_false_alarms": {
+   "diff": 0.005921120378951707,
+   "ci95": [
+    0.0042735042735042765,
+    0.007630522088353416
+   ],
+   "seeds_ahead": null
+  },
+  "layered_memory_plus_negative_selection_minus_memory_only:all_attacks": {
+   "diff": -0.2513987376295488,
+   "ci95": [
+    -0.25487532143692043,
+    -0.24804001402633832
+   ],
+   "seeds_ahead": 1
+  },
+  "layered_memory_plus_negative_selection_minus_memory_only:new_types": {
+   "diff": -0.2802933333333333,
+   "ci95": [
+    -0.28767999999999994,
+    -0.27271799999999996
+   ],
+   "seeds_ahead": null
+  },
+  "layered_memory_plus_negative_selection_minus_memory_only:known_types": {
+   "diff": -0.23946933832434222,
+   "ci95": [
+    -0.24320268633711328,
+    -0.23560497632940658
+   ],
+   "seeds_ahead": null
+  },
+  "layered_memory_plus_negative_selection_minus_memory_only:normal_false_alarms": {
+   "diff": -0.02986304191123468,
+   "ci95": [
+    -0.03273607249510864,
+    -0.02694804860467512
+   ],
+   "seeds_ahead": null
+  },
+  "negative_selection_minus_knn:all_attacks": {
+   "diff": -0.7520377152653317,
+   "ci95": [
+    -0.759589145172602,
+    -0.7440730928076055
+   ],
+   "seeds_ahead": 0
+  },
+  "negative_selection_minus_knn:new_types": {
+   "diff": -0.70664,
+   "ci95": [
+    -0.7226940000000001,
+    -0.6904233333333334
+   ],
+   "seeds_ahead": null
+  },
+  "negative_selection_minus_knn:known_types": {
+   "diff": -0.7707805791038204,
+   "ci95": [
+    -0.7800410106792911,
+    -0.762136683915006
+   ],
+   "seeds_ahead": null
+  },
+  "negative_selection_minus_knn:normal_false_alarms": {
+   "diff": -0.06082792709298734,
+   "ci95": [
+    -0.06605988054783235,
+    -0.055564565956132225
+   ],
+   "seeds_ahead": null
+  },
+  "layered_memory_plus_innate_minus_knn:all_attacks": {
+   "diff": 0.022909685965869245,
+   "ci95": [
+    0.018163718538143848,
+    0.027468440738720484
+   ],
+   "seeds_ahead": 7
+  },
+  "layered_memory_plus_innate_minus_knn:new_types": {
+   "diff": -0.042960000000000005,
+   "ci95": [
+    -0.04728066666666667,
+    -0.03890533333333334
+   ],
+   "seeds_ahead": null
+  },
+  "layered_memory_plus_innate_minus_knn:known_types": {
+   "diff": 0.05010459099416492,
+   "ci95": [
+    0.0436518771331058,
+    0.05654684575580755
+   ],
+   "seeds_ahead": null
+  },
+  "layered_memory_plus_innate_minus_knn:normal_false_alarms": {
+   "diff": -0.003624755431984345,
+   "ci95": [
+    -0.005838997013695807,
+    -0.001472556894243639
+   ],
+   "seeds_ahead": null
+  },
+  "memory_only_minus_knn:all_attacks": {
+   "diff": 0.012358762565261435,
+   "ci95": [
+    0.005080456635237278,
+    0.019598106444323228
+   ],
+   "seeds_ahead": 7
+  },
+  "memory_only_minus_knn:new_types": {
+   "diff": 0.012106666666666667,
+   "ci95": [
+    0.006346666666666666,
+    0.01797466666666666
+   ],
+   "seeds_ahead": null
+  },
+  "memory_only_minus_knn:known_types": {
+   "diff": 0.01246284267312562,
+   "ci95": [
+    0.0032354398326544104,
+    0.021958879224925655
+   ],
+   "seeds_ahead": null
+  },
+  "memory_only_minus_knn:normal_false_alarms": {
+   "diff": -0.009545875810936051,
+   "ci95": [
+    -0.012862475543198436,
+    -0.006240345999382145
+   ],
+   "seeds_ahead": null
+  }
+ }
+}

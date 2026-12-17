@@ -1,0 +1,21 @@
+Before/after checks for my fixes. A change counts as 'toward' when the fixed answer equals the answer
+that at least 4 of the other 6 libraries agree on.
+
+== python-jsonpath 2.4.1 + fixes/python-jsonpath-strict-rfc9535-fixes.patch, 50,000 generated queries
+changed 897 | toward the others' answer 897 | away 0 | no clear majority 0
+Compliance suite 9c3681e: 747/753 before, 747/753 after (the 6 failures are the new ^/$ tests).
+python-jsonpath's own tests (with the cts and nts suites checked out): 3259 passed, 24 skipped, before and after.
+
+== jsonpath-rfc9535 (JS) 1.3.0 + both JS patches (fixes/jsonpath-rfc9535-js-slice-empty-step-space.patch and
+   fixes/jsonpath-rfc9535-js-negative-step-slice-double-normalize.patch). Tested by making the same changes in the
+   published build (dist/esm/parser/parser.js and dist/esm/core/visitors/slice-selector.js).
+50,000 generated queries, seed 1:
+changed 18 | toward the others' answer 17 | away 0 | no clear majority 1
+The one left over is an invalid query ($..*[1:-2:-1,?count(10) != $,1]: count() of a literal). The other six
+libraries refuse it; this library gives a result before and after, because it does not check function types.
+50,000 generated queries, seed 2: 14 outputs changed.
+Compliance suite 9c3681e: 701/753 before, 701/753 after (none of these slices is in the suite).
+Its own test suite was not run: rebuilding the parser needs the project's peggy dev dependency, which I did not install.
+
+== jsonpath-rfc9535 (Python) + fixes/jsonpath-rfc9535-py-empty-query-error-message.patch
+Its own tests: 2170 passed, 1 skipped, before and after. str() of the error for the empty query now works.

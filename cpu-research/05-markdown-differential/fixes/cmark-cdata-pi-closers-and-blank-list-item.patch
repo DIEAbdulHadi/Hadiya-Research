@@ -1,0 +1,90 @@
+diff --git a/src/blocks.c b/src/blocks.c
+index 21d0e23..e7b4888 100644
+--- a/src/blocks.c
++++ b/src/blocks.c
+@@ -824,6 +824,14 @@ static bool parse_node_item_prefix(cmark_parser *parser, cmark_chunk *input,
+                                    cmark_node *container) {
+   bool res = false;
+ 
++  if (parser->blank && container->first_child == NULL &&
++      !(container->flags & CMARK_NODE__ITEM_HAD_CONTENT)) {
++    // A list item can begin with at most one blank line. Its opening line
++    // was blank after the list marker, so a second blank line ends it, even
++    // one made of enough spaces to pass the indentation check below.
++    return false;
++  }
++
+   if (parser->indent >=
+       container->as.list.marker_offset + container->as.list.padding) {
+     S_advance_offset(parser, input, container->as.list.marker_offset +
+diff --git a/src/inlines.c b/src/inlines.c
+index 5d30b00..5e5b823 100644
+--- a/src/inlines.c
++++ b/src/inlines.c
+@@ -1031,6 +1031,19 @@ unsigned char *cmark_clean_title(cmark_mem *mem, cmark_chunk *title) {
+   return cmark_strbuf_detach(&buf);
+ }
+ 
++// Length from subj->pos to the end of the first `closer` found at or after
++// `from`, or 0 if there is none.
++static bufsize_t S_find_closer(subject *subj, bufsize_t from,
++                               const char *closer) {
++  bufsize_t n = (bufsize_t)strlen(closer);
++  bufsize_t i;
++  for (i = from; i + n <= subj->input.len; i++) {
++    if (memcmp(subj->input.data + i, closer, (size_t)n) == 0)
++      return i + n - subj->pos;
++  }
++  return 0;
++}
++
+ // Parse an autolink or HTML tag.
+ // Assumes the subject has a '<' character at the current position.
+ static cmark_node *handle_pointy_brace(subject *subj, int options) {
+@@ -1080,18 +1093,15 @@ static cmark_node *handle_pointy_brace(subject *subj, int options) {
+ 	  }
+ 	}
+       } else if (c == '[') {
+-        if ((subj->flags & FLAG_SKIP_HTML_CDATA) == 0) {
+-          matchlen = scan_html_cdata(&subj->input, subj->pos + 2);
+-          if (matchlen > 0) {
+-            // The regex doesn't require the final "]]>". But if we're not at
+-            // the end of input, it must come after the match. Otherwise,
+-            // disable subsequent scans to avoid quadratic behavior.
+-            matchlen += 5; // prefix "![", suffix "]]>"
+-            if (subj->pos + matchlen > subj->input.len) {
+-              subj->flags |= FLAG_SKIP_HTML_CDATA;
+-              matchlen = 0;
+-            }
+-          }
++        if ((subj->flags & FLAG_SKIP_HTML_CDATA) == 0 &&
++            scan_html_cdata(&subj->input, subj->pos + 2) > 0) {
++          // The section ends at the first "]]>" after "<![CDATA[". The regex
++          // only checks the opener: its longest match can swallow the "]"s
++          // of the closer, as in "<![CDATA[]]]>". If there is no "]]>",
++          // disable subsequent scans to avoid quadratic behavior.
++          matchlen = S_find_closer(subj, subj->pos + 8, "]]>");
++          if (matchlen == 0)
++            subj->flags |= FLAG_SKIP_HTML_CDATA;
+         }
+       } else if ((subj->flags & FLAG_SKIP_HTML_DECLARATION) == 0) {
+         matchlen = scan_html_declaration(&subj->input, subj->pos + 1);
+@@ -1105,13 +1115,12 @@ static cmark_node *handle_pointy_brace(subject *subj, int options) {
+       }
+     } else if (c == '?') {
+       if ((subj->flags & FLAG_SKIP_HTML_PI) == 0) {
+-        // Note that we allow an empty match.
+-        matchlen = scan_html_pi(&subj->input, subj->pos + 1);
+-        matchlen += 3; // prefix "?", suffix "?>"
+-        if (subj->pos + matchlen > subj->input.len) {
++        // The instruction ends at the first "?>" after "<?", so "<???>" is
++        // one (content "?"), and "<?>" is not (its "?" belongs to the
++        // opener). If there is no "?>", disable subsequent scans.
++        matchlen = S_find_closer(subj, subj->pos + 1, "?>");
++        if (matchlen == 0)
+           subj->flags |= FLAG_SKIP_HTML_PI;
+-          matchlen = 0;
+-        }
+       }
+     } else {
+       matchlen = scan_html_tag(&subj->input, subj->pos);

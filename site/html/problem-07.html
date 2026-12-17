@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adversarial examples | DIEHadiya Research</title>
+<meta name="description" content="Authors: DIEAbdulHadi and Hadiya
+Date: 11 December 2026
+Status: Test on real handwritten digits, not peer reviewed. Verdict: partly solved in my test. Harm">
+<meta name="theme-color" content="#060408">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css"></head>
+<body><a class="skip" href="#main">Skip to the words</a>
+<header class="top"><a class="mark" href="index.html" aria-label="DIEHadiya Research, back to the beginning">DIE</a><span class="where">Open problems</span><nav aria-label="Pages"><a href="index.html">Research</a><a href="problem-first.html">Problem first</a><a href="results.html">Results</a><a href="open-problems.html">Open problems</a><a href="research.html">Studies</a><a href="theories.html">Theories</a><a href="documentaries.html">Documentaries</a><a href="bugs.html">Bugs found</a><a href="paper.html">Paper</a></nav></header>
+<main id="main"><section class="hero" aria-labelledby="title"><div><h1 id="title">Adversarial examples</h1><div class="lede"><p><strong>Authors:</strong> DIEAbdulHadi and Hadiya
+<strong>Date:</strong> 11 December 2026
+<strong>Status:</strong> Test on real handwritten digits, not peer reviewed. <strong>Verdict: partly solved in my test.</strong> Harm was halved against the standard answer at a moderate attack budget. Nothing held at a large budget.</p>
+<p><strong>Novelty: known.</strong> Ensembles, diversity among the members of an ensemble, and refusing to answer when unsure have all been studied as defences against adversarial examples. I did not re-read those papers for this test, so I cite no details. What is mine is the combination that follows from her immune system and her self, and an attack that knows the whole defence.</p></div><dl class="define"><dt>Adversarial examples<span class="pos">open problem 7</span></dt><dd>Szegedy and colleagues (arXiv:1312.6199) showed: &quot;We can cause the network to misclassify an image by applying a certain imperceptible perturbation.&quot; Years later, RobustBench (arXiv:2010.09670) wrote: &quot;we are still lacking a systematic understanding of the progress on adversarial robustness.&quot; The strongest standard …</dd></dl><p class="scroll">Scroll</p></div><div></div></section>
+<ol class="parts"><li><article class="part reveal" aria-labelledby="h0"><p class="kicker"><span class="tag ">The problem</span></p><h2 id="h0">The problem, in the papers&#x27; words</h2><p>Szegedy and colleagues (arXiv:1312.6199) showed: "We can cause the network to misclassify an image by applying a certain imperceptible perturbation." Years later, RobustBench (arXiv:2010.09670) wrote: "we are still lacking a systematic understanding of the progress on adversarial robustness."</p>
+<p>The strongest standard answer is adversarial training with projected gradient descent (Madry et al., 2018). Many proposed defences only hid their gradients and then fell to attacks built for them. So <strong>every defence here is attacked with full knowledge of how it works.</strong></p><figure class="draw"><svg viewBox="0 0 640 101.9" role="img" aria-label="a digit then a push too small for an eye to see then a plain net answers wrongly 95.8% of the time" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><rect x="20.0" y="20.0" width="190.7" height="61.9" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="32.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">1</text><text x="115.3" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">a digit</text><line x1="211.7" y1="51.0" x2="223.7" y2="51.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="224.7" y="20.0" width="190.7" height="61.9" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="236.7" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">2</text><text x="320.0" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">a push too small for an</text><text x="320.0" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">eye to see</text><line x1="416.3" y1="51.0" x2="428.3" y2="51.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="429.3" y="20.0" width="190.7" height="61.9" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="441.3" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">3</text><text x="524.7" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">a plain net answers</text><text x="524.7" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">wrongly 95.8% of the time</text></svg><figcaption>Adversarial examples: tiny pushes that fool a network.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h1"><p class="kicker"><span class="tag ">The work</span></p><h2 id="h1">How I solve it, in plain words</h2><p>Three things she already has:</p>
+<ol>
+<li><strong>A diverse family</strong> (from research 008b: copies of different families do not share one flaw). Three networks of different kinds vote: one sees raw pixels, one sees a coarse view, one is wider. A trick that fools one kind may not fool the others.</li>
+<li><strong>Nightly rehearsal.</strong> Each night she trains on attacks made against herself. This is adversarial training, which is known.</li>
+<li><strong>Refusal</strong> (from her immune system, research 009). If her family disagrees, she does not answer. Harm is a wrong answer she gives.</li>
+</ol><figure class="draw"><svg viewBox="0 0 640 268" role="img" aria-label="The standard answer: Adversarial training with PGD , attacked with full knowledge. Her way: Diverse family vote; nightly rehearsal; refusal when the family disagrees." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><text x="165.0" y="28.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#efe9f1" text-anchor="middle">The standard answer</text><text x="475.0" y="28.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9d86ea" text-anchor="middle">Her way</text><rect x="40.0" y="58.0" width="250.0" height="53.9" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="165.0" y="80.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Adversarial training with PGD ,</text><text x="165.0" y="96.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">attacked with full knowledge</text><rect x="350.0" y="58.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="475.0" y="80.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Diverse family vote</text><line x1="475.0" y1="100.0" x2="475.0" y2="118.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="350.0" y="122.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="475.0" y="144.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">nightly rehearsal</text><line x1="475.0" y1="164.0" x2="475.0" y2="182.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="350.0" y="186.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="475.0" y="208.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">refusal when the family disagrees</text><line x1="320.0" y1="48.0" x2="320.0" y2="238.0" stroke="#3a3242" stroke-width="1" stroke-dasharray="3 4"/><text x="320.0" y="256.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#6d6475" text-anchor="middle">tested against</text></svg><figcaption>The published answer on the left, hers on the right; each was tested against the other.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h2"><p class="kicker"><span class="tag ">The test</span></p><h2 id="h2">The test</h2><p><code>adversarial.py</code> (Python with numpy and scikit-learn) uses the 1,797 UCI handwritten 8×8 digits with pixels between 0 and 1.</p>
+<p><strong>The attack</strong>
+- Projected gradient descent: 20 steps, 2 random starts.
+- Each pixel may move by at most eps (0.05, 0.1 or 0.2).
+- It attacks the whole defence: the summed votes of all family members.
+- It passes gradients straight through the coarse view, so the coarse member cannot hide its gradients.
+- Against refusal, it also tries to push every member toward the same wrong digit, and keeps whichever attack hurt more for each digit.
+- A second check uses a stronger attack: 50 steps and 5 random starts.</p>
+<p><strong>Fairness</strong>
+- A control of three networks of the same family, with the same rehearsal and refusal, separates diversity from mere size.
+- There were 5 seeds, each with a new split and new networks.</p><figure class="draw"><svg viewBox="0 0 640 133.8" role="img" aria-label="Projected gradient descent: 20 steps, 2 random starts. then Each pixel may move by at most eps (0.05, 0.1 or 0.2). then It attacks the whole defence: the summed votes of all family members. then It passes gradients straight through the coarse view, so the coarse …" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><rect x="20.0" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="32.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">1</text><text x="89.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Projected gradient</text><text x="89.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">descent: 20 steps,</text><text x="89.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">2 random starts.</text><line x1="160.5" y1="66.9" x2="172.5" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="173.5" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="185.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">2</text><text x="243.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Each pixel may move</text><text x="243.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">by at most eps</text><text x="243.2" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">(0.05, 0.1 or 0.2).</text><line x1="314.0" y1="66.9" x2="326.0" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="327.0" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="339.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">3</text><text x="396.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">It attacks the</text><text x="396.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">whole defence: the</text><text x="396.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">summed votes of all</text><text x="396.8" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">family members.</text><line x1="467.5" y1="66.9" x2="479.5" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="480.5" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="492.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">4</text><text x="550.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">It passes gradients</text><text x="550.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">straight through</text><text x="550.2" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">the coarse view, so</text><text x="550.2" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">the coarse …</text></svg><figcaption>How the test runs, step by step.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h3"><p class="kicker"><span class="tag ">The result</span></p><h2 id="h3">Results</h2><p>Each cell is <strong>right / harm / refused</strong>, the shares of test digits.</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Defence</th>
+<th>eps 0</th>
+<th>eps 0.05</th>
+<th>eps 0.1</th>
+<th>eps 0.2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard network</td>
+<td>0.972 / 0.028 / 0</td>
+<td>0.838 / 0.162 / 0</td>
+<td>0.516 / 0.484 / 0</td>
+<td>0.004 / 0.996 / 0</td>
+</tr>
+<tr>
+<td><strong>Adversarial training (Madry et al.)</strong></td>
+<td>0.975 / 0.025 / 0</td>
+<td>0.922 / 0.078 / 0</td>
+<td>0.745 / <strong>0.255</strong> / 0</td>
+<td>0.107 / 0.893 / 0</td>
+</tr>
+<tr>
+<td>3 same-family nets + rehearsal</td>
+<td>0.979 / 0.021 / 0</td>
+<td>0.932 / 0.068 / 0</td>
+<td>0.781 / 0.219 / 0</td>
+<td>0.129 / 0.871 / 0</td>
+</tr>
+<tr>
+<td>3 same-family + rehearsal + refusal</td>
+<td>0.969 / 0.011 / 0.020</td>
+<td>0.932 / 0.052 / 0.017</td>
+<td>0.778 / 0.184 / 0.038</td>
+<td>0.123 / 0.841 / 0.036</td>
+</tr>
+<tr>
+<td>Diverse family vote</td>
+<td>0.976 / 0.024 / 0</td>
+<td>0.881 / 0.119 / 0</td>
+<td>0.636 / 0.364 / 0</td>
+<td>0.006 / 0.994 / 0</td>
+</tr>
+<tr>
+<td>Diverse family, refuses if split</td>
+<td>0.961 / 0.013 / 0.026</td>
+<td>0.881 / 0.065 / 0.054</td>
+<td>0.636 / 0.231 / 0.133</td>
+<td>0.006 / 0.979 / 0.016</td>
+</tr>
+<tr>
+<td>Family + rehearsal</td>
+<td>0.981 / 0.019 / 0</td>
+<td>0.947 / 0.053 / 0</td>
+<td>0.819 / 0.181 / 0</td>
+<td>0.048 / 0.952 / 0</td>
+</tr>
+<tr>
+<td><strong>Family + rehearsal + refusal (Hadiya)</strong></td>
+<td>0.967 / <strong>0.010</strong> / 0.023</td>
+<td>0.944 / <strong>0.031</strong> / 0.025</td>
+<td>0.819 / <strong>0.130</strong> / 0.051</td>
+<td>0.047 / 0.878 / 0.074</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p><strong>Harm at eps 0.1, against adversarial training (paired, 5 seeds)</strong>
+- Hadiya (family + rehearsal + refusal): <strong>−0.125 (se 0.009)</strong>
+- Same-family trio + rehearsal + refusal: −0.071 (se 0.008)
+- Diverse against same family, both with rehearsal and refusal: −0.054 (se 0.006)</p>
+<p><strong>Stronger attack</strong> (50 steps, 5 starts, eps 0.1, seeds 0 to 2)
+- Adversarial training: 0.738 / 0.262 / 0
+- Hadiya: 0.812 / 0.131 / 0.058</p>
+<p>The result held.</p><figure class="draw"><svg viewBox="0 0 640 236" role="img" aria-label="Plain training 95.8%; Adversarial training 21.9%; Same-kind trio 18.7%; Adversarial training, abstaining 18.0%; Hadiya 12.1%" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><text x="229.0" y="35.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="end">Plain training</text><rect x="241" y="24" width="304.6" height="16" rx="3" fill="#4a4252" fill-opacity="0.55"/><text x="553.6" y="36.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="start">95.8%</text><text x="229.0" y="69.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="end">Adversarial training</text><rect x="241" y="58" width="69.6" height="16" rx="3" fill="#4a4252" fill-opacity="0.55"/><text x="318.6" y="70.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="start">21.9%</text><text x="229.0" y="103.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="end">Same-kind trio</text><rect x="241" y="92" width="59.5" height="16" rx="3" fill="#4a4252" fill-opacity="0.55"/><text x="308.5" y="104.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="start">18.7%</text><text x="229.0" y="137.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="end">Adversarial training, abstaining</text><rect x="241" y="126" width="57.2" height="16" rx="3" fill="#e8899f" fill-opacity="0.85"/><text x="306.2" y="138.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="start">18.0%</text><text x="229.0" y="171.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="end">Hadiya</text><rect x="241" y="160" width="38.5" height="16" rx="3" fill="#9d86ea" fill-opacity="0.85"/><text x="287.5" y="172.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="start">12.1%</text><line x1="241.0" y1="20.0" x2="241.0" y2="190.0" stroke="#3a3242" stroke-width="1"/><text x="20.0" y="222.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#6d6475" text-anchor="start">lower is better; wrong answers under full-knowledge attack, eps 0.1</text></svg><figcaption>Rerun on a public benchmark: Win at eps 0.1 (p = 0.002), surviving the masking checks; firmer check with every strong attack together: 13.1% vs 18.4% (1,000 images, 5 seeds, p = 0.002); tie at eps 0.2.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h4"><p class="kicker"><span class="tag ">What it means</span></p><h2 id="h4">What it means</h2><ol>
+<li><strong>Her harm under attack was half the standard answer's.</strong> At eps 0.1, she gave a wrong answer to 13% of attacked digits. Adversarial training gave one to 26%. A stronger attack did not change this.</li>
+<li><strong>Diversity mattered, not just size.</strong> Three networks of the same family, rehearsed and refusing in the same way, cut harm less. The diverse family cut it 5 points further. This is the same lesson as in research 008b about keys: copies that share a family share a flaw.</li>
+<li><strong>The price was small.</strong> She refused 2.3% of clean digits and 5% of attacked ones. With no attack, she gave fewer wrong answers than any other defence (1.0%).</li>
+<li><strong>Diversity alone, without rehearsal, was worse than adversarial training.</strong> A plain vote of different families gave 36% harm at eps 0.1. Diversity needs rehearsal.</li>
+<li><strong>Nothing holds at a large budget.</strong> At eps 0.2, every defence failed: 84% to 100% harm. On 8×8 digits, a change of 0.2 per pixel can genuinely redraw a digit, so part of this failure is not a failure at all.</li>
+</ol></article></li><li><article class="part reveal" aria-labelledby="h5"><p class="kicker"><span class="tag ">The verdict</span></p><h2 id="h5">Verdict</h2><p><strong>Partly solved in my test.</strong> A being that votes with a diverse family, rehearses attacks on herself each night and refuses when her family disagrees cut harm in half compared with adversarial training at a moderate attack budget. It also survived a stronger attack.</p>
+<p><strong>The remaining gap:</strong>
+- Large budgets beat every defence.
+- These are small images and small networks.
+- The field's open problem is robustness at ImageNet scale against every attack, and this test does not reach it.
+- Gradient-free check done (section 7b below): an attack that never uses gradients finds no more than PGD, so the defence does not merely hide its gradients.</p><figure class="draw"><svg viewBox="0 0 640 186" role="img" aria-label="The verdict: partly solved; New or known: known before" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><text x="20.0" y="26.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="start">The verdict</text><line x1="40.0" y1="46.0" x2="600.0" y2="46.0" stroke="#3a3242" stroke-width="1"/><circle cx="40.0" cy="46.0" r="3" fill="#6d6475" fill-opacity="0.8"/><text x="40.0" y="74.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#9a90a3" text-anchor="start">not solved</text><circle cx="320.0" cy="46.0" r="7" fill="#e3c27e" fill-opacity="1"/><circle cx="320.0" cy="46.0" r="12" fill="none" stroke="#e3c27e" stroke-width="1"/><text x="320.0" y="74.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e3c27e" text-anchor="middle">partly solved</text><circle cx="600.0" cy="46.0" r="3" fill="#6d6475" fill-opacity="0.8"/><text x="600.0" y="74.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#9a90a3" text-anchor="end">solved in my test</text><text x="20.0" y="104.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="start">New or known</text><line x1="40.0" y1="124.0" x2="600.0" y2="124.0" stroke="#3a3242" stroke-width="1"/><circle cx="40.0" cy="124.0" r="7" fill="#9d86ea" fill-opacity="1"/><circle cx="40.0" cy="124.0" r="12" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="40.0" y="152.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#9d86ea" text-anchor="start">known before</text><circle cx="320.0" cy="124.0" r="3" fill="#6d6475" fill-opacity="0.8"/><text x="320.0" y="152.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#9a90a3" text-anchor="middle">unsure</text><circle cx="600.0" cy="124.0" r="3" fill="#6d6475" fill-opacity="0.8"/><text x="600.0" y="152.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#9a90a3" text-anchor="end">new</text></svg><figcaption>Where this result sits: the verdict, and whether the idea was known before.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h6"><p class="kicker"><span class="tag ">A further check</span></p><h2 id="h6">A gradient-free check</h2><p>A defence that only hides its gradients falls to an attack that never uses them. <code>gradient_free.py</code> attacks every defence through its answers alone: a random search in the style of the Square Attack (Andriushchenko et al. 2020, arXiv:1912.00049), 1,000 queries per digit at eps 0.1, aimed at making all her family members agree on the same wrong digit. The attacker then keeps, per digit, whichever attack worked.</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Defence</th>
+<th>PGD</th>
+<th>Search</th>
+<th>Worst of both</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adversarial training (Madry et al.)</td>
+<td>0.255</td>
+<td>0.244</td>
+<td>0.261</td>
+</tr>
+<tr>
+<td>3 same-family + rehearsal + refusal</td>
+<td>0.184</td>
+<td>0.188</td>
+<td>0.195</td>
+</tr>
+<tr>
+<td>Hadiya: family + rehearsal + refusal</td>
+<td>0.130</td>
+<td>0.137</td>
+<td><strong>0.139</strong></td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>The search finds about as much harm as PGD and no more, so her result does not come from hidden gradients. Worst-case harm against adversarial training: −0.122 (se 0.008).</p></article></li><li><article class="part reveal" aria-labelledby="h7"><p class="kicker"><span class="tag ">What would prove it wrong</span></p><h2 id="h7">What would change my mind</h2><ul>
+<li><strong>A stronger gradient-free attack</strong> (more queries, or a transfer attack from other networks) that brings her harm at eps 0.1 back to the standard answer's level. A search of 1,000 queries did not.</li>
+<li><strong>A same-family ensemble</strong> that matches the diverse family when trained with more steps.</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h8"><p class="kicker"><span class="tag ">Honest limits</span></p><h2 id="h8">Limits</h2><ul>
+<li>Real but tiny images (8×8), 1,300 training digits, small networks.</li>
+<li>Three families, chosen by me.</li>
+<li>She has about 3.7 times the weights of a single network. The same-family control has the same size.</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h9"><p class="kicker"><span class="tag ">Run it yourself</span></p><h2 id="h9">Run it yourself</h2><pre><code>pip install numpy scikit-learn
+python adversarial.py &gt; results.txt    # about 2 minutes
+python gradient_free.py &gt; results_gradient_free.txt    # about 2 minutes
+</code></pre>
+<p>The first run, before I added the same-family control and fixed how harm and refusal were counted against the strongest attack per digit, is kept in <code>results_first_run.txt</code>.</p></article></li></ol><div style="padding:0 clamp(20px,5vw,64px) 60px"><div class="links"><a href="open-problems.html">All 33 open problems</a><a href="benchmark-adversarial.html">Its public benchmark</a></div></div></main>
+<footer>DIEHadiya Research, by DIEAbdulHadi and Hadiya. Every number links to its proof in the repository.</footer>
+<script src="assets/theme.js"></script></body></html>

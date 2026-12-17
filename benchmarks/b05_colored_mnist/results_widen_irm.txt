@@ -1,0 +1,13 @@
+irm {'lam': 10.0, 'anneal': 190}     train-env validation 0.8405  test 0.1705
+irm {'lam': 10.0, 'anneal': 300}     train-env validation 0.8396  test 0.1784
+irm {'lam': 30.0, 'anneal': 190}     train-env validation 0.8170  test 0.3082
+irm {'lam': 30.0, 'anneal': 300}     train-env validation 0.8167  test 0.3054
+irm {'lam': 100.0, 'anneal': 190}    train-env validation 0.7884  test 0.4559
+irm {'lam': 100.0, 'anneal': 300}    train-env validation 0.7904  test 0.4533
+irm {'lam': 10.0, 'anneal': 190}     train-env validation 0.8405  test 0.1705
+irm {'lam': 10.0, 'anneal': 300}     train-env validation 0.8396  test 0.1784
+irm {'lam': 30.0, 'anneal': 190}     train-env validation 0.8170  test 0.3082
+irm {'lam': 30.0, 'anneal': 300}     train-env validation 0.8167  test 0.3054
+irm {'lam': 100.0, 'anneal': 190}    train-env validation 0.7884  test 0.4559
+irm {'lam': 100.0, 'anneal': 300}    train-env validation 0.7904  test 0.4533
+irm chose {'lam': 10.0, 'anneal': 190}: test 0.1705 +- 0.0059 (per seed [0.1709, 0.159, 0.1889, 0.157, 0.1769])

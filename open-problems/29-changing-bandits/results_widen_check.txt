@@ -1,0 +1,4 @@
+swucb  widened, best {'W': 1000, 'c': 0.02}: abrupt 1203  rare 507  drift 704  steady 215  mean 657
+   hadiya - swucb (mean of the four worlds): -99 (se 25)
+cducb  widened, best {'w': 120, 'z': 0.35}: abrupt 1097  rare 737  drift 931  steady 483  mean 812
+   hadiya - cducb (mean of the four worlds): -254 (se 26)

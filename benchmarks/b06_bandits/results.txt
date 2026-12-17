@@ -1,0 +1,15 @@
+tuned dts {"h": 1400} mean regret 833
+tuned swucb {"W": 1000, "c": 0.03} mean regret 609
+tuned glr {"alpha": 0, "delta": 0.5, "every": 10} mean regret 464
+tuned hadiya {"h": 3000, "w": 30, "z": 0.25} mean regret 561
+tuned hadiya3 {"h": 1000000000.0, "delta": 0.01, "local": 0, "every": 10} mean regret 518
+tuned hadiya2 {"hf": 100, "hs": 1000000000.0, "he": 30, "w": 30, "z": 0.25} mean regret 678
+
+Regret over 20,000 rounds (lower is better), held-out seeds 10-39
+rule        abrupt      rare     drift    steady     mixed     mean
+dts           1358       658       855       350      1090      862
+swucb         1173       499       674       231       896      695
+glr            706       355       653       112       682      502
+hadiya         751       393       733       304       798      596
+hadiya3        778       286       728        81       870      548
+hadiya2       1293       503       818       130      1093      767

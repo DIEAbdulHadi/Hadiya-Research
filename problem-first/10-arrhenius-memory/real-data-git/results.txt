@@ -1,0 +1,32 @@
+projects: django (34236 commits, 85655 eligible, 12141 scored), flask (3823 commits, 7075 eligible, 7075 scored), go (68877 commits, 194757 eligible, 12108 scored), numpy (32257 commits, 68720 eligible, 12088 scored), rails (74351 commits, 163033 eligible, 12215 scored), react (18921 commits, 62320 eligible, 12029 scored), scikit-learn (31149 commits, 67479 eligible, 12070 scored)
+scored events 79726; mean candidates per event 42.5; chance recall@1 0.1003
+10 folder splits (tune on half the folders, test on the other half): mean over splits [min, max]
+  arrhenius_published    recall@1 0.3293 [0.3144, 0.3474]  recall@5 0.6928  mean rank 8.529  settings ['arr_c0.582_tau90']
+  arrhenius_tuned        recall@1 0.3311 [0.3153, 0.3494]  recall@5 0.6934  mean rank 8.531  settings ['arr_c0.100_tau180', 'arr_c0.200_tau180', 'arr_c0.200_tau90']
+  actr_published         recall@1 0.3331 [0.3159, 0.3492]  recall@5 0.6941  mean rank 8.472  settings ['actr_d0.5']
+  actr_tuned             recall@1 0.3438 [0.3267, 0.3604]  recall@5 0.7034  mean rank 8.189  settings ['actr_d0.7', 'actr_d0.8']
+  decayed_count_tuned    recall@1 0.3173 [0.3011, 0.3336]  recall@5 0.6804  mean rank 8.807  settings ['decayed_count_tau7']
+  newest_first           recall@1 0.3038 [0.2883, 0.3188]  recall@5 0.6702  mean rank 9.026  settings ['newest']
+  most_used              recall@1 0.2630 [0.2470, 0.2803]  recall@5 0.6201  mean rank 11.592  settings ['mostused']
+  arrhenius_tuned_minus_actr_tuned: recall@1 diff mean -0.0127 [-0.0159, -0.0108], ahead in 0/10 splits, behind in 10/10, p (folder sign-flip) range [9.999e-05, 9.999e-05], splits with p<0.05: 10; recall@5 diff -0.0100; mean-rank diff +0.342
+  arrhenius_published_minus_actr_published: recall@1 diff mean -0.0038 [-0.0071, +0.0001], ahead in 1/10 splits, behind in 9/10, p (folder sign-flip) range [0.0006999, 0.9621], splits with p<0.05: 4; recall@5 diff -0.0013; mean-rank diff +0.056
+  arrhenius_tuned_minus_newest_first: recall@1 diff mean +0.0273 [+0.0232, +0.0306], ahead in 10/10 splits, behind in 0/10, p (folder sign-flip) range [9.999e-05, 9.999e-05], splits with p<0.05: 10; recall@5 diff +0.0232; mean-rank diff -0.494
+  arrhenius_tuned_minus_decayed_count_tuned: recall@1 diff mean +0.0137 [+0.0115, +0.0157], ahead in 10/10 splits, behind in 0/10, p (folder sign-flip) range [9.999e-05, 9.999e-05], splits with p<0.05: 10; recall@5 diff +0.0130; mean-rank diff -0.276
+time split (tune on each project's earlier half of events, test on the later half):
+  arrhenius_published    recall@1 0.3063 recall@5 0.6620 mean rank 10.888 (arr_c0.582_tau90)
+  arrhenius_tuned        recall@1 0.3046 recall@5 0.6607 mean rank 10.970 (arr_c0.100_tau180)
+  actr_published         recall@1 0.3066 recall@5 0.6612 mean rank 10.730 (actr_d0.5)
+  actr_tuned             recall@1 0.3196 recall@5 0.6748 mean rank 10.313 (actr_d0.8)
+  decayed_count_tuned    recall@1 0.2926 recall@5 0.6474 mean rank 11.256 (decayed_count_tau7)
+  newest_first           recall@1 0.2772 recall@5 0.6369 mean rank 11.473 (newest)
+  most_used              recall@1 0.2460 recall@5 0.5842 mean rank 15.258 (mostused)
+  arrhenius_tuned_minus_actr_tuned: recall@1 -0.0150 95% CI -0.0187 to -0.0114, p 9.999e-05
+  arrhenius_published_minus_actr_published: recall@1 -0.0004 95% CI -0.0055 to +0.0048, p 0.8936
+each project held out (settings tuned on the other six):
+  django        arrhenius tuned 0.4081, actr tuned 0.4273, diff -0.0191 (p 9.999e-05); published vs published diff -0.0079 (p 0.07249); newest 0.3783; most used 0.3555
+  flask         arrhenius tuned 0.2978, actr tuned 0.3001, diff -0.0023 (p 0.2473); published vs published diff -0.0084 (p 0.09129); newest 0.2665; most used 0.2321
+  go            arrhenius tuned 0.2305, actr tuned 0.2381, diff -0.0075 (p 0.008199); published vs published diff -0.0015 (p 0.8164); newest 0.1998; most used 0.2038
+  numpy         arrhenius tuned 0.3089, actr tuned 0.3204, diff -0.0115 (p 0.0009999); published vs published diff -0.0024 (p 0.5377); newest 0.2835; most used 0.2131
+  rails         arrhenius tuned 0.3710, actr tuned 0.3885, diff -0.0176 (p 9.999e-05); published vs published diff +0.0018 (p 0.7681); newest 0.3476; most used 0.2865
+  react         arrhenius tuned 0.3109, actr tuned 0.3121, diff -0.0012 (p 0.5433); published vs published diff +0.0031 (p 0.3913); newest 0.2764; most used 0.2644
+  scikit-learn  arrhenius tuned 0.3562, actr tuned 0.3760, diff -0.0198 (p 0.0003); published vs published diff -0.0094 (p 0.08369); newest 0.3343; most used 0.2451

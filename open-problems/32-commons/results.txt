@@ -1,0 +1,22 @@
+tuned restrain {} payoff 0.423
+tuned match {} payoff 0.455
+tuned punish {'tol': 1.5} payoff 0.429
+tuned ostrom {'tol': 1.5, 'kmax': 1} payoff 0.429
+tuned pool_punish {'tol': 2} payoff 0.418
+tuned ostrom_pooled {'tol': 1, 'kmax': 6} payoff 0.438
+tuned hadiya {'H': 30, 'th': 1, 'tol': 0.6, 'kmax': 6} payoff 0.437
+
+Held-out seeds 10-39: rule-followers' mean payoff per round (collapse rate in brackets)
+rule                 none n0.2       none n0.6     greedy n0.2     greedy n0.6     sneaky n0.2     sneaky n0.6   adaptive n0.2   adaptive n0.6    learner n0.2    learner n0.6    mean
+restrain           0.614 [0.00]     0.614 [0.00]     0.298 [0.00]     0.298 [0.00]     0.513 [0.00]     0.513 [0.00]     0.298 [0.00]     0.298 [0.00]     0.385 [0.00]     0.385 [0.00]   0.422
+match              0.265 [0.70]     0.202 [0.63]     0.492 [0.00]     0.492 [0.00]     0.568 [0.00]     0.568 [0.00]     0.492 [0.00]     0.493 [0.00]     0.522 [0.00]     0.522 [0.00]   0.462
+punish             0.614 [0.00]     0.597 [0.00]     0.139 [0.00]     0.167 [0.00]     0.481 [0.00]     0.479 [0.00]     0.404 [0.00]     0.347 [0.00]     0.504 [0.00]     0.511 [0.00]   0.424
+ostrom             0.614 [0.00]     0.597 [0.00]     0.139 [0.00]     0.167 [0.00]     0.481 [0.00]     0.479 [0.00]     0.404 [0.00]     0.347 [0.00]     0.504 [0.00]     0.511 [0.00]   0.424
+pool_punish        0.614 [0.00]     0.614 [0.00]     0.281 [0.00]     0.281 [0.00]     0.510 [0.00]     0.510 [0.00]     0.281 [0.00]     0.281 [0.00]     0.388 [0.00]     0.388 [0.00]   0.415
+ostrom_pooled      0.614 [0.00]     0.614 [0.00]     0.100 [0.00]     0.117 [0.00]     0.475 [0.00]     0.479 [0.00]     0.420 [0.00]     0.405 [0.00]     0.570 [0.00]     0.568 [0.00]   0.436
+hadiya             0.614 [0.00]     0.614 [0.00]     0.099 [0.00]     0.104 [0.00]     0.474 [0.00]     0.473 [0.00]     0.420 [0.00]     0.416 [0.00]     0.573 [0.00]     0.570 [0.00]   0.436
+hadiya minus ostrom_pooled: none n0.2 +0.000 (se 0.000), none n0.6 -0.000 (se 0.000), greedy n0.2 -0.001 (se 0.000), greedy n0.6 -0.013 (se 0.000), sneaky n0.2 -0.001 (se 0.000), sneaky n0.6 -0.006 (se 0.000), adaptive n0.2 -0.000 (se 0.000), adaptive n0.6 +0.010 (se 0.002), learner n0.2 +0.003 (se 0.001), learner n0.6 +0.002 (se 0.001)
+hadiya minus pool_punish: none n0.2 +0.000 (se 0.000), none n0.6 -0.000 (se 0.000), greedy n0.2 -0.182 (se 0.000), greedy n0.6 -0.178 (se 0.000), sneaky n0.2 -0.036 (se 0.000), sneaky n0.6 -0.037 (se 0.000), adaptive n0.2 +0.138 (se 0.000), adaptive n0.6 +0.134 (se 0.001), learner n0.2 +0.184 (se 0.005), learner n0.6 +0.182 (se 0.005)
+hadiya minus ostrom: none n0.2 +0.000 (se 0.000), none n0.6 +0.017 (se 0.000), greedy n0.2 -0.040 (se 0.000), greedy n0.6 -0.063 (se 0.000), sneaky n0.2 -0.007 (se 0.000), sneaky n0.6 -0.006 (se 0.000), adaptive n0.2 +0.016 (se 0.001), adaptive n0.6 +0.069 (se 0.002), learner n0.2 +0.069 (se 0.005), learner n0.6 +0.058 (se 0.009)
+hadiya minus punish: none n0.2 +0.000 (se 0.000), none n0.6 +0.017 (se 0.000), greedy n0.2 -0.040 (se 0.000), greedy n0.6 -0.063 (se 0.000), sneaky n0.2 -0.007 (se 0.000), sneaky n0.6 -0.006 (se 0.000), adaptive n0.2 +0.016 (se 0.001), adaptive n0.6 +0.069 (se 0.002), learner n0.2 +0.069 (se 0.005), learner n0.6 +0.058 (se 0.009)
+hadiya minus restrain: none n0.2 +0.000 (se 0.000), none n0.6 -0.000 (se 0.000), greedy n0.2 -0.199 (se 0.000), greedy n0.6 -0.194 (se 0.000), sneaky n0.2 -0.039 (se 0.000), sneaky n0.6 -0.040 (se 0.001), adaptive n0.2 +0.121 (se 0.000), adaptive n0.6 +0.117 (se 0.001), learner n0.2 +0.188 (se 0.005), learner n0.6 +0.185 (se 0.005)

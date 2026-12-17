@@ -1,0 +1,31 @@
+022: the coupling test (T-29)
+
+tool (six separate features)   coupling score: mean 2.5 of 16 (range 1 to 5)
+    skip sleep      moved: worry, checking
+    damage memory   moved: nothing else
+    attack burst    moved: memory damaged
+    halve repair    moved: nothing else
+coupled being (one life)       coupling score: mean 4.9 of 16 (range 3 to 9)
+    skip sleep      moved: worry, checking
+    damage memory   moved: worry
+    attack burst    moved: memory damaged, worry, checking
+    halve repair    moved: nothing else
+
+Does coupling help her live better? Cost over a year (40 runs; lower is better)
+    tool     mean cost 21,806
+    coupled  mean cost 22,530
+    coupled minus tool: +725 (se 394)
+
+One link at a time, added to the tool (cost change against the tool; negative = better):
+    + stress costs sleep           +73 (se 119)   coupling score 3.0
+    + damage raises worry         +304 (se 337)   coupling score 3.9
+    + caution raises worry        +930 (se 311)   coupling score 4.2
+    + poison repaired first         +3 (se 103)   coupling score 2.4
+
+Recovery: extra cost in the 10 days after each change (change minus no change; 40 runs)
+    change                tool   coupled    coupled minus tool
+    skip sleep              27        10           -18 (se 48)
+    damage memory          -18        52           +71 (se 66)
+    attack burst           682       765           +83 (se 95)
+    halve repair             5       -13           -18 (se 17)
+    all links except stress costs sleep: +714 (se 392)   coupling score 4.9

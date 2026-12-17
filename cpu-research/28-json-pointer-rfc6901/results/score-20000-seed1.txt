@@ -1,0 +1,49 @@
+
+=== r_jsjanl.jl: {'match': 19396, 'wrong-value': 0, 'over-accept': 3, 'over-reject': 601, 'missing': 0}
+   [over-reject] ptr='' ref='/' lib='Error' doc="/"
+   [over-reject] ptr='' ref=3.5 lib='Error' doc=3.5
+   [over-reject] ptr='' ref='s' lib='Error' doc="s"
+   [over-reject] ptr='' ref='~0' lib='Error' doc="~0"
+   [over-reject] ptr='' ref='s' lib='Error' doc="s"
+   [over-reject] ptr='' ref='🙂' lib='Error' doc="🙂"
+   [over-reject] ptr='' ref=False lib='Error' doc=false
+   [over-reject] ptr='' ref=False lib='Error' doc=false
+   [over-reject] ptr='' ref='/' lib='Error' doc="/"
+   [over-reject] ptr='' ref='/' lib='Error' doc="/"
+   [over-accept] ptr='/~' ref='bad-escape' lib={'~': [1, '🙂', 3.5], ' a ': {'9': '🙂', 'c%d': 0}} doc={"αβ": [{"i\\j": null, "a/b": 3.5}, {"αβ": "🙂", "": 3.5}, [0, -5, "~0"
+   [over-accept] ptr='/~' ref='bad-escape' lib=[['/'], {}] doc={"k\"l": {"1": {"": -5, "🙂": "s"}, "🙂": [-5, true], "~1": "/"}, "e^f":
+   [over-accept] ptr='/~' ref='bad-escape' lib={'0': [True, False], 'a~b': {}, 'foo': {'i\\j': '/', 'x': 1, 'e^f': 1}} doc={"🙂": 1, "~": {"a~b": {}, "foo": {"i\\j": "/", "x": 1, "e^f": 1}, "0":
+
+=== r_jsjanl_fixed.jl: {'match': 19997, 'wrong-value': 0, 'over-accept': 3, 'over-reject': 0, 'missing': 0}
+   [over-accept] ptr='/~' ref='bad-escape' lib={'~': [1, '🙂', 3.5], ' a ': {'9': '🙂', 'c%d': 0}} doc={"αβ": [{"i\\j": null, "a/b": 3.5}, {"αβ": "🙂", "": 3.5}, [0, -5, "~0"
+   [over-accept] ptr='/~' ref='bad-escape' lib=[['/'], {}] doc={"k\"l": {"1": {"": -5, "🙂": "s"}, "🙂": [-5, true], "~1": "/"}, "e^f":
+   [over-accept] ptr='/~' ref='bad-escape' lib={'0': [True, False], 'a~b': {}, 'foo': {'i\\j': '/', 'x': 1, 'e^f': 1}} doc={"🙂": 1, "~": {"a~b": {}, "foo": {"i\\j": "/", "x": 1, "e^f": 1}, "0":
+
+=== r_rust.jl: {'match': 19997, 'wrong-value': 0, 'over-accept': 3, 'over-reject': 0, 'missing': 0}
+   [over-accept] ptr='/~' ref='bad-escape' lib={' a ': {'9': '🙂', 'c%d': 0}, '~': [1, '🙂', 3.5]} doc={"αβ": [{"i\\j": null, "a/b": 3.5}, {"αβ": "🙂", "": 3.5}, [0, -5, "~0"
+   [over-accept] ptr='/~' ref='bad-escape' lib=[['/'], {}] doc={"k\"l": {"1": {"": -5, "🙂": "s"}, "🙂": [-5, true], "~1": "/"}, "e^f":
+   [over-accept] ptr='/~' ref='bad-escape' lib={'0': [True, False], 'a~b': {}, 'foo': {'e^f': 1, 'i\\j': '/', 'x': 1}} doc={"🙂": 1, "~": {"a~b": {}, "foo": {"i\\j": "/", "x": 1, "e^f": 1}, "0":
+
+=== r_py.jl: {'match': 20000, 'wrong-value': 0, 'over-accept': 0, 'over-reject': 0, 'missing': 0}
+
+=== r_jsmanuel.jl: {'match': 19997, 'wrong-value': 0, 'over-accept': 3, 'over-reject': 0, 'missing': 0}
+   [over-accept] ptr='/~' ref='bad-escape' lib={'~': [1, '🙂', 3.5], ' a ': {'9': '🙂', 'c%d': 0}} doc={"αβ": [{"i\\j": null, "a/b": 3.5}, {"αβ": "🙂", "": 3.5}, [0, -5, "~0"
+   [over-accept] ptr='/~' ref='bad-escape' lib=[['/'], {}] doc={"k\"l": {"1": {"": -5, "🙂": "s"}, "🙂": [-5, true], "~1": "/"}, "e^f":
+   [over-accept] ptr='/~' ref='bad-escape' lib={'0': [True, False], 'a~b': {}, 'foo': {'i\\j': '/', 'x': 1, 'e^f': 1}} doc={"🙂": 1, "~": {"a~b": {}, "foo": {"i\\j": "/", "x": 1, "e^f": 1}, "0":
+
+=== r_go.jl: {'match': 19997, 'wrong-value': 0, 'over-accept': 3, 'over-reject': 0, 'missing': 0}
+   [over-accept] ptr='/~' ref='bad-escape' lib={' a ': {'9': '🙂', 'c%d': 0}, '~': [1, '🙂', 3.5]} doc={"αβ": [{"i\\j": null, "a/b": 3.5}, {"αβ": "🙂", "": 3.5}, [0, -5, "~0"
+   [over-accept] ptr='/~' ref='bad-escape' lib=[['/'], {}] doc={"k\"l": {"1": {"": -5, "🙂": "s"}, "🙂": [-5, true], "~1": "/"}, "e^f":
+   [over-accept] ptr='/~' ref='bad-escape' lib={'0': [True, False], 'a~b': {}, 'foo': {'e^f': 1, 'i\\j': '/', 'x': 1}} doc={"🙂": 1, "~": {"a~b": {}, "foo": {"i\\j": "/", "x": 1, "e^f": 1}, "0":
+
+=== r_rb.jl: {'match': 19960, 'wrong-value': 0, 'over-accept': 40, 'over-reject': 0, 'missing': 0}
+   [over-accept] ptr='/🙂' ref='descend-scalar' lib='🙂' doc="🙂"
+   [over-accept] ptr='/🙂' ref='descend-scalar' lib='🙂' doc="🙂"
+   [over-accept] ptr='/~' ref='bad-escape' lib='~' doc="~0"
+   [over-accept] ptr='/' ref='descend-scalar' lib='' doc=""
+   [over-accept] ptr='/~' ref='bad-escape' lib={'~': [1, '🙂', 3.5], ' a ': {'9': '🙂', 'c%d': 0}} doc={"αβ": [{"i\\j": null, "a/b": 3.5}, {"αβ": "🙂", "": 3.5}, [0, -5, "~0"
+   [over-accept] ptr='//' ref='descend-scalar' lib='' doc="/"
+   [over-accept] ptr='/' ref='descend-scalar' lib='' doc="s"
+   [over-accept] ptr='/~00' ref='descend-scalar' lib='~0' doc="~0"
+   [over-accept] ptr='/' ref='descend-scalar' lib='' doc="🙂"
+   [over-accept] ptr='/0' ref='descend-scalar' lib='0' doc="~0"

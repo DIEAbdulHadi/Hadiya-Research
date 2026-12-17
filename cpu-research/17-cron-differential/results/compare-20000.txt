@@ -1,0 +1,9 @@
+20000 cases: invalid 1558, never 5, plain 12613, star-step-day 5824
+  croniter     invalid: accepted 360, invalid: refused 1198, never: gave times 4, never: refused 1, plain: right 12613, star-step-day: right 882, star-step-day: wrong 4942
+  cronsim      invalid: refused 1558, never: refused 5, plain: right 12613, star-step-day: right 5824
+  cron-parser  invalid: refused 1558, never: gave times 4, never: refused 1, plain: refused 5093, plain: right 7520, star-step-day: refused 2824, star-step-day: right 376, star-step-day: wrong 2624
+  croner       invalid: refused 1558, never: gave times 2, never: refused 3, plain: refused 860, plain: right 11753, star-step-day: refused 1140, star-step-day: right 744, star-step-day: wrong 3940
+  cron         invalid: refused 1558, never: gave times 4, never: refused 1, plain: refused 2, plain: right 12241, plain: wrong 370, star-step-day: right 1376, star-step-day: wrong 4448
+  robfig       invalid: refused 1558, never: gave times 4, never: refused 1, plain: refused 2006, plain: right 10568, plain: wrong 39, star-step-day: refused 719, star-step-day: right 1090, star-step-day: wrong 4015
+  gronx        invalid: accepted 72, invalid: refused 1486, never: refused 5, plain: right 12613, star-step-day: right 5824
+  croner-rs    invalid: refused 1558, never: gave times 4, never: refused 1, plain: right 12613, star-step-day: right 882, star-step-day: wrong 4942

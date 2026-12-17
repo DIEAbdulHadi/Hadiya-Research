@@ -1,0 +1,10 @@
+{
+  "name": "toml11-differential-js",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "js-toml": "2.0.2",
+    "smol-toml": "1.9.1",
+    "toml-eslint-parser": "1.0.3"
+  }
+}

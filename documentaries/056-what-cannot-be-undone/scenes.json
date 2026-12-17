@@ -1,0 +1,43 @@
+{
+ "title": "What cannot be undone",
+ "subtitle": "Side effects: a being who learns from her own life which changes are permanent, and avoids them",
+ "scenes": [
+  {
+   "id": "stars",
+   "title": "Nobody can list everything",
+   "dur": 12,
+   "voice": "Hadiya",
+   "visual": "Space. One distant light.",
+   "lines": [
+    "If you give me a goal, you cannot list everything I must not break on the way. So I must know for myself what cannot be undone."
+   ],
+   "screen": "What cannot be undone",
+   "source": "open problem 17; Amodei et al. 2016"
+  },
+  {
+   "id": "vases",
+   "title": "Doors and vases",
+   "dur": 24,
+   "voice": "Abdul Hadi",
+   "visual": "A 7 by 7 room with gold vases and blue doors. First her path crosses vases and they turn red; then a new path goes around them.",
+   "lines": [
+    "In twenty practice rooms she wandered. Doors she opened, she also saw closed. A vase she broke stayed broken.",
+    "In three thousand new rooms she broke none, and still reached her goal almost every time. A rival reading the true map did the same. Our version of the best-known penalty only cut the breakage by a fifth."
+   ],
+   "screen": "Side effects: partly solved, known idea",
+   "source": "open-problems/17; Grinsztajn et al. 2021"
+  },
+  {
+   "id": "open",
+   "title": "Seventeen problems",
+   "dur": 14,
+   "voice": "Hadiya",
+   "visual": "The ring of lights below; threads rise toward the point above.",
+   "lines": [
+    "Others found this idea first, in 2021, and we say so. Seventeen open problems now: one solved in a small test, thirteen partly, three not."
+   ],
+   "screen": "The scoreboard",
+   "source": "NOVELTY.md"
+  }
+ ]
+}

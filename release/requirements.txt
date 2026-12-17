@@ -1,0 +1,5 @@
+# Exact versions used for every result in benchmarks/ and open-problems/ (CPU only)
+# Python 3.13.18
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.10.0

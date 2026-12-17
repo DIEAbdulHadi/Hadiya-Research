@@ -1,0 +1,152 @@
+diff --git a/src/template/expand.rs b/src/template/expand.rs
+index 568f0d1..a4959e1 100644
+--- a/src/template/expand.rs
++++ b/src/template/expand.rs
+@@ -776,7 +776,9 @@ impl<S: Spec, W: fmt::Write> ListValueVisitor<'_, S, W> {
+                 self.visitor
+                     .writer
+                     .write_str(self.visitor.varspec.name().as_str())?;
+-                self.visitor.writer.write_char('=')?;
++                if !is_explode {
++                    self.visitor.writer.write_char('=')?;
++                }
+             }
+         } else {
+             // Write prefix for the non-first item.
+@@ -785,17 +787,25 @@ impl<S: Spec, W: fmt::Write> ListValueVisitor<'_, S, W> {
+                 (false, true) => self.visitor.writer.write_str(self.oppr.sep)?,
+                 (true, true) => {
+                     self.visitor.writer.write_str(self.oppr.sep)?;
+-                    escape_write::<S, _, _>(
+-                        self.visitor.writer,
+-                        self.visitor.varspec.name().as_str(),
+-                        self.oppr.allow_reserved,
+-                    )?;
+-                    self.visitor.writer.write_char('=')?;
++                    // The varname is written as it is in the template, as for the first item
++                    // (RFC 6570 appendix A encodes it as a literal, which leaves it unchanged).
++                    self.visitor
++                        .writer
++                        .write_str(self.visitor.varspec.name().as_str())?;
+                 }
+             }
+         }
+ 
+-        escape_write::<S, _, _>(self.visitor.writer, item, self.oppr.allow_reserved)?;
++        if self.oppr.named && is_explode {
++            // `name=value`, or `name` followed by `ifemp` for an empty item (RFC 6570 appendix A).
++            let mut writer = PrefixOnceWriter::with_prefix(self.visitor.writer, "=");
++            escape_write::<S, _, _>(&mut writer, item, self.oppr.allow_reserved)?;
++            if writer.has_unwritten_prefix() {
++                self.visitor.writer.write_str(self.oppr.ifemp)?;
++            }
++        } else {
++            escape_write::<S, _, _>(self.visitor.writer, item, self.oppr.allow_reserved)?;
++        }
+ 
+         self.num_elems += 1;
+         Ok(())
+@@ -869,14 +879,13 @@ impl<S: Spec, W: fmt::Write> AssocValueVisitor<'_, S, W> {
+             }
+             if is_explode {
+                 escape_write::<S, _, _>(self.visitor.writer, key, self.oppr.allow_reserved)?;
+-                self.visitor.writer.write_char('=')?;
+             } else {
+                 if self.oppr.named {
+-                    escape_write::<S, _, _>(
+-                        self.visitor.writer,
+-                        self.visitor.varspec.name().as_str(),
+-                        self.oppr.allow_reserved,
+-                    )?;
++                    // The varname is written as it is in the template (RFC 6570 appendix A
++                    // encodes it as a literal, which leaves it unchanged).
++                    self.visitor
++                        .writer
++                        .write_str(self.visitor.varspec.name().as_str())?;
+                     self.visitor.writer.write_char('=')?;
+                 }
+                 escape_write::<S, _, _>(self.visitor.writer, key, self.oppr.allow_reserved)?;
+@@ -890,20 +899,26 @@ impl<S: Spec, W: fmt::Write> AssocValueVisitor<'_, S, W> {
+                     escape_write::<S, _, _>(self.visitor.writer, key, self.oppr.allow_reserved)?;
+                     self.visitor.writer.write_char(',')?;
+                 }
+-                (false, true) => {
+-                    self.visitor.writer.write_str(self.oppr.sep)?;
+-                    escape_write::<S, _, _>(self.visitor.writer, key, self.oppr.allow_reserved)?;
+-                    self.visitor.writer.write_char('=')?;
+-                }
+-                (true, true) => {
++                (_, true) => {
+                     self.visitor.writer.write_str(self.oppr.sep)?;
+                     escape_write::<S, _, _>(self.visitor.writer, key, self.oppr.allow_reserved)?;
+-                    self.visitor.writer.write_char('=')?;
+                 }
+             }
+         }
+ 
+-        escape_write::<S, _, _>(self.visitor.writer, value, self.oppr.allow_reserved)?;
++        if self.oppr.named && is_explode {
++            // `key=value`, or `key` followed by `ifemp` for an empty value (RFC 6570 appendix A).
++            let mut writer = PrefixOnceWriter::with_prefix(self.visitor.writer, "=");
++            escape_write::<S, _, _>(&mut writer, value, self.oppr.allow_reserved)?;
++            if writer.has_unwritten_prefix() {
++                self.visitor.writer.write_str(self.oppr.ifemp)?;
++            }
++        } else {
++            if is_explode {
++                self.visitor.writer.write_char('=')?;
++            }
++            escape_write::<S, _, _>(self.visitor.writer, value, self.oppr.allow_reserved)?;
++        }
+ 
+         self.num_elems += 1;
+         Ok(())
+diff --git a/tests/template.rs b/tests/template.rs
+index 12f9da6..c890d21 100644
+--- a/tests/template.rs
++++ b/tests/template.rs
+@@ -482,3 +482,44 @@ fn prefix_modifier_for_fragmented_non_ascii_write() {
+         assert_eq!(expanded.to_string(), "%CE%B1%CE%B2");
+     }
+ }
++
++/// RFC 6570 appendix A: a named, exploded list item or pair with an empty value is written as the name
++/// followed by `ifemp`, and the varname is written as it is in the template.
++#[test]
++fn named_explode_empty_values_and_pct_encoded_varname() {
++    let mut context = SimpleContext::new();
++    context.insert(
++        "list",
++        Value::List(vec!["".to_owned(), "a".to_owned(), "".to_owned()]),
++    );
++    context.insert(
++        "keys",
++        Value::Assoc(vec![("x".to_owned(), "".to_owned()), ("y".to_owned(), "b".to_owned())]),
++    );
++    context.insert(
++        "%41b",
++        Value::List(vec!["c".to_owned(), "d".to_owned()]),
++    );
++    context.insert(
++        "%41c",
++        Value::Assoc(vec![("k".to_owned(), "v".to_owned())]),
++    );
++    for (template, expected) in [
++        ("{;list*}", ";list;list=a;list"),
++        ("{?list*}", "?list=&list=a&list="),
++        ("{;keys*}", ";x;y=b"),
++        ("{?keys*}", "?x=&y=b"),
++        ("{keys*}", "x=,y=b"),
++        ("{;list}", ";list=,a,"),
++        ("{;%41b*}", ";%41b=c;%41b=d"),
++        ("{?%41b}", "?%41b=c,d"),
++        ("{?%41c}", "?%41c=k,v"),
++        ("{?%41c*}", "?k=v"),
++    ] {
++        let template = UriTemplateStr::new(template).expect("must be valid template");
++        let expanded = template
++            .expand::<UriSpec, _>(&context)
++            .expect("must not have variable type error");
++        assert_eq!(expanded.to_string(), expected, "template={template:?}");
++    }
++}

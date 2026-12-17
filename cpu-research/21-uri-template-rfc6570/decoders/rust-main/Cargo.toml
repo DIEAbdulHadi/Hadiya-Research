@@ -1,0 +1,8 @@
+[package]
+name = "utdec"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+iri-string = { path = "../src/iri-string" }
+serde_json = { version = "1", features = ["preserve_order"] }

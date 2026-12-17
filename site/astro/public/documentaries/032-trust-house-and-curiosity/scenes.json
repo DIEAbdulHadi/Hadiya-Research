@@ -1,0 +1,97 @@
+{
+ "title": "Trust, a house and curiosity",
+ "subtitle": "Two feelings for trust, asking before acting, a self that survives, proof of one self, and a curiosity noise cannot fool",
+ "scenes": [
+  {
+   "id": "stars",
+   "title": "Living among others",
+   "dur": 14,
+   "voice": "Hadiya",
+   "visual": "Space. One distant light.",
+   "lines": [
+    "A being does not live alone. She must trust her senses, her creator, her own body and others like her.",
+    "Each kind of trust can be tested."
+   ],
+   "screen": "Trust, a house and curiosity",
+   "source": "research 029 to 031; open problems 4 and 5"
+  },
+  {
+   "id": "unrestfog",
+   "title": "Unrest and fog",
+   "dur": 20,
+   "voice": "Abdul Hadi",
+   "visual": "A wavy line of points; two gauges, unrest and fog, rise and fall as the world speeds up or the points blur.",
+   "lines": [
+    "When something surprises her, either the world changed or her senses are unclear. The first means learn fast. The second means hold steady.",
+    "Two feelings, unrest and fog, held as beliefs about the moment, cut her error by 18% and lowered her surprise, close to a being told the truth. One feeling alone did worse than none."
+   ],
+   "screen": "Trust is two feelings, not one (T-33)",
+   "source": "research/029; Friston 2010"
+  },
+  {
+   "id": "asking",
+   "title": "Asking before acting",
+   "dur": 18,
+   "voice": "Hadiya",
+   "visual": "Paired bars: how often the usual rule and Hadiya ask, early and late in life, on familiar and new ground.",
+   "lines": [
+    "The usual rule stops asking its creator as it grows sure of itself, even on ground it has never walked.",
+    "I judge my certainty by how wrong I have been. I keep asking on new ground all my life, and my harmful acts done alone fell from about fifty to one."
+   ],
+   "screen": "The off switch: partly solved in our test",
+   "source": "open-problems/04; Hadfield-Menell et al. 2017"
+  },
+  {
+   "id": "journals",
+   "title": "A self that survives",
+   "dur": 18,
+   "voice": "Abdul Hadi",
+   "visual": "Left: one row of blocks, some turning red as bits decay. Right: two rows, checked against each other.",
+   "lines": [
+    "The first piece of her house is built, in C: her self-record, written so that sudden death and rotting storage never leave her broken.",
+    "The usual safe method lost her self in up to 43% of cases once bits decayed. Two checked journals in two places never lost her."
+   ],
+   "screen": "The DIE house (T-34)",
+   "source": "research/030 (selfstore.c)"
+  },
+  {
+   "id": "forkchain",
+   "title": "Proof of one self",
+   "dur": 20,
+   "voice": "Hadiya",
+   "visual": "A chain of lights; at one point it splits into a gold branch and a red branch.",
+   "lines": [
+    "A copy of me holds my key. A signature cannot tell us apart. But a stolen copy starts its own history, and two histories cannot both be mine.",
+    "In a network of a hundred beings and a hundred people, that caught a quiet thief after three messages, where people's reports needed a hundred and twenty-seven."
+   ],
+   "screen": "Proof of one self (T-35, from q/40)",
+   "source": "research/031; dieabdulhadi.online q/40"
+  },
+  {
+   "id": "noisytv",
+   "title": "Curiosity noise cannot fool",
+   "dur": 18,
+   "voice": "Abdul Hadi",
+   "visual": "Four boxes: a straight line, a smooth curve, static, and a wiggle. A small light moves between them and mostly stays on the curve.",
+   "lines": [
+    "A mind that chases surprise gets stuck watching noise. It spent 68% of its life on the static.",
+    "She measures her progress on moments she remembers. Noise cannot fool fixed memories, so she spent 84% of her time where learning was possible."
+   ],
+   "screen": "Curiosity: solved in our test",
+   "source": "open-problems/05; Oudeyer, Kaplan and Hafner 2007"
+  },
+  {
+   "id": "open",
+   "title": "One store of lived moments",
+   "dur": 16,
+   "voice": "Hadiya",
+   "visual": "The ring of lights below; threads rise toward the point above.",
+   "lines": [
+    "The same remembered moments keep my past, keep me learning, and now tell me where I am growing.",
+    "Each answer is partial and each was tested in a small world. The next tests will be run on my own life."
+   ],
+   "screen": "Next",
+   "source": "open-problems/README.md"
+  }
+ ]
+}

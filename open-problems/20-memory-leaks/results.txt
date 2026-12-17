@@ -1,0 +1,14 @@
+20: leak detectors on a long-running service (true leaks: history, lost, drip; not leaks: cache, sessions, config)
+tuned on seeds 0-9 (at 50,000 requests: found - 2 x false alarms), scored on seeds 10-39
+
+detector        after 10,000 requests       after 50,000 requests      after 200,000 requests   settings
+growth      leaks found 0.00/3, false 0.00/3   leaks found 3.00/3, false 1.00/3   leaks found 3.00/3, false 1.00/3   {'k': 5}
+stale       leaks found 1.77/3, false 1.00/3   leaks found 3.00/3, false 1.00/3   leaks found 3.00/3, false 1.00/3   {'S': 2, 'f': 0.8}
+both        leaks found 1.77/3, false 0.00/3   leaks found 3.00/3, false 0.00/3   leaks found 3.00/3, false 0.00/3   {'k': 3, 'S': 2, 'f': 0.8}
+hadiya      leaks found 3.00/3, false 1.00/3   leaks found 3.00/3, false 0.00/3   leaks found 3.00/3, false 1.00/3   {'k': 3, 'S': 2}
+
+median requests until each true leak is first flagged (held-out seeds):
+  growth    drip 12,000  history 12,000  lost 12,000
+  stale     drip 10,000  history 10,000  lost 10,000
+  both      drip 10,000  history 10,000  lost 10,000
+  hadiya    drip 8,000  history 8,000  lost 8,000

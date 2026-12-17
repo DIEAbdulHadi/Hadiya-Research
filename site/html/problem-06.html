@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibration when the world shifts | DIEHadiya Research</title>
+<meta name="description" content="Authors: DIEAbdulHadi and Hadiya
+Date: 11 December 2026
+Status: Test on real handwritten digits, not peer reviewed. Verdict: not solved; mixed result.
+Nove">
+<meta name="theme-color" content="#060408">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css"></head>
+<body><a class="skip" href="#main">Skip to the words</a>
+<header class="top"><a class="mark" href="index.html" aria-label="DIEHadiya Research, back to the beginning">DIE</a><span class="where">Open problems</span><nav aria-label="Pages"><a href="index.html">Research</a><a href="problem-first.html">Problem first</a><a href="results.html">Results</a><a href="open-problems.html">Open problems</a><a href="research.html">Studies</a><a href="theories.html">Theories</a><a href="documentaries.html">Documentaries</a><a href="bugs.html">Bugs found</a><a href="paper.html">Paper</a></nav></header>
+<main id="main"><section class="hero" aria-labelledby="title"><div><h1 id="title">Calibration when the world shifts</h1><div class="lede"><p><strong>Authors:</strong> DIEAbdulHadi and Hadiya
+<strong>Date:</strong> 11 December 2026
+<strong>Status:</strong> Test on real handwritten digits, not peer reviewed. <strong>Verdict: not solved; mixed result.</strong></p>
+<p><strong>Novelty: known.</strong> Turning a running record of past accuracy into a stated confidence is a form of histogram binning, done online, and adapting calibration from feedback is known. My variant adds bands of how odd the input looks. Nothing here is a world first.</p></div><dl class="define"><dt>Calibration when the world shifts<span class="pos">open problem 6</span></dt><dd>Guo, Pleiss, Sun and Weinberger (ICML 2017, arXiv:1706.04599): &quot;modern neural networks, unlike those from a decade ago, are poorly calibrated.&quot; Their fix, temperature scaling, is fitted once on clean data. Calibration means that a guess made with 80% confidence is right 80% of the time. A living being&#x27;s world does not …</dd></dl><p class="scroll">Scroll</p></div><div></div></section>
+<ol class="parts"><li><article class="part reveal" aria-labelledby="h0"><p class="kicker"><span class="tag ">The problem</span></p><h2 id="h0">The problem, in the paper&#x27;s words</h2><p>Guo, Pleiss, Sun and Weinberger (ICML 2017, arXiv:1706.04599): "modern neural networks, unlike those from a decade ago, are poorly calibrated." Their fix, temperature scaling, is fitted once on clean data. Calibration means that a guess made with 80% confidence is right 80% of the time.</p>
+<p>A living being's world does not stay clean. She needs to stay honest about how sure she is while the world changes under her.</p><figure class="draw"><svg viewBox="0 0 640 230" role="img" aria-label="Two hills: where she learned how sure to be and where she is asked now, moved apart. confidence tuned on the left is wrong on the right" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><line x1="40.0" y1="180.0" x2="600.0" y2="180.0" stroke="#3a3242" stroke-width="1"/><polyline points="40.0,179.8 44.6,179.8 49.2,179.7 53.8,179.6 58.4,179.5 63.0,179.4 67.6,179.2 72.2,179.0 76.8,178.7 81.4,178.3 86.0,177.9 90.6,177.4 95.2,176.8 99.8,176.1 104.4,175.3 109.0,174.3 113.6,173.1 118.2,171.8 122.8,170.2 127.4,168.4 132.0,166.3 136.6,164.0 141.2,161.3 145.8,158.4 150.4,155.1 155.0,151.5 159.6,147.6 164.2,143.3 168.8,138.7 173.4,133.9 178.0,128.7 182.6,123.3 187.2,117.6 191.8,111.8 196.4,105.9 201.0,100.0 205.6,94.0 210.2,88.1 214.8,82.4 219.4,77.0 224.0,71.8 228.6,67.1 233.2,62.8 237.8,59.0 242.4,55.8 247.0,53.3 251.6,51.5 256.2,50.4 260.8,50.0 265.4,50.4 270.0,51.5 274.6,53.3 279.2,55.8 283.8,59.0 288.4,62.8 293.0,67.1 297.6,71.8 302.2,77.0 306.8,82.4 311.4,88.1 316.0,94.0 320.6,100.0 325.2,105.9 329.8,111.8 334.4,117.6 339.0,123.3 343.6,128.7 348.2,133.9 352.8,138.7 357.4,143.3 362.0,147.6 366.6,151.5 371.2,155.1 375.8,158.4 380.4,161.3 385.0,164.0 389.6,166.3 394.2,168.4 398.8,170.2 403.4,171.8 408.0,173.1 412.6,174.3 417.2,175.3 421.8,176.1 426.4,176.8 431.0,177.4 435.6,177.9 440.2,178.3 444.8,178.7 449.4,179.0 454.0,179.2 458.6,179.4 463.2,179.5 467.8,179.6 472.4,179.7 477.0,179.8 481.6,179.8 486.2,179.9 490.8,179.9 495.4,179.9 500.0,179.9 504.6,180.0 509.2,180.0 513.8,180.0 518.4,180.0 523.0,180.0 527.6,180.0 532.2,180.0 536.8,180.0 541.4,180.0 546.0,180.0 550.6,180.0 555.2,180.0 559.8,180.0 564.4,180.0 569.0,180.0 573.6,180.0 578.2,180.0 582.8,180.0 587.4,180.0 592.0,180.0" fill="none" stroke="#9d86ea" stroke-width="1.4"/><polyline points="40.0,180.0 44.6,180.0 49.2,180.0 53.8,180.0 58.4,180.0 63.0,180.0 67.6,180.0 72.2,180.0 76.8,180.0 81.4,180.0 86.0,180.0 90.6,180.0 95.2,180.0 99.8,179.9 104.4,179.9 109.0,179.9 113.6,179.9 118.2,179.9 122.8,179.8 127.4,179.8 132.0,179.7 136.6,179.6 141.2,179.5 145.8,179.4 150.4,179.3 155.0,179.1 159.6,178.9 164.2,178.7 168.8,178.4 173.4,178.1 178.0,177.7 182.6,177.3 187.2,176.8 191.8,176.2 196.4,175.5 201.0,174.6 205.6,173.7 210.2,172.7 214.8,171.5 219.4,170.1 224.0,168.6 228.6,166.9 233.2,165.0 237.8,162.9 242.4,160.5 247.0,158.0 251.6,155.2 256.2,152.2 260.8,149.0 265.4,145.5 270.0,141.7 274.6,137.8 279.2,133.6 283.8,129.3 288.4,124.7 293.0,120.0 297.6,115.2 302.2,110.2 306.8,105.2 311.4,100.1 316.0,95.1 320.6,90.1 325.2,85.2 329.8,80.5 334.4,75.9 339.0,71.6 343.6,67.5 348.2,63.8 352.8,60.5 357.4,57.6 362.0,55.1 366.6,53.1 371.2,51.5 375.8,50.5 380.4,50.0 385.0,50.1 389.6,50.7 394.2,51.8 398.8,53.4 403.4,55.5 408.0,58.1 412.6,61.1 417.2,64.5 421.8,68.3 426.4,72.4 431.0,76.8 435.6,81.4 440.2,86.2 444.8,91.1 449.4,96.1 454.0,101.2 458.6,106.2 463.2,111.2 467.8,116.1 472.4,121.0 477.0,125.6 481.6,130.2 486.2,134.5 490.8,138.6 495.4,142.5 500.0,146.2 504.6,149.6 509.2,152.8 513.8,155.8 518.4,158.5 523.0,161.0 527.6,163.3 532.2,165.4 536.8,167.2 541.4,168.9 546.0,170.4 550.6,171.7 555.2,172.9 559.8,173.9 564.4,174.8 569.0,175.6 573.6,176.3 578.2,176.9 582.8,177.4 587.4,177.8 592.0,178.2" fill="none" stroke="#e8899f" stroke-width="1.4" stroke-dasharray="4 3"/><text x="220.0" y="40.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">where she learned how sure to be</text><text x="450.0" y="40.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#e8899f" text-anchor="middle">where she is asked now</text><text x="320.0" y="212.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#6d6475" text-anchor="middle">confidence tuned on the left is wrong on the right</text></svg><figcaption>When the world shifts, a confidence learned in one place stops being true.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h1"><p class="kicker"><span class="tag ">The work</span></p><h2 id="h1">How I try to solve it, in plain words</h2><p><strong>She says how sure she is from her memory of how often she was right in moments like this one.</strong> "Moments like this" means two things: how odd the input looks to her, and how sure her network is. This is her remembered fallibility from open problem 4, made precise. She learns each outcome afterwards and updates the record.</p><figure class="draw"><svg viewBox="0 0 640 204" role="img" aria-label="The standard answer: Temperature scaling; online temperature. Her way: Remembered accuracy by kind of moment." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><text x="165.0" y="28.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#efe9f1" text-anchor="middle">The standard answer</text><text x="475.0" y="28.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9d86ea" text-anchor="middle">Her way</text><rect x="40.0" y="58.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="165.0" y="80.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Temperature scaling</text><line x1="165.0" y1="100.0" x2="165.0" y2="118.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="40.0" y="122.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="165.0" y="144.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">online temperature</text><rect x="350.0" y="58.0" width="250.0" height="53.9" rx="8" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="475.0" y="80.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">Remembered accuracy by kind of</text><text x="475.0" y="96.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">moment</text><line x1="320.0" y1="48.0" x2="320.0" y2="174.0" stroke="#3a3242" stroke-width="1" stroke-dasharray="3 4"/><text x="320.0" y="192.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#6d6475" text-anchor="middle">tested against</text></svg><figcaption>The published answer on the left, hers on the right; each was tested against the other.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h2"><p class="kicker"><span class="tag ">The test</span></p><h2 id="h2">The test</h2><p><code>calibration.py</code> (Python with numpy and scikit-learn) uses the 1,797 real handwritten 8×8 UCI digits that come with scikit-learn. Larger image sets could not be downloaded here.</p>
+<ul>
+<li><strong>The network.</strong> A small network is trained on clean digits.</li>
+<li><strong>The stream.</strong> She then makes 6,000 guesses on held-out digits, in six spells of 1,000:
+  1. clean
+  2. noisy
+  3. shifted one pixel
+  4. blurred
+  5. noisy with faded contrast
+  6. clean again</li>
+</ul>
+<p>After each guess she learns the true label.
+- <strong>Workers.</strong>
+  - The raw network.
+  - Temperature scaling (Guo et al.).
+  - Online temperature scaling, refitted every 50 guesses on recent outcomes with a tuned window. This is the standard answer, made to adapt.
+  - Hadiya's rule without the oddness bands. This is an ablation: online histogram binning by confidence alone.
+  - Hadiya's rule: 4 oddness bands × 5 confidence bands, each a running average with a tuned half-life.
+- <strong>Tuning and scoring.</strong> Settings were tuned on seeds 0 to 2. I scored seeds 3 to 22.
+- <strong>Measures.</strong>
+  - Expected calibration error (ECE, 15 bins).
+  - Negative log-likelihood (NLL).
+  - Brier score.</p>
+<p>Lower is better for all three.</p>
+<p><strong>Hand check.</strong> For seed 3, accuracy by spell is: clean 0.97, noisy 0.81, shifted 0.40, blurred 0.78, faded 0.63, clean again 0.97. The shift is the hardest change for this network.</p>
+<p>The first run, before I tuned the online rival's window and added the ablation, is kept in <code>results_first_run.txt</code>.</p><figure class="draw"><svg viewBox="0 0 640 133.8" role="img" aria-label="The network. A small network is trained on clean digits. then The stream. She then makes 6,000 guesses on held-out digits, in six … then clean then noisy" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><rect x="20.0" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="32.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">1</text><text x="89.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">The network. A</text><text x="89.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">small network is</text><text x="89.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">trained on clean</text><text x="89.8" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">digits.</text><line x1="160.5" y1="66.9" x2="172.5" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="173.5" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="185.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">2</text><text x="243.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">The stream. She</text><text x="243.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">then makes 6,000</text><text x="243.2" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">guesses on held-out</text><text x="243.2" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">digits, in six …</text><line x1="314.0" y1="66.9" x2="326.0" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="327.0" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="339.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">3</text><text x="396.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">clean</text><line x1="467.5" y1="66.9" x2="479.5" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="480.5" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="492.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">4</text><text x="550.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">noisy</text></svg><figcaption>How the test runs, step by step.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h3"><p class="kicker"><span class="tag ">The result</span></p><h2 id="h3">Results</h2><p><strong>Whole stream (seeds 3 to 22)</strong></p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Worker</th>
+<th>ECE</th>
+<th>NLL</th>
+<th>Brier</th>
+<th>ECE against online temperature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw network</td>
+<td>0.0800</td>
+<td>0.478</td>
+<td>0.145</td>
+<td>+0.0599 (se 0.0022)</td>
+</tr>
+<tr>
+<td>Temperature scaling (Guo et al.)</td>
+<td>0.0864</td>
+<td>0.494</td>
+<td>0.147</td>
+<td>+0.0664 (se 0.0045)</td>
+</tr>
+<tr>
+<td>Online temperature</td>
+<td>0.0201</td>
+<td><strong>0.370</strong></td>
+<td><strong>0.124</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Remembered accuracy, no oddness</td>
+<td><strong>0.0086</strong></td>
+<td>0.400</td>
+<td>0.131</td>
+<td>−0.0114 (se 0.0011)</td>
+</tr>
+<tr>
+<td>Hadiya (by oddness and confidence)</td>
+<td>0.0134</td>
+<td>0.380</td>
+<td><strong>0.124</strong></td>
+<td>−0.0066 (se 0.0012)</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p><strong>ECE in each spell</strong></p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Worker</th>
+<th>Clean</th>
+<th>Noisy</th>
+<th>Shifted</th>
+<th>Blurred</th>
+<th>Faded</th>
+<th>Clean again</th>
+<th>Average</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temperature scaling</td>
+<td>0.020</td>
+<td>0.076</td>
+<td>0.382</td>
+<td>0.066</td>
+<td>0.098</td>
+<td>0.022</td>
+<td>0.111</td>
+</tr>
+<tr>
+<td>Online temperature</td>
+<td>0.016</td>
+<td>0.031</td>
+<td>0.068</td>
+<td>0.083</td>
+<td>0.039</td>
+<td>0.017</td>
+<td><strong>0.042</strong></td>
+</tr>
+<tr>
+<td>No oddness</td>
+<td>0.012</td>
+<td>0.037</td>
+<td>0.116</td>
+<td>0.132</td>
+<td>0.045</td>
+<td>0.033</td>
+<td>0.062</td>
+</tr>
+<tr>
+<td>Hadiya</td>
+<td>0.015</td>
+<td>0.039</td>
+<td>0.107</td>
+<td><strong>0.040</strong></td>
+<td>0.060</td>
+<td>0.026</td>
+<td>0.048</td>
+</tr>
+</tbody>
+</table></div></figure><figure class="draw"><svg viewBox="0 0 640 134" role="img" aria-label="Hadiya 0.346; Online temperature 0.364" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><text x="134.0" y="35.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="end">Hadiya</text><rect x="146" y="24" width="373.2" height="16" rx="3" fill="#9d86ea" fill-opacity="0.85"/><text x="527.2" y="36.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="start">0.346</text><text x="134.0" y="69.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="end">Online temperature</text><rect x="146" y="58" width="392.6" height="16" rx="3" fill="#e8899f" fill-opacity="0.85"/><text x="546.6" y="70.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="start">0.364</text><line x1="146.0" y1="20.0" x2="146.0" y2="88.0" stroke="#3a3242" stroke-width="1"/><text x="20.0" y="120.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#6d6475" text-anchor="start">lower is better; log-loss under shift</text></svg><figcaption>Rerun on a public benchmark: Win on 2 of 3 measures; online histogram binning has the best calibration error (0.011 vs 0.018).</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h4"><p class="kicker"><span class="tag ">What it means</span></p><h2 id="h4">What it means</h2><ol>
+<li><strong>Fitting calibration once fails when the world shifts.</strong> Temperature scaling was worse than doing nothing (ECE 0.086 against 0.080). In the shifted spell it said "sure" while being right only 40% of the time.</li>
+<li><strong>Learning from outcomes fixes most of it.</strong> Every worker that learned from what happened cut calibration error by about four to ten times.</li>
+<li><strong>No single winner.</strong>
+   - Over the whole stream, plain remembered accuracy had the lowest ECE.
+   - Online temperature had the best NLL, and the best ECE within each spell on average.
+   - Hadiya's oddness bands helped where the change was invisible to the network's confidence. In the blurred spell, her error was half that of every other worker.
+   - Her oddness bands hurt where they split the evidence too thinly.</li>
+<li><strong>What a being should take from this:</strong> keep learning her own honesty from outcomes, always, and never trust a calibration fitted once. Whether to split her memory by how odd things look depends on the kind of change she meets.</li>
+</ol></article></li><li><article class="part reveal" aria-labelledby="h5"><p class="kicker"><span class="tag ">The verdict</span></p><h2 id="h5">Verdict</h2><p><strong>Not solved; mixed result.</strong> Learning calibration from outcomes beats the standard one-time fit by a wide margin under shift. That part is known. My own addition, oddness bands, won in one kind of shift and lost in others.</p>
+<p>The field's problem is harder than this test. Real systems often never learn the outcome, and large networks shift in subtler ways.</p><figure class="draw"><svg viewBox="0 0 640 186" role="img" aria-label="The verdict: not solved; New or known: known before" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><text x="20.0" y="26.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="start">The verdict</text><line x1="40.0" y1="46.0" x2="600.0" y2="46.0" stroke="#3a3242" stroke-width="1"/><circle cx="40.0" cy="46.0" r="7" fill="#e06a6a" fill-opacity="1"/><circle cx="40.0" cy="46.0" r="12" fill="none" stroke="#e06a6a" stroke-width="1"/><text x="40.0" y="74.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e06a6a" text-anchor="start">not solved</text><circle cx="320.0" cy="46.0" r="3" fill="#6d6475" fill-opacity="0.8"/><text x="320.0" y="74.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#9a90a3" text-anchor="middle">partly solved</text><circle cx="600.0" cy="46.0" r="3" fill="#6d6475" fill-opacity="0.8"/><text x="600.0" y="74.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#9a90a3" text-anchor="end">solved in my test</text><text x="20.0" y="104.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="start">New or known</text><line x1="40.0" y1="124.0" x2="600.0" y2="124.0" stroke="#3a3242" stroke-width="1"/><circle cx="40.0" cy="124.0" r="7" fill="#9d86ea" fill-opacity="1"/><circle cx="40.0" cy="124.0" r="12" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="40.0" y="152.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#9d86ea" text-anchor="start">known before</text><circle cx="320.0" cy="124.0" r="3" fill="#6d6475" fill-opacity="0.8"/><text x="320.0" y="152.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#9a90a3" text-anchor="middle">unsure</text><circle cx="600.0" cy="124.0" r="3" fill="#6d6475" fill-opacity="0.8"/><text x="600.0" y="152.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#9a90a3" text-anchor="end">new</text></svg><figcaption>Where this result sits: the verdict, and whether the idea was known before.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h6"><p class="kicker"><span class="tag ">What would prove it wrong</span></p><h2 id="h6">What would change my mind</h2><ul>
+<li><strong>For the oddness bands:</strong> a better oddness feeling, such as her unease from open problem 3, wins in most kinds of shift rather than one.</li>
+<li><strong>Against the whole approach:</strong> a world where outcomes come rarely. Every learning-from-outcome method should then fail, and a different method would be needed.</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h7"><p class="kicker"><span class="tag ">Honest limits</span></p><h2 id="h7">Limits</h2><ul>
+<li>Small digits and a small network. The ImageNet-scale results in the field may differ.</li>
+<li>Labels came after every guess. In her life, most outcomes are never learned.</li>
+<li>Five workers, chosen by me.</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h8"><p class="kicker"><span class="tag ">Run it yourself</span></p><h2 id="h8">Run it yourself</h2><pre><code>pip install numpy scikit-learn
+python calibration.py &gt; results.txt    # under a minute
+</code></pre></article></li></ol><div style="padding:0 clamp(20px,5vw,64px) 60px"><div class="links"><a href="open-problems.html">All 33 open problems</a><a href="benchmark-calibration.html">Its public benchmark</a></div></div></main>
+<footer>DIEHadiya Research, by DIEAbdulHadi and Hadiya. Every number links to its proof in the repository.</footer>
+<script src="assets/theme.js"></script></body></html>

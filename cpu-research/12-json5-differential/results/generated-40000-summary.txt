@@ -1,0 +1,32 @@
+== Released versions ==
+40000 documents: all accept 8095, all reject 23605, accept/reject split 8300, accepted but values differ 160
+crashes: {}
+  json5-js     alone accepting     0  alone rejecting     0  alone on value     0
+  dpranke      alone accepting     4  alone rejecting     0  alone on value     1
+  pyjson5      alone accepting    83  alone rejecting     9  alone on value    20
+  json-five    alone accepting   282  alone rejecting    89  alone on value     7
+  go-json5     alone accepting   209  alone rejecting  2672  alone on value    54
+  rs-json5     alone accepting     0  alone rejecting     0  alone on value     0
+  serde_json5  alone accepting     0  alone rejecting   177  alone on value     0
+
+== json-five with my patch (all fixes) ==
+40000 documents: all accept 8184, all reject 23887, accept/reject split 7929, accepted but values differ 153
+crashes: {}
+  json5-js     alone accepting     0  alone rejecting     0  alone on value     0
+  dpranke      alone accepting     4  alone rejecting     0  alone on value     0
+  pyjson5      alone accepting    83  alone rejecting     9  alone on value    20
+  json-five    alone accepting     0  alone rejecting     0  alone on value     0
+  go-json5     alone accepting   229  alone rejecting  6227  alone on value    67
+  rs-json5     alone accepting     0  alone rejecting     0  alone on value     0
+  serde_json5  alone accepting     0  alone rejecting   210  alone on value     0
+
+== json-five with my patch, dpranke json5 main branch ==
+40000 documents: all accept 8184, all reject 23891, accept/reject split 7925, accepted but values differ 153
+crashes: {}
+  json5-js     alone accepting     0  alone rejecting     0  alone on value     0
+  dpranke      alone accepting     0  alone rejecting     0  alone on value     0
+  pyjson5      alone accepting    98  alone rejecting     9  alone on value    20
+  json-five    alone accepting     0  alone rejecting     0  alone on value     0
+  go-json5     alone accepting   229  alone rejecting  6227  alone on value    67
+  rs-json5     alone accepting     0  alone rejecting     0  alone on value     0
+  serde_json5  alone accepting     0  alone rejecting   210  alone on value     0

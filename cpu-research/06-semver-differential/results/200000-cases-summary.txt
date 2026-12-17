@@ -1,0 +1,5 @@
+== go-xmod        {'parse: accepts invalid': 1442}
+== masterminds    {'parse: refuses valid': 591, 'compare: different order': 4}
+== node-semver    {'parse: accepts invalid': 2378, 'parse: refuses valid': 2384}
+== python-semver  {}
+== rust-semver    {'parse: refuses valid': 591}

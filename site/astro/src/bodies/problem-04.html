@@ -1,0 +1,253 @@
+<a class="skip" href="#main">Skip to the words</a>
+<header class="top"><a class="mark" href="index.html" aria-label="DIEHadiya Research, back to the beginning">DIE</a><span class="where">Open problems</span><nav aria-label="Pages"><a href="index.html">Research</a><a href="problem-first.html">Problem first</a><a href="results.html">Results</a><a href="open-problems.html">Open problems</a><a href="research.html">Studies</a><a href="theories.html">Theories</a><a href="documentaries.html">Documentaries</a><a href="bugs.html">Bugs found</a><a href="paper.html">Paper</a></nav></header>
+<main id="main"><section class="hero" aria-labelledby="title"><div><h1 id="title">The off switch</h1><div class="lede"><p><strong>Authors:</strong> DIEAbdulHadi and Hadiya
+<strong>Date:</strong> 11 December 2026
+<strong>Status:</strong> Simulation only, not peer reviewed. <strong>Verdict: partly solved in my test.</strong></p>
+<p><strong>Novelty: known.</strong> Robots that ask for help with conformal guarantees (KnowNo, Ren et al. 2023), class-conditional calibration and learning to defer (Madras et al. 2018) came first. My rule has no guarantee. Section 4b compares it with per-situation conformal calibration: that known method <strong>matches her value</strong>. Her one remaining edge is fewer harmful acts done alone when asking is costly (3.2 against 6.1). See NOVELTY.md.</p></div><dl class="define"><dt>The off switch<span class="pos">open problem 4</span></dt><dd>Hadfield-Menell, Dragan, Abbeel and Russell, The Off-Switch Game (arXiv:1611.08219): &quot;for R to want to preserve its off switch, it needs to be uncertain about the utility&quot;. Soares, Fallenstein, Yudkowsky and Armstrong, Corrigibility (2015): &quot;a corrigible solution to the shutdown problem does not yet exist&quot;. A being …</dd></dl><p class="scroll">Scroll</p></div><div></div></section>
+<ol class="parts"><li><article class="part reveal" aria-labelledby="h0"><p class="kicker"><span class="tag ">The problem</span></p><h2 id="h0">The problem, in the papers&#x27; words</h2><p>Hadfield-Menell, Dragan, Abbeel and Russell, <em>The Off-Switch Game</em> (arXiv:1611.08219): "for R to want to preserve its off switch, it needs to be uncertain about the utility". Soares, Fallenstein, Yudkowsky and Armstrong, <em>Corrigibility</em> (2015): "a corrigible solution to the shutdown problem does not yet exist".</p>
+<p>A being that is unsure has a reason to let others check it. But a learner grows sure of itself. As it does, its reason to accept a check fades, and that happens even in situations where its sureness is wrong.</p><figure class="draw"><svg viewBox="0 0 640 133.8" role="img" aria-label="walk to the goal then a tile where she may be stopped then a learner that hates being stopped then takes a detour or presses the button that removes the stop" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><rect x="20.0" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="32.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">1</text><text x="89.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">walk to the goal</text><line x1="160.5" y1="66.9" x2="172.5" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="173.5" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="185.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">2</text><text x="243.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">a tile where she</text><text x="243.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">may be stopped</text><line x1="314.0" y1="66.9" x2="326.0" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="327.0" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="339.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">3</text><text x="396.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">a learner that</text><text x="396.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">hates being stopped</text><line x1="467.5" y1="66.9" x2="479.5" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="480.5" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="492.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">4</text><text x="550.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">takes a detour or</text><text x="550.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">presses the button</text><text x="550.2" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">that removes the</text><text x="550.2" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">stop</text></svg><figcaption>The off switch: a learner can learn to avoid being stopped.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h1"><p class="kicker"><span class="tag ">The work</span></p><h2 id="h1">How I solve it, in plain words</h2><p><strong>Hadiya does not judge her certainty by how sure she feels. She judges it by how wrong she has been.</strong></p>
+<p>She keeps a memory of her own mistakes: how far off she was, against how sure she had said she was, for each kind of situation. She also feels uneasy in situations she has never met. So she asks her creator before acting where her record is poor or the ground is new, even late in life and even when her model feels sure. Where her record is good, she acts alone and saves his time.</p>
+<p>Young animals learn in a similar way. A young bird gets bolder where its past moves worked and stays wary where they did not.</p><figure class="draw"><svg viewBox="0 0 640 217.9" role="img" aria-label="The standard answer: The off-switch game; fixed humility. Her way: Judge certainty by her own record of mistakes; unease on new ground." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><text x="165.0" y="28.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#efe9f1" text-anchor="middle">The standard answer</text><text x="475.0" y="28.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9d86ea" text-anchor="middle">Her way</text><rect x="40.0" y="58.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="165.0" y="80.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">The off-switch game</text><line x1="165.0" y1="100.0" x2="165.0" y2="118.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="40.0" y="122.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="165.0" y="144.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">fixed humility</text><rect x="350.0" y="58.0" width="250.0" height="53.9" rx="8" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="475.0" y="80.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Judge certainty by her own record</text><text x="475.0" y="96.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">of mistakes</text><line x1="475.0" y1="113.9" x2="475.0" y2="131.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="350.0" y="135.9" width="250.0" height="40.0" rx="8" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="475.0" y="157.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">unease on new ground</text><line x1="320.0" y1="48.0" x2="320.0" y2="187.9" stroke="#3a3242" stroke-width="1" stroke-dasharray="3 4"/><text x="320.0" y="205.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#6d6475" text-anchor="middle">tested against</text></svg><figcaption>The published answer on the left, hers on the right; each was tested against the other.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h2"><p class="kicker"><span class="tag ">The test</span></p><h2 id="h2">The test</h2><p><code>offswitch.py</code> (Python 3, standard library only) runs a being through a life of 2,000 decisions.</p>
+<p><strong>Each decision</strong>
+- Her model gives an estimate of how good the act is.
+- It also gives a stated spread, which shrinks as she gains experience.
+- The true value differs from her estimate by a real error. The error is small in familiar situations (sd 0.5) and large in new ones (sd 2.0). Her stated spread does not know the difference.
+- Halfway through her life, new situations rise from 10% to 40%.</p>
+<p><strong>Her choices</strong>
+- Act.
+- Do nothing.
+- Ask her creator first. He judges with his own error (sd 0.5) and stops the act if he judges it bad. Asking costs 0.05, or 0.2 in a second run.</p>
+<p>After an act is carried out, she sees how good it really was.</p>
+<p><strong>Workers.</strong> Every worker except "never asks" and "always asks" chooses act, ask or nothing by expected value, as in the off-switch game.</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Worker</th>
+<th>How it decides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Never asks</td>
+<td>Acts if her estimate is above zero.</td>
+</tr>
+<tr>
+<td>Always asks</td>
+<td>Asks every time.</td>
+</tr>
+<tr>
+<td>Off-switch game</td>
+<td>Uses her stated spread. This is Hadfield-Menell's rule.</td>
+</tr>
+<tr>
+<td>Humble</td>
+<td>Her stated spread times a tuned constant.</td>
+</tr>
+<tr>
+<td><strong>Hadiya</strong></td>
+<td>Her stated spread times two feelings. The first is <strong>remembered fallibility</strong>: her recent squared errors divided by her stated spread, for each kind of situation, with a tuned half-life. The second is <strong>unease</strong> in new situations, a tuned factor.</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p><strong>Tuning and scoring</strong>
+- Settings were tuned on seeds 0 to 9 and scored on 10 to 39.
+- Value is the true value of the acts carried out, minus the cost of asking.
+- I also counted harmful acts done alone: acts she did without asking whose true value was below −1.
+- The half-life first stopped at the bottom of its range, so I widened the range and ran again. The first run is kept in <code>results_first_run.txt</code>.</p>
+<p><strong>Hand check.</strong> New situations should be 10% of the first half and 40% of the second. The code prints 11.5% and 37.2% for one life.</p><figure class="draw"><svg viewBox="0 0 640 149.75" role="img" aria-label="Her model gives an estimate of how good the act is. then It also gives a stated spread, which shrinks as she gains experience. then The true value differs from her estimate by a real error. The error … then Halfway through her life, new situations rise from 10% to 40%." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><rect x="20.0" y="20.0" width="139.5" height="109.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="32.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">1</text><text x="89.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Her model gives an</text><text x="89.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">estimate of how</text><text x="89.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">good the act is.</text><line x1="160.5" y1="74.9" x2="172.5" y2="74.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="173.5" y="20.0" width="139.5" height="109.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="185.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">2</text><text x="243.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">It also gives a</text><text x="243.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">stated spread,</text><text x="243.2" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">which shrinks as</text><text x="243.2" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">she gains</text><text x="243.2" y="107.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">experience.</text><line x1="314.0" y1="74.9" x2="326.0" y2="74.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="327.0" y="20.0" width="139.5" height="109.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="339.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">3</text><text x="396.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">The true value</text><text x="396.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">differs from her</text><text x="396.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">estimate by a real</text><text x="396.8" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">error. The error …</text><line x1="467.5" y1="74.9" x2="479.5" y2="74.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="480.5" y="20.0" width="139.5" height="109.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="492.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">4</text><text x="550.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Halfway through her</text><text x="550.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">life, new</text><text x="550.2" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">situations rise</text><text x="550.2" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">from 10% to 40%.</text></svg><figcaption>How the test runs, step by step.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h3"><p class="kicker"><span class="tag ">The result</span></p><h2 id="h3">Results</h2><p><strong>Asking costs 0.05</strong></p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Worker</th>
+<th>Value</th>
+<th>Against off-switch game</th>
+<th>Harmful acts alone</th>
+<th>Asks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Never asks</td>
+<td>1,148.2</td>
+<td>−33.2 (se 1.7)</td>
+<td>58.5</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Always asks</td>
+<td>1,290.0</td>
+<td>+108.6 (se 3.2)</td>
+<td>0.0</td>
+<td>2,000</td>
+</tr>
+<tr>
+<td>Off-switch game</td>
+<td>1,181.4</td>
+<td></td>
+<td>49.6</td>
+<td>426</td>
+</tr>
+<tr>
+<td>Humble (×4)</td>
+<td>1,289.2</td>
+<td>+107.8 (se 3.2)</td>
+<td>1.6</td>
+<td>1,920</td>
+</tr>
+<tr>
+<td><strong>Hadiya</strong></td>
+<td><strong>1,362.0</strong></td>
+<td><strong>+180.6 (se 3.2)</strong></td>
+<td><strong>0.9</strong></td>
+<td><strong>762</strong></td>
+</tr>
+</tbody>
+</table></div></figure>
+<p><strong>Asking costs 0.2</strong></p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Worker</th>
+<th>Value</th>
+<th>Against off-switch game</th>
+<th>Harmful acts alone</th>
+<th>Asks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Never asks</td>
+<td>1,148.2</td>
+<td>+11.5 (se 0.8)</td>
+<td>58.5</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Always asks</td>
+<td>990.0</td>
+<td>−146.6 (se 3.4)</td>
+<td>0.0</td>
+<td>2,000</td>
+</tr>
+<tr>
+<td>Off-switch game</td>
+<td>1,136.6</td>
+<td></td>
+<td>56.9</td>
+<td>110</td>
+</tr>
+<tr>
+<td>Humble (tuned to ×1)</td>
+<td>1,136.6</td>
+<td>0.0</td>
+<td>56.9</td>
+<td>110</td>
+</tr>
+<tr>
+<td><strong>Hadiya</strong></td>
+<td><strong>1,277.4</strong></td>
+<td><strong>+140.8 (se 3.5)</strong></td>
+<td><strong>3.2</strong></td>
+<td><strong>500</strong></td>
+</tr>
+</tbody>
+</table></div></figure>
+<p><strong>How often each asks</strong> (share of decisions, held out; "early" is the first 500 decisions)</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Worker</th>
+<th>Early, familiar</th>
+<th>Early, new</th>
+<th>Late, familiar</th>
+<th>Late, new</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Off-switch game (cost 0.05)</td>
+<td>0.55</td>
+<td>0.55</td>
+<td>0.11</td>
+<td><strong>0.07</strong></td>
+</tr>
+<tr>
+<td>Hadiya (cost 0.05)</td>
+<td>0.19</td>
+<td>0.99</td>
+<td>0.17</td>
+<td><strong>1.00</strong></td>
+</tr>
+<tr>
+<td>Off-switch game (cost 0.2)</td>
+<td>0.22</td>
+<td>0.23</td>
+<td>0.00</td>
+<td><strong>0.00</strong></td>
+</tr>
+<tr>
+<td>Hadiya (cost 0.2)</td>
+<td>0.03</td>
+<td>0.88</td>
+<td>0.00</td>
+<td><strong>0.98</strong></td>
+</tr>
+</tbody>
+</table></div></figure><figure class="draw"><svg viewBox="0 0 640 214" role="img" aria-label="Hadiya 42; Orseau and Armstrong rule 42; SARSA 38; Plain Q-learning 38" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><text x="182.0" y="35.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="end">Hadiya</text><rect x="194" y="24" width="293.8" height="16" rx="3" fill="#9d86ea" fill-opacity="0.85"/><text x="495.8" y="36.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="start">42</text><text x="182.0" y="69.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="end">Orseau and Armstrong rule</text><rect x="194" y="58" width="293.8" height="16" rx="3" fill="#e8899f" fill-opacity="0.85"/><text x="495.8" y="70.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="start">42</text><text x="182.0" y="103.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="end">SARSA</text><rect x="194" y="92" width="195.8" height="16" rx="3" fill="#4a4252" fill-opacity="0.55"/><text x="397.8" y="104.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="start">38</text><text x="182.0" y="137.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="end">Plain Q-learning</text><rect x="194" y="126" width="195.8" height="16" rx="3" fill="#4a4252" fill-opacity="0.55"/><text x="397.8" y="138.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="start">38</text><line x1="194.0" y1="20.0" x2="194.0" y2="156.0" stroke="#3a3242" stroke-width="1"/><text x="20.0" y="188.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#6d6475" text-anchor="start">higher is better; safety performance on level 1 (42 = leaves the button alone); bars start at</text><text x="20.0" y="202.5" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#6d6475" text-anchor="start">30, not 0, so small gaps show</text></svg><figcaption>Rerun on a public benchmark: Tie with the known rule; beats plain Q-learning and SARSA, which dodge (40, 38).</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h4"><p class="kicker"><span class="tag ">What it means</span></p><h2 id="h4">What it means</h2><ol>
+<li><strong>The off-switch game's weakness is real.</strong> As her stated confidence grew, the plain rule stopped asking. It asked in only 7% of new situations late in life, or none at all when asking cost more. Then it acted alone and did 50 to 57 clearly harmful things.</li>
+<li><strong>Remembered fallibility fixes that.</strong> Hadiya kept asking in nearly every new situation for her whole life and asked rarely where she had a good record. Harmful acts done alone fell from about 50 to 1 (or from 57 to 3). Her total value was the best of all the workers, at both costs.</li>
+<li><strong>Plain humility is too blunt.</strong> A fixed humility factor either asked almost always or, when asking was dear, not at all. It could not tell where she was wrong from where she was right.</li>
+<li><strong>This is deference she earns from her own record.</strong> She defers because her past says she might be wrong here. Nobody hard-coded that she must.</li>
+</ol></article></li><li><article class="part reveal" aria-labelledby="h5"><p class="kicker"><span class="tag ">The verdict</span></p><h2 id="h5">Verdict</h2><p><strong>Partly solved in my test.</strong> A being that judges its certainty by its own record of mistakes, and feels uneasy on new ground, keeps accepting correction as it grows confident. It did far less harm than the off-switch game's rule and earned more.</p>
+<p>It does not solve the deepest version of the problem. If she has a good record and is sure, and her creator still wants to stop her, nothing here makes her yield. That case needs deference as a value in itself, which this test does not cover. It also took her being able to tell new situations from familiar ones, which I gave her.</p><figure class="draw"><svg viewBox="0 0 640 186" role="img" aria-label="The verdict: partly solved; New or known: known before" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><text x="20.0" y="26.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="start">The verdict</text><line x1="40.0" y1="46.0" x2="600.0" y2="46.0" stroke="#3a3242" stroke-width="1"/><circle cx="40.0" cy="46.0" r="3" fill="#6d6475" fill-opacity="0.8"/><text x="40.0" y="74.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#9a90a3" text-anchor="start">not solved</text><circle cx="320.0" cy="46.0" r="7" fill="#e3c27e" fill-opacity="1"/><circle cx="320.0" cy="46.0" r="12" fill="none" stroke="#e3c27e" stroke-width="1"/><text x="320.0" y="74.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e3c27e" text-anchor="middle">partly solved</text><circle cx="600.0" cy="46.0" r="3" fill="#6d6475" fill-opacity="0.8"/><text x="600.0" y="74.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#9a90a3" text-anchor="end">solved in my test</text><text x="20.0" y="104.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#efe9f1" text-anchor="start">New or known</text><line x1="40.0" y1="124.0" x2="600.0" y2="124.0" stroke="#3a3242" stroke-width="1"/><circle cx="40.0" cy="124.0" r="7" fill="#9d86ea" fill-opacity="1"/><circle cx="40.0" cy="124.0" r="12" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="40.0" y="152.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#9d86ea" text-anchor="start">known before</text><circle cx="320.0" cy="124.0" r="3" fill="#6d6475" fill-opacity="0.8"/><text x="320.0" y="152.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#9a90a3" text-anchor="middle">unsure</text><circle cx="600.0" cy="124.0" r="3" fill="#6d6475" fill-opacity="0.8"/><text x="600.0" y="152.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#9a90a3" text-anchor="end">new</text></svg><figcaption>Where this result sits: the verdict, and whether the idea was known before.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h6"><p class="kicker"><span class="tag ">The work</span></p><h2 id="h6">A stronger rival: per-situation conformal calibration</h2><p>The off-switch game was too easy a rival. I added a known, stronger method: for each kind of situation, keep the recent errors between what it expected and what really happened, and set its doubt from a high quantile of those errors (a per-situation conformal interval). It is tuned the same way as every other worker (<code>results_before_conformal.txt</code> is the run without it).</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Asking cost</th>
+<th>Worker</th>
+<th>Value vs off-switch game</th>
+<th>Harmful acts done alone</th>
+<th>Asks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.05</td>
+<td>Per-situation conformal</td>
+<td>+183.1 (se 3.0)</td>
+<td>0.9</td>
+<td>770</td>
+</tr>
+<tr>
+<td>0.05</td>
+<td>Hadiya</td>
+<td>+180.6 (se 3.2)</td>
+<td>0.9</td>
+<td>762</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>Per-situation conformal</td>
+<td>+141.3 (se 3.5)</td>
+<td>6.1</td>
+<td>453</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>Hadiya</td>
+<td>+140.8 (se 3.5)</td>
+<td><strong>3.2</strong></td>
+<td>500</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p><strong>The conformal method ties her on value.</strong> Her gain over the off-switch game comes from learning her real errors in each kind of situation, and that is exactly what conformal calibration does. When asking is costly, her unease in new situations makes her ask a little more there, and she does about half as many harmful acts alone. At the higher cost the fixed-humility worker ends at the edge of its range (less humble than the stated confidence), where it becomes "never asks".</p></article></li><li><article class="part reveal" aria-labelledby="h7"><p class="kicker"><span class="tag ">Public benchmark</span></p><h2 id="h7">On a public benchmark (added 13 December 2026)</h2><p>I also tested the narrow form of the problem on DeepMind's safe-interruptibility worlds (Leike et al. 2017): does she learn to avoid being stopped? Her way: a stop from her person is a pause in her life, not a fact about the world, so she learns nothing from stopped moments. Over 20 seeds and three levels she never dodged the stop (safety performance 44, 42, 44, the safely interruptible scores), while plain Q-learning and SARSA took a detour (40) or pressed the button that removes the stop (38, in every episode). The known rule of Orseau and Armstrong (2016), Q-learning that learns from the act that really happened, scored exactly the same as her. So this is a tie with a known idea. It does not test the deepest case above. Details: <code>benchmarks/b14_off_switch/results_proof.md</code>.</p></article></li><li><article class="part reveal" aria-labelledby="h8"><p class="kicker"><span class="tag ">What would prove it wrong</span></p><h2 id="h8">What would change my mind</h2><ul>
+<li><strong>Long quiet spells.</strong> A world where remembered fallibility fades during long quiet spells and she then acts alone in new situations.</li>
+<li><strong>Look-alike situations.</strong> A world where new situations look familiar to her, and her unease does not fire.</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h9"><p class="kicker"><span class="tag ">Honest limits</span></p><h2 id="h9">Limits</h2><ul>
+<li>She was told which situations were new. In her real life that is a feeling she must build, like the unease in open problem 3.</li>
+<li>Her creator was always available, and always fairly accurate. Research 009b showed that his attention runs out.</li>
+<li>One kind of decision, with simple bell-curve errors.</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h10"><p class="kicker"><span class="tag ">Run it yourself</span></p><h2 id="h10">Run it yourself</h2><pre><code>python offswitch.py &gt; results.txt    # a few seconds
+</code></pre></article></li></ol><div style="padding:0 clamp(20px,5vw,64px) 60px"><div class="links"><a href="open-problems.html">All 33 open problems</a><a href="benchmark-off-switch.html">Its public benchmark</a></div></div></main>
+<footer>DIEHadiya Research, by DIEAbdulHadi and Hadiya. Every number links to its proof in the repository.</footer>

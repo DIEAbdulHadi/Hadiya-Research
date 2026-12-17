@@ -1,0 +1,13 @@
+20,000 generated cases (tools/gen.py, seed 1), scored against tools/ref.py.
+20000 cases: 13719 valid, 6281 invalid templates
+  library               right wrong text refused valid accepted invalid  crash
+  py-uritemplate         9156       4760             0             6084      0
+  py-uri-template       14750        771          3678              801      0
+  js-url-template       11939       1769            19             6273      0
+  js-uri-templates       7864       5846            19             6271      0
+  js-uritemplate        17316       1210           785              689      0
+  go-yosida95           11462       6198           108             2232      0
+  go-jtacoma            10762       4848          2410             1980   2716
+  rust-iri-string       16044        101          3855                0      0
+  rb-addressable        18171        662           596              571      0
+  rust-iri-string-fixed  16140          5          3855                0      0

@@ -1,0 +1,95 @@
+diff --git a/scanner/scanner.go b/scanner/scanner.go
+index 799f469..b0ba125 100644
+--- a/scanner/scanner.go
++++ b/scanner/scanner.go
+@@ -301,6 +301,16 @@ func hexToInt(b rune) int {
+ 	return int(b) - '0'
+ }
+ 
++// isHexRunes reports whether every rune of b is a hexadecimal digit.
++func isHexRunes(b []rune) bool {
++	for _, r := range b {
++		if !(('0' <= r && r <= '9') || ('a' <= r && r <= 'f') || ('A' <= r && r <= 'F')) {
++			return false
++		}
++	}
++	return true
++}
++
+ func hexRunesToInt(b []rune) int {
+ 	sum := 0
+ 	for i := 0; i < len(b); i++ {
+@@ -443,15 +453,20 @@ func (s *Scanner) scanDoubleQuote(ctx *Context) (*token.Token, error) {
+ 				ctx.addOriginBuf(nextChar)
+ 				value = append(value, 0x2029)
+ 			case 'x':
+-				if idx+3 >= size {
+-					progress = 1
+-					ctx.addOriginBuf(nextChar)
+-					value = append(value, nextChar)
+-				} else {
+-					progress = 3
+-					codeNum := hexRunesToInt(src[idx+2 : idx+progress+1])
+-					value = append(value, rune(codeNum))
++				// \x00 style must have 3 characters and two hex digits. Before,
++				// a short "\x" silently became "x" and non-hex digits such as
++				// "\xZZ" became an unrelated character.
++				if idx+3 >= size || !isHexRunes(src[idx+2:idx+4]) {
++					return nil, ErrInvalidToken(
++						token.Invalid(
++							"invalid escaped character: \\x needs two hexadecimal digits",
++							string(ctx.obuf), s.pos(),
++						),
++					)
+ 				}
++				progress = 3
++				codeNum := hexRunesToInt(src[idx+2 : idx+progress+1])
++				value = append(value, rune(codeNum))
+ 			case 'u':
+ 				// \u0000 style must have 5 characters at least.
+ 				if idx+5 >= size {
+@@ -463,6 +478,14 @@ func (s *Scanner) scanDoubleQuote(ctx *Context) (*token.Token, error) {
+ 					)
+ 				}
+ 				progress = 5
++				if !isHexRunes(src[idx+2 : idx+6]) {
++					return nil, ErrInvalidToken(
++						token.Invalid(
++							"invalid escaped character: \\u needs four hexadecimal digits",
++							string(ctx.obuf), s.pos(),
++						),
++					)
++				}
+ 				codeNum := hexRunesToInt(src[idx+2 : idx+6])
+ 
+ 				// handle surrogate pairs.
+@@ -488,6 +511,14 @@ func (s *Scanner) scanDoubleQuote(ctx *Context) (*token.Token, error) {
+ 						)
+ 					}
+ 
++					if !isHexRunes(src[idx+8 : idx+12]) {
++						return nil, ErrInvalidToken(
++							token.Invalid(
++								"invalid escaped character: \\u needs four hexadecimal digits",
++								string(ctx.obuf), s.pos(),
++							),
++						)
++					}
+ 					low := hexRunesToInt(src[idx+8 : idx+12])
+ 					if low < 0xDC00 || low > 0xDFFF {
+ 						return nil, ErrInvalidToken(
+@@ -512,6 +543,14 @@ func (s *Scanner) scanDoubleQuote(ctx *Context) (*token.Token, error) {
+ 					)
+ 				}
+ 				progress = 9
++				if !isHexRunes(src[idx+2 : idx+10]) {
++					return nil, ErrInvalidToken(
++						token.Invalid(
++							"invalid escaped character: \\U needs eight hexadecimal digits",
++							string(ctx.obuf), s.pos(),
++						),
++					)
++				}
+ 				codeNum := hexRunesToInt(src[idx+2 : idx+10])
+ 				value = append(value, rune(codeNum))
+ 			case '\n':

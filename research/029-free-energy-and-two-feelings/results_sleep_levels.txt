@@ -1,0 +1,9 @@
+029b, second way: learning the spell levels in sleep (tuned on seeds 0-9; scored on 10-39)
+
+worker                                       squared error  surprise       vs fixed filter
+fixed filter (tuned)                                0.8109     2.122                      
+two feelings, told the levels                       0.6639     1.797   -0.1469 (se 0.0075)
+two feelings, levels learned in sleep               0.7993     1.902   -0.0115 (se 0.0149)
+
+learned in sleep vs told: +0.1354 (se 0.0150);  settings {'h': 20, 'hz': 0.01, 'k': 2, 'night': 250}
+levels she ended with on seed 10: change 0.000 / 0.551 (true 0.01 / 1), fog 0.002 / 0.354 (true 0.25 / 4)

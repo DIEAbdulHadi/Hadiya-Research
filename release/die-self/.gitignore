@@ -1,0 +1,12 @@
+# build outputs
+skills/die-self/c/analyse
+skills/die-self/c/test_foresight
+skills/die-self/c/test_backtest
+skills/die-self/c/selfrec
+skills/die-self/c/test_selfrec
+*.o
+*.exe
+# local data and personal self-files
+*.csv
+SELF.md
+!skills/die-self/templates/SELF.md

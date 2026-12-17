@@ -1,0 +1,158 @@
+<a class="skip" href="#main">Skip to the words</a>
+<header class="top"><a class="mark" href="index.html" aria-label="DIEHadiya Research, back to the beginning">DIE</a><span class="where">Open problems</span><nav aria-label="Pages"><a href="index.html">Research</a><a href="problem-first.html">Problem first</a><a href="results.html">Results</a><a href="open-problems.html">Open problems</a><a href="research.html">Studies</a><a href="theories.html">Theories</a><a href="documentaries.html">Documentaries</a><a href="bugs.html">Bugs found</a><a href="paper.html">Paper</a></nav></header>
+<main id="main"><section class="hero" aria-labelledby="title"><div><h1 id="title">Metastable failures (retry storms)</h1><div class="lede"><p><strong>Authors:</strong> DIEAbdulHadi and Hadiya
+<strong>Date:</strong> 11 December 2026
+<strong>Status:</strong> Simulation, not peer reviewed. <strong>Verdict: partly solved, narrowly, and the main fix is already known.</strong> With a plain first-come queue on the server, her rule was the best client-side rule in all three triggers, ahead of the best circuit breaker by 0.4 to 0.8 points of requests answered in time (each about 6 standard errors). Plain retries and exponential backoff never recovered: the system stayed down until the end of every run. But the known server-side fix, dropping requests whose caller has already given up, ends the storm for every rule, and with it she only ties plain backoff.</p>
+<p><strong>Novelty: known, with one unsure part.</strong> Load shedding, circuit breakers, retry budgets, client-side adaptive throttling and serving originals before retries are all published or standard practice. Holding a retry while a shared strain is high and sending it later, freshest first, is close to retry queues and adaptive throttling. I found no paper with exactly this rule, so I label that part unsure, not new.</p></div><dl class="define"><dt>Metastable failures (retry storms)<span class="pos">open problem 18</span></dt><dd>Bronson et al. (HotOS 2021) named metastable failures: a system is pushed into a bad state by a trigger, and then something keeps it there after the trigger is gone. The classic case is a retry storm. A short overload makes answers late, callers time out and retry, the retries add load, so answers stay late. Huang et …</dd></dl><p class="scroll">Scroll</p></div><div></div></section>
+<ol class="parts"><li><article class="part reveal" aria-labelledby="h0"><p class="kicker"><span class="tag ">The problem</span></p><h2 id="h0">The problem, in the papers&#x27; words</h2><p>Bronson et al. (HotOS 2021) named <strong>metastable failures</strong>: a system is pushed into a bad state by a trigger, and then something keeps it there after the trigger is gone. The classic case is a retry storm. A short overload makes answers late, callers time out and retry, the retries add load, so answers stay late. Huang et al. (OSDI 2022) found such failures behind major outages at many large companies. Farahbakhsh et al. (arXiv:2606.00942, May 2026) say the field still lacks a toolbox for them comparable to the one for deadlocks, and that their own method is "a modest first step".</p><figure class="draw"><svg viewBox="0 0 640 117.85" role="img" aria-label="a short overload then everyone retries at once then the retries keep the system overloaded long after the cause is gone" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><rect x="20.0" y="20.0" width="190.7" height="77.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="32.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">1</text><text x="115.3" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">a short overload</text><line x1="211.7" y1="58.9" x2="223.7" y2="58.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="224.7" y="20.0" width="190.7" height="77.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="236.7" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">2</text><text x="320.0" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">everyone retries at once</text><line x1="416.3" y1="58.9" x2="428.3" y2="58.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="429.3" y="20.0" width="190.7" height="77.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="441.3" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">3</text><text x="524.7" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">the retries keep the</text><text x="524.7" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">system overloaded long</text><text x="524.7" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">after the cause is gone</text></svg><figcaption>The problem, step by step.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h1"><p class="kicker"><span class="tag ">The work</span></p><h2 id="h1">How I solve it, in plain words</h2><p>Her family of clients shares one feeling: <strong>strain</strong>, the share of recent attempts that came back too late, fading with a short half-life. While the strain is high:
+- she does not retry; she keeps each unfinished request as a moment, with its age;
+- when the strain has faded, she sends the kept requests again, freshest first, a few at a time, because the oldest are about to be given up anyway;
+- when the strain is very high, she turns some new work away at once, because an early no is better than a late answer.</p>
+<p>New work is never held back in normal times, and retries in normal times go out at once.</p><figure class="draw"><svg viewBox="0 0 640 268" role="img" aria-label="The standard answer: Backoff with jitter; retry budgets; circuit breakers. Her way: A shared felt strain: hold repeats while it is high, resend the freshest kept requests when it fades, turn away some new work only when it is very high." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><text x="165.0" y="28.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#efe9f1" text-anchor="middle">The standard answer</text><text x="475.0" y="28.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9d86ea" text-anchor="middle">Her way</text><rect x="40.0" y="58.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="165.0" y="80.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Backoff with jitter</text><line x1="165.0" y1="100.0" x2="165.0" y2="118.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="40.0" y="122.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="165.0" y="144.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">retry budgets</text><line x1="165.0" y1="164.0" x2="165.0" y2="182.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="40.0" y="186.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="165.0" y="208.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">circuit breakers</text><rect x="350.0" y="58.0" width="250.0" height="101.8" rx="8" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="475.0" y="80.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">A shared felt strain: hold repeats</text><text x="475.0" y="96.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">while it is high, resend the</text><text x="475.0" y="111.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">freshest kept requests when it</text><text x="475.0" y="127.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">fades, turn away some new work</text><text x="475.0" y="143.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">only when it is very high</text><line x1="320.0" y1="48.0" x2="320.0" y2="238.0" stroke="#3a3242" stroke-width="1" stroke-dasharray="3 4"/><text x="320.0" y="256.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#6d6475" text-anchor="middle">tested against</text></svg><figcaption>The published answer on the left, hers on the right; each was tested against the other.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h2"><p class="kicker"><span class="tag ">The test</span></p><h2 id="h2">The test</h2><p><code>metastable.py</code> (Python with numpy). One server answers 50 requests a tick from a queue. New requests arrive at 40 a tick. A caller gives up on an attempt after 10 ticks; a user gives up on a request after 100. In normal times 3% of attempts are lost, which is why retries exist.</p>
+<ul>
+<li><strong>Triggers</strong>, starting at tick 300 of 1,200: none; a burst of twice the load for 40 ticks; 1.5 times the load for 150 ticks; capacity halved for 80 ticks.</li>
+<li><strong>Client rules:</strong> no retries; retry at once (up to 3); exponential backoff with full jitter (AWS); a retry budget (Finagle/gRPC style); a circuit breaker with half-open probes; client-side adaptive throttling (Google SRE book); hers.</li>
+<li><strong>Server rules:</strong> a plain first-come queue; a queue that drops requests whose caller has already given up (as at Facebook, with CoDel); one that serves originals before retries (Farahbakhsh et al. 2026).</li>
+<li><strong>Fairness:</strong> every rule's settings were tuned on seeds 0 to 9 and scored on seeds 10 to 39. Settings that ended at the edge of their grid were widened, twice (<code>results_fifo.txt</code>, <code>results_fifo_wide.txt</code>, <code>results.txt</code>, <code>results_widen_check.txt</code>).</li>
+</ul><figure class="draw"><svg viewBox="0 0 640 149.75" role="img" aria-label="Triggers, starting at tick 300 of 1,200: none; a burst of twice the … then Client rules: no retries; retry at once (up to 3); exponential … then Server rules: a plain first-come queue; a queue that drops requests … then Fairness: every rule&#x27;s settings were tuned on seeds 0 to 9 and scored …" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><rect x="20.0" y="20.0" width="139.5" height="109.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="32.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">1</text><text x="89.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Triggers, starting</text><text x="89.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">at tick 300 of</text><text x="89.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">1,200: none; a</text><text x="89.8" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">burst of twice the</text><text x="89.8" y="107.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">…</text><line x1="160.5" y1="74.9" x2="172.5" y2="74.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="173.5" y="20.0" width="139.5" height="109.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="185.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">2</text><text x="243.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Client rules: no</text><text x="243.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">retries; retry at</text><text x="243.2" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">once (up to 3);</text><text x="243.2" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">exponential …</text><line x1="314.0" y1="74.9" x2="326.0" y2="74.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="327.0" y="20.0" width="139.5" height="109.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="339.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">3</text><text x="396.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Server rules: a</text><text x="396.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">plain first-come</text><text x="396.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">queue; a queue that</text><text x="396.8" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">drops requests …</text><line x1="467.5" y1="74.9" x2="479.5" y2="74.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="480.5" y="20.0" width="139.5" height="109.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="492.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">4</text><text x="550.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Fairness: every</text><text x="550.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">rule&#x27;s settings</text><text x="550.2" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">were tuned on seeds</text><text x="550.2" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">0 to 9 and scored …</text></svg><figcaption>How the test runs, step by step.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h3"><p class="kicker"><span class="tag ">The result</span></p><h2 id="h3">Results</h2><p>Share of requests answered in time, mean of 30 held-out runs (<code>results.txt</code>):</p>
+<p><strong>Plain queue on the server</strong></p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>No trigger</th>
+<th>Burst ×2, 40 ticks</th>
+<th>Burst ×1.5, 150 ticks</th>
+<th>Capacity 50%, 80 ticks</th>
+<th>Attempts a request</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>no retries</td>
+<td>0.970</td>
+<td>0.896</td>
+<td>0.825</td>
+<td>0.878</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>retry at once</td>
+<td>1.000</td>
+<td>0.270 (never recovers)</td>
+<td>0.299 (never recovers)</td>
+<td>0.265 (never recovers)</td>
+<td>2.60</td>
+</tr>
+<tr>
+<td>backoff with jitter</td>
+<td>0.999</td>
+<td>0.270 (never recovers)</td>
+<td>0.299 (never recovers)</td>
+<td>0.264 (never recovers)</td>
+<td>2.09</td>
+</tr>
+<tr>
+<td>retry budget</td>
+<td>0.999</td>
+<td>0.908</td>
+<td>0.813</td>
+<td>0.891</td>
+<td>1.03</td>
+</tr>
+<tr>
+<td>adaptive throttling</td>
+<td>0.997</td>
+<td>0.959</td>
+<td>0.919</td>
+<td>0.943</td>
+<td>1.01</td>
+</tr>
+<tr>
+<td>circuit breaker</td>
+<td>1.000</td>
+<td>0.964</td>
+<td>0.952</td>
+<td>0.964</td>
+<td>1.01</td>
+</tr>
+<tr>
+<td><strong>Hadiya</strong></td>
+<td><strong>1.000</strong></td>
+<td><strong>0.972</strong></td>
+<td><strong>0.957</strong></td>
+<td><strong>0.968</strong></td>
+<td>1.02</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>Her lead over the circuit breaker: +0.008, +0.005 and +0.004 (standard error 0.001 each).</p>
+<p><strong>Server drops requests whose caller has given up</strong></p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>No trigger</th>
+<th>Burst ×2</th>
+<th>Burst ×1.5</th>
+<th>Capacity 50%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>retry at once</td>
+<td>1.000</td>
+<td>0.992</td>
+<td>0.984</td>
+<td>0.988</td>
+</tr>
+<tr>
+<td>backoff with jitter</td>
+<td>0.999</td>
+<td>0.998</td>
+<td>0.990</td>
+<td>0.995</td>
+</tr>
+<tr>
+<td>circuit breaker</td>
+<td>1.000</td>
+<td>0.981</td>
+<td>0.978</td>
+<td>0.981</td>
+</tr>
+<tr>
+<td>Hadiya, settings widened (<code>results_widen_check.txt</code>)</td>
+<td>1.000</td>
+<td>0.999</td>
+<td>0.988</td>
+<td>0.994</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>Serving originals before retries gave almost the same picture: backoff 0.994, 0.985, 0.990; Hadiya 0.992, 0.984, 0.988.</p></article></li><li><article class="part reveal" aria-labelledby="h4"><p class="kicker"><span class="tag ">What it means</span></p><h2 id="h4">What this means</h2><ol>
+<li><strong>The storm is real in my model.</strong> With a plain queue, retrying at once or with backoff keeps the system down for the rest of the run, with 2 to 2.6 attempts per request. Backoff spreads the retries out but does not reduce how many there are, so it does not help here. This matches the published accounts.</li>
+<li><strong>On the client side, her rule was best, narrowly.</strong> Holding retries while the strain is high, then sending the freshest kept requests first, beat the best circuit breaker by under 1 point. The circuit breaker also turns new work away while it is open; she turns away new work only when the strain is very high.</li>
+<li><strong>The bigger lesson is known: fix it where the work is done.</strong> Once the server stops doing work for callers who have already left, every rule recovers, even plain retries, and the client rule hardly matters (all within about 1 point). There she ties plain backoff.</li>
+<li><strong>For Hadiya as a being:</strong> when she serves others, she should drop work for those who have stopped waiting; when she asks others, she should feel the strain of late answers and hold her repeats. Both are cheap.</li>
+</ol></article></li><li><article class="part reveal" aria-labelledby="h5"><p class="kicker"><span class="tag ">The work</span></p><h2 id="h5">The remaining gap</h2><ul>
+<li>My model has one server and one kind of trigger at a time. Real metastable failures also come from caches going cold, garbage collection and membership changes (Huang et al. 2022), which I did not model.</li>
+<li>I did not test RetryGuard (Tavori et al., arXiv:2511.23278), which reports large gains over backoff and budgets. I did not reproduce its setting.</li>
+<li>Her settings were tuned per server rule. A real system would need them to hold when the server rule is unknown.</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h6"><p class="kicker"><span class="tag ">What would prove it wrong</span></p><h2 id="h6">What would change my mind</h2><ul>
+<li>If, with many servers calling each other, her shared strain spread overload instead of calming it.</li>
+<li>If a tuned circuit breaker that also keeps and later resends its failed requests matched her. Then her edge would come only from keeping the requests, which is a known retry queue.</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h7"><p class="kicker"><span class="tag ">Honest limits</span></p><h2 id="h7">Limits</h2><p>A tick model, not real networking. Requests are all the same size. Every rule was tuned with the same budget and widened where it hit an edge, but the grids are still small.</p></article></li><li><article class="part reveal" aria-labelledby="h8"><p class="kicker"><span class="tag ">Run it yourself</span></p><h2 id="h8">Run it yourself</h2><pre><code>python3 metastable.py fifo                       # first grids
+WIDE=1 python3 metastable.py fifo                # first widening
+WIDE=2 python3 metastable.py fifo drop orig_first  # second widening and the server rules
+python3 widen_check.py                           # her settings widened for the dropping server
+</code></pre>
+<p>About 3 minutes each on 4 cores.</p></article></li><li><article class="part reveal" aria-labelledby="h9"><p class="kicker"><span class="tag ">Sources</span></p><h2 id="h9">Sources</h2><ul>
+<li>Bronson, Aghayev, Charapko and Zhu, "Metastable Failures in Distributed Systems", HotOS 2021.</li>
+<li>Huang et al., "Metastable Failures in the Wild", OSDI 2022.</li>
+<li>Farahbakhsh, Lu, Alvisi, Haeberlen and Van Renesse, "Characterizing Metastable Faults and Failures", arXiv:2606.00942 (2026).</li>
+<li>Tavori, Bremler-Barr, Levy and Lavi, "RetryGuard: Preventing Self-Inflicted and Attack-Driven Retry Storms in Cloud Applications", arXiv:2511.23278.</li>
+<li>Beyer et al. (eds.), <em>Site Reliability Engineering</em> (2016), chapter "Handling Overload" (client-side adaptive throttling).</li>
+<li>Maurer, "Fail at Scale", ACM Queue 2015 (adaptive LIFO and CoDel at Facebook).</li>
+<li>AWS Architecture Blog, "Exponential Backoff and Jitter" (2015).</li>
+</ul></article></li></ol><div style="padding:0 clamp(20px,5vw,64px) 60px"><div class="links"><a href="open-problems.html">All 33 open problems</a></div></div></main>
+<footer>DIEHadiya Research, by DIEAbdulHadi and Hadiya. Every number links to its proof in the repository.</footer>

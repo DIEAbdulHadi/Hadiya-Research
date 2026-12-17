@@ -1,0 +1,8 @@
+[package]
+name = "jpdec"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+json-patch = "=6.0.0"
+serde_json = { version = "1", features = ["preserve_order"] }

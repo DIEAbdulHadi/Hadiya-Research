@@ -1,0 +1,6 @@
+
+added 3 packages in 461ms
+reference (RFC 6265 5.1.1) accepts 6437 of 20000
+tough-cookie     accepts   6437  both-accept   6437  different-instant      0
+python           accepts    173  both-accept    131  different-instant      7
+go               accepts      0  both-accept      0  different-instant      0

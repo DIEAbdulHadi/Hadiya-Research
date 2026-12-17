@@ -1,0 +1,26 @@
+== Patched JS parsers and tomlkit main on the same suite
+toml-test TOML 1.1 cases: 720 (218 valid, 502 invalid)
+  js-toml              720/720
+  toml-eslint-parser   717/720
+  tomlkit              717/720
+  smol-toml            712/720
+
+smol-toml failures (8):
+  invalid/datetime/feb-29.toml: accepted invalid
+  invalid/datetime/feb-30.toml: accepted invalid
+  invalid/encoding/bom-not-at-start-02.toml: accepted invalid
+  invalid/encoding/bom-not-at-start-03.toml: accepted invalid
+  invalid/local-date/feb-29.toml: accepted invalid
+  invalid/local-date/feb-30.toml: accepted invalid
+  invalid/local-datetime/feb-29.toml: accepted invalid
+  invalid/local-datetime/feb-30.toml: accepted invalid
+
+toml-eslint-parser failures (3):
+  invalid/control/bare-cr.toml: accepted invalid
+  invalid/control/multi-cr.toml: accepted invalid
+  invalid/control/rawmulti-cr.toml: accepted invalid
+
+tomlkit failures (3):
+  invalid/control/linetab-number-01.toml: accepted invalid
+  invalid/control/linetab-number-02.toml: accepted invalid
+  invalid/control/linetab-number-03.toml: accepted invalid

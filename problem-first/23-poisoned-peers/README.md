@@ -1,0 +1,16 @@
+# Problem 23: lying peers (poisoned federated learning)
+
+Many devices train one shared model together, and some of them lie: they send updates made to break the model. The question is how the server can combine the updates so the liars cannot steer it.
+
+## Where it stands (16 December 2026, evening)
+
+- **Stage 1 (the published answer), all 25 runs done, seed 0.** I rebuilt FLTrust's MNIST-0.5 setting (Cao et al., NDSS 2021: 100 clients, 20 malicious, non-IID with bias 0.5, its CNN, 2,000 rounds, a clean root set of 100 examples) and ran five combiners (FedAvg, Krum, trimmed mean, median, FLTrust) under no attack, label flipping, the Krum attack, the Trim attack and the scaling (backdoor) attack. Table: `stage1-state-of-the-art/results.md` (`python3 report.py` rebuilds it).
+- **What reproduced:** the same picture as the paper's Table III. Krum collapses under the attack built for it (0.9108 error; the paper has 0.91). The Trim attack hurts FedAvg (0.1823), trimmed mean (0.0905) and median (0.2451). FLTrust stays low under every attack (0.0185 to 0.0307). My errors are mostly lower than the paper's, which I put down to the learning rate, chosen on 5,000 held-out images (0.1; the paper does not give a search).
+- **The scaling (backdoor) attack:** FLTrust, Krum, trimmed mean and median all keep the backdoor out (attack success 0.002 to 0.012; the paper has 0.00 to 0.02), FLTrust again with the lowest error (0.0187). **One result differs from the paper:** FedAvg is not only backdoored (attack success 1.00, as in the paper) but broken, with 0.902 error against the paper's 0.02. Twenty attackers each send their update scaled up 100 times, and in my run that swamps the honest updates entirely; the paper does not say how its FedAvg avoided this (for example, whether it clipped updates), so I report the difference as it is.
+- **Stage 2 (my new method): no gain.** Smoothing the server's reference made the model worse at every amount on held-out data, so validation picks plain FLTrust (`stage2-our-improvement/README.md`).
+- **Stage 3 (Hadiya): no gain.** Hadiya's memory of each peer on top of FLTrust (setting chosen on held-out data, l = 0.99) helps against the Trim attack (0.0245 against 0.0296) but costs accuracy with no attack (0.0361 against 0.0185) and under the Krum attack, and is worse on average (0.0298 against 0.0244). Seed 0 only (`stage3-hadiya/README.md`).
+- **How the stages work:** Stage 2 gives the server a steadier reference (an average of its own past root-set updates, weight b) instead of one round's update. Stage 3 adds Hadiya's memory of each peer: trust is multiplied by a running memory of how much that peer has agreed with the server before. With b = 0 and no memory, the code gives exactly FLTrust (0.9057 = 0.9057 in a 15-round check). Commands: `python3 fed.py select2`, then `EMA_CHOSEN=<b> python3 fed.py select3`, then the test on seeds 0 to 2. Stage 2 picked b = 0 (plain FLTrust); stage 3 picked l = 0.99 and was tested on seed 0. Seeds 1 and 2 for all three stages are left for the next round.
+
+## Limits
+
+One seed so far for every stage, so no confidence intervals yet. MNIST only. The literature survey and the paper's numbers I checked against are in `SURVEY.md`.

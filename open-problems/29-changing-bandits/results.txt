@@ -1,0 +1,22 @@
+29: changing bandits, regret over 20,000 rounds (lower is better); tuned on seeds 0-9, scored on 10-39
+
+rule       abrupt      rare     drift    steady     mean   settings
+ucb          1309       938       995       483      931   {}
+ts           2655      1407      1607        81     1438   {'g': 1.0}
+dts          1353       644       832       347      794   {'g': 0.9995}
+swucb        1007       440       679       243      592   {'W': 2000, 'c': 0.1}
+mucb         1330       831      1001       483      911   {'w': 200, 'b': 40, 'gamma': 0}
+cducb        1111       703       920       483      804   {'w': 60, 'z': 0.35}
+hadiya        789       402       737       304      558   {'h': 3000, 'w': 30, 'z': 0.25}
+  abrupt  hadiya - dts       -564 (se 48)
+  rare    hadiya - dts       -242 (se 39)
+  drift   hadiya - dts        -95 (se 32)
+  steady  hadiya - dts        -43 (se 17)
+  abrupt  hadiya - swucb     -218 (se 57)
+  rare    hadiya - swucb      -38 (se 28)
+  drift   hadiya - swucb      +58 (se 41)
+  steady  hadiya - swucb      +61 (se 16)
+  abrupt  hadiya - cducb     -321 (se 57)
+  rare    hadiya - cducb     -301 (se 66)
+  drift   hadiya - cducb     -183 (se 41)
+  steady  hadiya - cducb     -179 (se 23)

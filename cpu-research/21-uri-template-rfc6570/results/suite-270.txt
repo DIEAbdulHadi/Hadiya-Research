@@ -1,0 +1,13 @@
+Official suite uritemplate-test 4171dac. -fixed is git main b8d319c with fixes/iri-string-named-explode-and-varnames.patch.
+270 cases: 234 valid, 36 invalid templates
+  library               right wrong text refused valid accepted invalid  crash
+  py-uritemplate          236          1             0               33      0
+  py-uri-template         265          0             1                4      0
+  js-url-template         228          5             1               36      0
+  js-uri-templates        226          7             1               36      0
+  js-uritemplate          259          8             1                2      0
+  go-yosida95             249         15             4                2      0
+  go-jtacoma              239         15            11                5     11
+  rust-iri-string         269          0             1                0      0
+  rb-addressable          270          0             0                0      0
+  rust-iri-string-fixed    269          0             1                0      0

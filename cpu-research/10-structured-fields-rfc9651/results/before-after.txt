@@ -1,0 +1,26 @@
+Before/after checks for the three patches. "Now equal to Go+Rust" means the fixed library's answer on a
+generated field now equals the answer that Go httpsfv and Rust sfv agree on.
+
+== http_sfv 0.9.9 + fixes/http_sfv-dates-numbers-binary-displaystring-empty.patch
+Suite d263143, my harness:            parsing 1599 -> 1607 of 1607, round trip 724/727 -> 730/730
+The project's own runner (test/test.py, with the d263143 suite, TZ=Asia/Kolkata): 2300 -> 2308 of 2308
+50,000 generated fields: 1,275 answers changed, all 1,275 now equal to Go+Rust, 0 moved away.
+Still different after the fix: 235 Dates outside Python's years 1 to 9999 (RFC 9651 only requires years
+1 to 9999, so failing on them is allowed) and 3 Byte Sequences with extra "=" padding, such as :eg===:.
+
+== structured-headers 2.1.1 + fixes/structured-headers-date-parsing.patch
+(tested by making the same change in the published dist/parser.js; the patch is against src/parser.ts)
+Suite d263143: parsing 1605 -> 1607 of 1607; round trip 689/730 before and after (the 41 left are
+Decimals such as 1.0 that come back as 1, because JavaScript has one number type).
+50,000 generated fields: 5,760 answers changed, 5,666 now equal to Go+Rust, 0 moved away; the other 94
+are fields where Go and Rust disagree (base64 padding). Still different: 207 Dates beyond what a
+JavaScript Date can hold, which now fail parsing instead of becoming "Invalid Date" and "@NaN".
+The project's own tests were not run: they need its dev dependencies (TypeScript, base32 packages).
+
+== structured-field-values main (d5ebb51) + fixes/structured-field-values-date-and-string.patch
+Suite d263143: parsing 1594 -> 1597 of 1607 (npm 2.0.4: 1576). The 10 still failing are Display Strings,
+which this library reads as plain strings (it describes itself as RFC 8941 plus the Date type).
+50,000 generated fields: 583 answers changed, 375 now equal to Go+Rust, 1 moved away, 207 other. The 207
+are Dates a JavaScript Date cannot hold, which now fail parsing; the 1 "away" is a Dictionary where such
+a Date sits in a member that a later duplicate key replaces, so the whole field now fails.
+The project's own tests were not run: they need its dev dependency hi-base32.

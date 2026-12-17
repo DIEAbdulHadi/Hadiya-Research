@@ -1,0 +1,75 @@
+diff --git a/packages/cbor/lib/encoder.js b/packages/cbor/lib/encoder.js
+index 62f9d5e..8c463f9 100644
+--- a/packages/cbor/lib/encoder.js
++++ b/packages/cbor/lib/encoder.js
+@@ -466,6 +466,14 @@ class Encoder extends stream.Transform {
+    * @ignore
+    */
+   _pushTag(tag) {
++    if (typeof tag === 'bigint') {
++      if (tag <= Number.MAX_SAFE_INTEGER) {
++        return this._pushInt(Number(tag), MT.TAG);
++      }
++      return this._pushUInt8((MT.TAG << 5) | NUMBYTES.EIGHT) &&
++        this._pushUInt32BE(Number(tag >> 32n)) &&
++        this._pushUInt32BE(Number(tag & 0xffffffffn));
++    }
+     return this._pushInt(tag, MT.TAG);
+   }
+ 
+diff --git a/packages/cbor/lib/tagged.js b/packages/cbor/lib/tagged.js
+index 9a717ac..d41bcab 100644
+--- a/packages/cbor/lib/tagged.js
++++ b/packages/cbor/lib/tagged.js
+@@ -282,10 +282,15 @@ class Tagged {
+     this.tag = tag;
+     this.value = value;
+     this.err = err;
+-    if (typeof this.tag !== 'number') {
++    // A tag number is any unsigned 64-bit integer (RFC 8949 section 3.4). The decoder gives a number up to
++    // Number.MAX_SAFE_INTEGER and a bigint above it.
++    if (typeof this.tag === 'bigint') {
++      if ((this.tag < 0n) || (this.tag > 0xffffffffffffffffn)) {
++        throw new Error(`Tag must be a positive integer: ${this.tag}`);
++      }
++    } else if (typeof this.tag !== 'number') {
+       throw new Error(`Invalid tag type (${typeof this.tag})`);
+-    }
+-    if ((this.tag < 0) || ((this.tag | 0) !== this.tag)) {
++    } else if ((this.tag < 0) || !Number.isSafeInteger(this.tag)) {
+       throw new Error(`Tag must be a positive integer: ${this.tag}`);
+     }
+   }
+diff --git a/packages/cbor/test/tagged.ava.js b/packages/cbor/test/tagged.ava.js
+index 3baf747..c9474cd 100644
+--- a/packages/cbor/test/tagged.ava.js
++++ b/packages/cbor/test/tagged.ava.js
+@@ -18,6 +18,28 @@ test('edges', t => {
+   t.throws(() => new cbor.Tagged(-11, 'one'));
+   t.throws(() => new cbor.Tagged(1.1, 'one'));
+   t.throws(() => new cbor.Tagged('zero', 'one'));
++  t.throws(() => new cbor.Tagged(2 ** 53, 'one'));
++  t.throws(() => new cbor.Tagged(-1n, 'one'));
++  t.throws(() => new cbor.Tagged(2n ** 64n, 'one'));
++});
++
++test('tag numbers of 2^31 and above', t => {
++  // Every unsigned 64-bit integer is a tag number (RFC 8949 section 3.4).
++  for (const [hex, tag] of [
++    ['da7fffffff00', 0x7fffffff],
++    ['da8000000000', 0x80000000],
++    ['daffffffff00', 0xffffffff],
++    ['db000000010000000000', 2 ** 32],
++    ['db001fffffffffffff00', Number.MAX_SAFE_INTEGER],
++    ['db002000000000000000', 2n ** 53n],
++    ['dbffffffffffffffff00', 0xffffffffffffffffn],
++  ]) {
++    const d = cbor.decode(hex, 'hex');
++    t.true(d instanceof cbor.Tagged, hex);
++    t.is(d.tag, tag);
++    t.is(d.value, 0);
++    t.is(cbor.encode(new cbor.Tagged(tag, 0)).toString('hex'), hex);
++  }
+ });
+ 
+ test('convert', t => {

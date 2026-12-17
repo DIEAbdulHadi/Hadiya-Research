@@ -1,0 +1,9 @@
+tuned membalancer {'tau': 0.1} mean log ratio -0.448
+tuned hadiya {'H': 1, 'z': 8, 'k': 2} mean log ratio -0.448
+
+Held-out seeds 10-39: collection time relative to a fixed growth factor at the same memory (lower is better)
+rule              lean    middle     roomy      mean
+membalancer      0.543     0.584     0.747     0.619
+hadiya           0.538     0.577     0.748     0.615
+oracle           0.535     0.575     0.751     0.613
+log ratio hadiya minus membalancer: lean -0.010 (se 0.001), middle -0.013 (se 0.001), roomy +0.001 (se 0.002)

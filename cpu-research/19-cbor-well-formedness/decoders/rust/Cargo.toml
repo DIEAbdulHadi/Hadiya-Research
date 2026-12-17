@@ -1,0 +1,10 @@
+[package]
+name = "cbordec"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+ciborium = "0.2"
+minicbor = { version = "2", features = ["std", "half"] }
+serde_json = "1"
+hex = "0.4"

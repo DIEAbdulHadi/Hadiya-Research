@@ -1,0 +1,65 @@
+diff --git a/patch.ts b/patch.ts
+index bb4e6ac..79df629 100644
+--- a/patch.ts
++++ b/patch.ts
+@@ -296,7 +296,9 @@ export function test(object: any, operation: TestOperation, options?: Options):
+     return new InvalidOperationError(operation)
+   }
+   const endpoint = Pointer.fromJSON(operation.path).evaluate(object)
+-  if (!isEqual(endpoint.value, operation.value)) {
++  // RFC 6902 §4.6: a test operation MUST contain a "value" member, so a test without one fails. Comparing
++  // instead let a test of a missing location with no "value" pass, because both sides were undefined.
++  if (operation.value === undefined || !isEqual(endpoint.value, operation.value)) {
+     return new TestError(endpoint.value, operation.value)
+   }
+   return null
+diff --git a/pointer.ts b/pointer.ts
+index 91851c9..266434f 100644
+--- a/pointer.ts
++++ b/pointer.ts
+@@ -51,6 +51,8 @@ export class Pointer {
+   `path` *must* be a properly escaped string.
+   */
+   static fromJSON(path: string): Pointer {
++    // RFC 6901 §3: "~" may only appear as "~0" or "~1"
++    if (/~(?![01])/.test(path)) throw new Error(`Invalid JSON Pointer: ${path}`)
+     const tokens = path.split('/').map(unescapeToken)
+     if (tokens[0] !== '') throw new Error(`Invalid JSON Pointer: ${path}`)
+     return new Pointer(tokens)
+diff --git a/test/patch.ts b/test/patch.ts
+index f579c96..9a3696d 100644
+--- a/test/patch.ts
++++ b/test/patch.ts
+@@ -475,3 +475,14 @@ test('move succeeds at the terminal dash', t => {
+   t.deepEqual(results, [null])
+   t.deepEqual(object, {bar: [1, 2, 'S']})
+ })
++
++test('test without a value fails, even at a missing location', t => {
++  const user = {a: 1}
++  const results = applyPatch(user, [
++    {op: 'test', path: '/missing'} as any,
++    {op: 'test', path: '/a'} as any,
++  ])
++  t.deepEqual(results.map(resultName), ['TestError', 'TestError'])
++  t.deepEqual(applyPatch(user, [{op: 'test', path: '/missing', value: null}]).map(resultName), ['TestError'])
++  t.deepEqual(applyPatch(user, [{op: 'test', path: '/a', value: 1}]).map(resultName), [null])
++})
+diff --git a/test/pointer.ts b/test/pointer.ts
+index 84c00cd..32dafbe 100644
+--- a/test/pointer.ts
++++ b/test/pointer.ts
+@@ -114,3 +114,13 @@ test('Pointer#set not found', t => {
+   Pointer.fromJSON('/notfound/subobj/c').set(input, 'C')
+   t.deepEqual(input, original, 'should not mutate object if parent not found')
+ })
++
++test('Pointer.fromJSON rejects a "~" that is not "~0" or "~1"', t => {
++  for (const path of ['/~', '/~2', '/m~n', '/a/b~']) {
++    const error = t.throws(() => {
++      Pointer.fromJSON(path)
++    })
++    t.regex(error.message, /Invalid JSON Pointer/, `${path} should be rejected`)
++  }
++  t.deepEqual(Pointer.fromJSON('/m~0n/a~1b/~01').tokens, ['', 'm~n', 'a/b', '~1'])
++})

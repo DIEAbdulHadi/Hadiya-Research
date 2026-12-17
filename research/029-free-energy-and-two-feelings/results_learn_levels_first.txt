@@ -1,0 +1,11 @@
+029b: learning the spell levels from her own life (tuned on seeds 0-9; scored on 10-39)
+
+worker                                   squared error  surprise       vs fixed filter
+fixed filter (tuned)                            0.8109     2.122                      
+two feelings, told the levels                   0.6639     1.797   -0.1469 (se 0.0075)
+two feelings, learning the levels               1.1065     1.940   +0.2957 (se 0.0616)
+knows the truth (ceiling)                       0.4892     1.734   -0.3217 (se 0.0115)
+
+learning vs told the levels: +0.4426 (se 0.0623)
+settings: learning {'k': 3, 'n0': 1000, 'hz': 0.02}; told {'hz': 0.0025}; filter {'q': 1, 'r': 4}
+levels she ended with on seed 10: change 0.787 / 2.699 (true 0.01 / 1), fog 0.609 / 6.330 (true 0.25 / 4)

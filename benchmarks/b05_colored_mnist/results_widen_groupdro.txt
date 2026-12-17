@@ -1,0 +1,5 @@
+groupdro {'eta': 0.0003}      train-env validation 0.8442  test 0.1458
+groupdro {'eta': 0.001}       train-env validation 0.8440  test 0.1480
+groupdro {'eta': 0.003}       train-env validation 0.8428  test 0.1556
+groupdro {'eta': 0.01}        train-env validation 0.8380  test 0.1883
+groupdro chose {'eta': 0.0003}: test 0.1458 +- 0.0109 (per seed [0.1764, 0.167, 0.1304, 0.1341, 0.121])

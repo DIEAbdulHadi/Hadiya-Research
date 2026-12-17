@@ -1,0 +1,20 @@
+diff --git a/src/v2_parser.rs b/src/v2_parser.rs
+index 3551732..2dd4afd 100644
+--- a/src/v2_parser.rs
++++ b/src/v2_parser.rs
+@@ -953,10 +953,14 @@ pub(crate) fn identifier(input: &mut Input<'_>) -> PResult<KdlIdentifier> {
+     Ok(ident)
+ }
+ 
+-/// `identifier-string := unambiguous-ident | signed-ident | dotted-ident`
++/// `identifier-string := (unambiguous-ident | signed-ident | dotted-ident) - disallowed-keyword-identifiers`
++///
++/// The keyword check in `unambiguous_ident` cannot see `-inf`, which is a `signed-ident`, so it is
++/// repeated here for the whole identifier.
+ fn identifier_string(input: &mut Input<'_>) -> PResult<KdlValue> {
+     alt((unambiguous_ident, signed_ident, dotted_ident))
+         .take()
++        .verify(|s: &str| !matches!(s, "true" | "false" | "null" | "inf" | "-inf" | "nan"))
+         .map(|s| KdlValue::String(s.into()))
+         .parse_next(input)
+ }

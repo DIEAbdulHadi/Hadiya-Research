@@ -1,0 +1,6 @@
+23, her settings widened; best on seeds 0-9: {'h': 5, 'forgive': 0.5}
+  none       hadiya 0.933   hadiya - fltrust -0.0026 (se 0.0009)
+  signflip   hadiya 0.930   hadiya - fltrust +0.0148 (se 0.0031)
+  alie       hadiya 0.936   hadiya - fltrust -0.0002 (se 0.0008)
+  labelflip  hadiya 0.928   hadiya - fltrust +0.0056 (se 0.0016)
+  sleeper    hadiya 0.934   hadiya - fltrust -0.0006 (se 0.0009)

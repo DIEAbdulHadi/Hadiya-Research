@@ -1,0 +1,17 @@
+21: flaky tests (cost per commit = 10 x real failures judged flaky + 3 x flaky failures judged real + 0.2 x reruns)
+tuned on seeds 0-9, scored on seeds 10-39
+
+rule           cost  bugs slipped  false blocks   reruns   settings
+trust         6.180         0.000         2.060     0.00   {}
+deflaker      0.610         0.004         0.190     0.00   {}
+deflaker+r    2.223         0.001         0.613     1.88   {}
+rerun         2.662         0.063         0.471     3.11   {'k': 1}
+cluster       1.513         0.002         0.497     0.00   {'m': 2}
+history       0.571         0.000         0.190     0.00   {'q': 0.005}
+hadiya        0.591         0.001         0.190     0.07   {'h': 80, 'theta': 1.5, 'm': 1, 'pair': 1}
+  hadiya - trust       -5.589 (se 0.111)
+  hadiya - deflaker    -0.019 (se 0.020)
+  hadiya - deflaker+r  -1.632 (se 0.044)
+  hadiya - rerun       -2.071 (se 0.058)
+  hadiya - cluster     -0.922 (se 0.018)
+  hadiya - history     +0.020 (se 0.006)

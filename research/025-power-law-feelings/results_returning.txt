@@ -1,0 +1,10 @@
+025d: old trouble returns after long quiet (300 random joint settings per worker; tuned on 0-9, scored on 10-39)
+
+forming timers      held-out    11082   {'T': 10, 'a': 0.06, 'base': 0.15, 'n': 5}
+half-life feeling   held-out    11210   {'T': 800, 'a': 0.125, 'base': 0.15, 'hl': 10, 'k': 0.002}
+two half-lives      held-out    11311   {'T': 25, 'a': 0.125, 'base': 0.1, 'hl': 80, 'hl2': 1280, 's': 0.01, 'k': 0.125}
+power-law feeling   held-out    11002   {'T': 50, 'a': 0.5, 'base': 0.15, 't0': 80, 'nu': 4, 'k': 0.002}
+
+half-life feeling minus forming timers: +129 (se 118)
+two half-lives minus forming timers: +230 (se 128)
+power-law feeling minus forming timers: -79 (se 113)

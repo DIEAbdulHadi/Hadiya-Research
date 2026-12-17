@@ -1,0 +1,15 @@
+Her memory of moments, in C
+
+1. Living: 1,000,000 moments appended, each sealed into the chain: 0.47 s (2144819 moments a second, without forcing each to disk), journal 64.0 MB
+2. Recall of all 50000 subjects in 0.046 s: I remember and right 100.0%, I remember and wrong 0.00%, I don't know 0.0%
+3. Waking after a clean stop: 1000000 moments checked and kept in 0.24 s; first bad record: -1 (none)
+4. Power cut mid-write (half a record at the end): woke with 1000000 moments, the torn half cut off
+5. One value changed by someone at moment 400000: on waking the chain breaks at 400000; she trusts the 400000 moments before it and keeps the rest aside, untrusted, without deleting them
+6. A forger changes moment 500 and re-seals it: the next record no longer links to it; chain breaks at 501
+7. A forger changes moment 500 and re-seals every moment after it: the chain is whole (first bad -1), but the seal kept in a second place disagrees: caught and the peer's seal disagrees: caught
+8. The forger also replaces the seal in her second place: second place agrees, peer disagrees: caught
+9. The forger also reaches the peer: second place agrees, peer agrees (not caught: the limit of this design)
+   Moments after her newest seal (up to 100 here) are not covered by any seal: seal often for moments that matter.
+
+Note: in this life each subject has about 16 lived moments and 90% of moments are true, so a clear majority is always right; open problem 8 tests the hard case.
+Limit: a forger who reaches her journal, her second place and every peer together is not caught.

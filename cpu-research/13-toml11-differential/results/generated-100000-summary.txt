@@ -1,0 +1,41 @@
+== Released versions (tomlkit 0.15.3)
+100000 documents: all accept 11213, all reject 87651, accept/reject split 1136, accepted but values differ 22
+crashes: {}
+  tomli                alone accepting     0  alone rejecting     0  alone on value     0
+  tomlkit              alone accepting   390  alone rejecting     1  alone on value     0
+  rtoml                alone accepting     0  alone rejecting     0  alone on value     0
+  js-toml              alone accepting     0  alone rejecting     0  alone on value     0
+  toml-eslint-parser   alone accepting    51  alone rejecting     0  alone on value     0
+  smol-toml            alone accepting   103  alone rejecting     0  alone on value    16
+  burntsushi           alone accepting   297  alone rejecting     0  alone on value     5
+  go-toml              alone accepting     0  alone rejecting     0  alone on value     0
+  rust-toml            alone accepting     0  alone rejecting     0  alone on value     0
+  tomlc17              alone accepting     0  alone rejecting    41  alone on value     0
+
+== tomlkit main (cb9cb4c), others released
+100000 documents: all accept 11213, all reject 88040, accept/reject split 747, accepted but values differ 22
+crashes: {}
+  tomli                alone accepting     0  alone rejecting     0  alone on value     0
+  tomlkit              alone accepting     1  alone rejecting     1  alone on value     0
+  rtoml                alone accepting     0  alone rejecting     0  alone on value     0
+  js-toml              alone accepting     0  alone rejecting     0  alone on value     0
+  toml-eslint-parser   alone accepting    51  alone rejecting     0  alone on value     0
+  smol-toml            alone accepting   103  alone rejecting     0  alone on value    16
+  burntsushi           alone accepting   297  alone rejecting     0  alone on value     5
+  go-toml              alone accepting     0  alone rejecting     0  alone on value     0
+  rust-toml            alone accepting     0  alone rejecting     0  alone on value     0
+  tomlc17              alone accepting     0  alone rejecting    41  alone on value     0
+
+== tomlkit main, smol-toml + js-toml + toml-eslint-parser with my patches
+100000 documents: all accept 11213, all reject 88040, accept/reject split 747, accepted but values differ 5
+crashes: {}
+  tomli                alone accepting     0  alone rejecting     0  alone on value     0
+  tomlkit              alone accepting     1  alone rejecting     1  alone on value     0
+  rtoml                alone accepting     0  alone rejecting     0  alone on value     0
+  js-toml              alone accepting     0  alone rejecting     0  alone on value     0
+  toml-eslint-parser   alone accepting    51  alone rejecting     0  alone on value     0
+  smol-toml            alone accepting   103  alone rejecting     0  alone on value     0
+  burntsushi           alone accepting   297  alone rejecting     0  alone on value     5
+  go-toml              alone accepting     0  alone rejecting     0  alone on value     0
+  rust-toml            alone accepting     0  alone rejecting     0  alone on value     0
+  tomlc17              alone accepting     0  alone rejecting    41  alone on value     0

@@ -1,0 +1,64 @@
+diff --git a/ext/cbor/unpacker.c b/ext/cbor/unpacker.c
+index 90af3c1..3f11942 100644
+--- a/ext/cbor/unpacker.c
++++ b/ext/cbor/unpacker.c
+@@ -359,6 +359,16 @@ static int read_primitive(msgpack_unpacker_t* uk)
+     int ai = IB_AI(ib);
+     uint64_t val = ai;
+ 
++    /* Inside an indefinite-length string, only definite-length strings of the
++       same major type (or the break) may follow (RFC 8949, section 3.2.3). */
++    if (!msgpack_unpacker_stack_is_empty(uk)) {
++        msgpack_unpacker_stack_t* top = _msgpack_unpacker_stack_top(uk);
++        if (top->type == STACK_TYPE_STRING_INDEF && ib != 0xff &&
++            ((ib & 0xe0) != (0x40 | (int)top->count) || ai == AI_INDEF)) {
++            return PRIMITIVE_INVALID_BYTE;
++        }
++    }
++
+     switch (ib >> 2) {
+     CASE_IMM(MT_UNSIGNED): // Positive Fixnum
+       return object_complete(uk, INT2FIX(ai));
+@@ -460,6 +470,10 @@ static int read_primitive(msgpack_unpacker_t* uk)
+               return object_complete(uk, rb_float_new(castbuf.d));
+             }
+         default:
++          /* The two-byte form of a simple value below 32 is not
++             well-formed (RFC 8949, section 3.3). */
++          if (val < 32)
++            return PRIMITIVE_INVALID_BYTE;
+           return object_complete(uk, rb_struct_new(rb_cCBOR_Simple, INT2FIX(val)));
+       }
+     CASE_INDEF(MT_BYTES): CASE_INDEF(MT_TEXT):           /* handle string */
+diff --git a/spec/unpacker_spec.rb b/spec/unpacker_spec.rb
+index 6accaa8..f2b0c6f 100644
+--- a/spec/unpacker_spec.rb
++++ b/spec/unpacker_spec.rb
+@@ -256,5 +256,26 @@ describe Unpacker do
+ 
+     parsed.should == true
+   end
+-end
+ 
++  it 'refuses the two-byte form of a simple value below 32 (RFC 8949 section 3.3)' do
++    ["\xF8\x00", "\xF8\x01", "\xF8\x14", "\xF8\x18", "\xF8\x1F"].each do |b|
++      lambda {
++        CBOR.decode(b.b)
++      }.should raise_error(MessagePack::MalformedFormatError)
++    end
++    CBOR.decode("\xF8\x20".b).should == CBOR::Simple.new(32)
++    CBOR.decode("\xF8\xFF".b).should == CBOR::Simple.new(255)
++  end
++
++  it 'refuses chunks of an indefinite-length string that are not definite-length strings of its type' do
++    ["\x5F\x5F\x41\x00\xFF\xFF", "\x7F\x7F\x61\x00\xFF\xFF", "\x5F\x61\x00\xFF", "\x7F\x41\x00\xFF",
++     "\x5F\x00\xFF", "\x5F\xD8\x20\x41\x00\xFF"].each do |b|
++      lambda {
++        CBOR.decode(b.b)
++      }.should raise_error(MessagePack::MalformedFormatError)
++    end
++    CBOR.decode("\x5F\x42\x01\x02\x43\x03\x04\x05\xFF".b).should == "\x01\x02\x03\x04\x05".b
++    CBOR.decode("\x7F\x65strea\x64ming\xFF".b).should == "streaming"
++    CBOR.decode("\x82\x7F\x61a\xFF\x5F\xFF".b).should == ["a", "".b]
++  end
++end

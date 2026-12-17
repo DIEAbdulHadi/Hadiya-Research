@@ -1,0 +1,14 @@
+diff --git a/parser/parser.go b/parser/parser.go
+index 5d79907..22cd88c 100644
+--- a/parser/parser.go
++++ b/parser/parser.go
+@@ -343,6 +343,9 @@ func (p *parser) parseFlowMap(ctx *context) (*ast.MappingNode, error) {
+ 
+ 		var entryTk *Token
+ 		if tk.Type() == token.CollectEntryType {
++			if isFirst {
++				return nil, errors.ErrSyntax("expected map element, but found ','", tk.RawToken())
++			}
+ 			entryTk = tk
+ 			ctx.goNext()
+ 		} else if !isFirst {

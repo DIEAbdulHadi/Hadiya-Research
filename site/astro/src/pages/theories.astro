@@ -1,0 +1,7 @@
+---
+import Page from '../layouts/Page.astro';
+import body from '../bodies/theories.html?raw';
+const title = "Theories | DIEHadiya Research";
+const description = "Every theory about her, each labelled by what happened to it: proposed, simulated, held, partly held, or failed. Every tested theory has its code in the re";
+---
+<Page title={title} description={description}><Fragment set:html={body} /></Page>

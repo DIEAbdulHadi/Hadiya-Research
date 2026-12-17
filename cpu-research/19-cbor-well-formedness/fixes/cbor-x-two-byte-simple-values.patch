@@ -1,0 +1,34 @@
+diff --git a/decode.js b/decode.js
+index 20ade13..59c52c1 100644
+--- a/decode.js
++++ b/decode.js
+@@ -292,6 +292,8 @@ export function read() {
+ 			case 0x18:
+ 				if (position >= srcEnd) throw endOfCBORError()
+ 				token = src[position++]
++				// RFC 8949 section 3.3: simple values 0 to 31 must use the one-byte form, so f8 00 to f8 1f is not well-formed
++				if (majorType == 7 && token < 0x20) throw new Error('Invalid two-byte encoding of simple value ' + token)
+ 				break
+ 			case 0x19:
+ 				if (majorType == 7) {
+diff --git a/tests/test.js b/tests/test.js
+index b8db6a0..f1cb5e5 100644
+--- a/tests/test.js
++++ b/tests/test.js
+@@ -171,6 +171,16 @@ suite('CBOR basic tests', function(){
+ 		assert.deepEqual(CBOR.decode(Buffer.from('bf616101ff', 'hex')), { a: 1 })
+ 	})
+ 
++	test('two-byte encoding of a simple value below 32', function() {
++		// f8 14 to f8 17 used to decode as false, true, null and undefined
++		for (let v = 0; v < 32; v++)
++			assert.throws(() => CBOR.decode(Buffer.from([0xf8, v])))
++		assert.throws(() => CBOR.decode(Buffer.from('82f81501', 'hex')))
++		assert.strictEqual(CBOR.decode(Buffer.from('f5', 'hex')), true)
++		assert.strictEqual(CBOR.decode(Buffer.from('f4', 'hex')), false)
++		assert.strictEqual(CBOR.decode(Buffer.from('f6', 'hex')), null)
++	})
++
+ 	test('overlong encoding', function() {
+ 		const payload = Buffer.from([0x62, 0xc0, 0xaf])
+ 		const result = CBOR.decode(payload)

@@ -1,0 +1,161 @@
+in_dist,ood,method,seed,value
+mnist,fashion,msp,2,0.808604635
+mnist,fashion,msp,3,0.854420815
+mnist,fashion,msp,4,0.8314241849999999
+mnist,fashion,msp,5,0.8459527200000001
+mnist,fashion,msp,6,0.829741195
+mnist,fashion,energy,2,0.75801659
+mnist,fashion,energy,3,0.8191383449999999
+mnist,fashion,energy,4,0.761024
+mnist,fashion,energy,5,0.8215330999999999
+mnist,fashion,energy,6,0.80972989
+mnist,fashion,mahalanobis,2,0.9352516100000001
+mnist,fashion,mahalanobis,3,0.92295933
+mnist,fashion,mahalanobis,4,0.93856525
+mnist,fashion,mahalanobis,5,0.93112616
+mnist,fashion,mahalanobis,6,0.92931818
+mnist,fashion,ensemble,2,0.8276414049999999
+mnist,fashion,ensemble,3,0.8481412349999999
+mnist,fashion,ensemble,4,0.82908654
+mnist,fashion,ensemble,5,0.8407666599999999
+mnist,fashion,ensemble,6,0.8368536499999999
+mnist,fashion,knn,2,0.97204121
+mnist,fashion,knn,3,0.977532555
+mnist,fashion,knn,4,0.97918628
+mnist,fashion,knn,5,0.981852985
+mnist,fashion,knn,6,0.9832262450000001
+mnist,fashion,knn_pixels,2,0.9489337800000001
+mnist,fashion,knn_pixels,3,0.972389685
+mnist,fashion,knn_pixels,4,0.949655805
+mnist,fashion,knn_pixels,5,0.9723648299999998
+mnist,fashion,knn_pixels,6,0.969122335
+mnist,fashion,knn_combo,2,0.9800971900000001
+mnist,fashion,knn_combo,3,0.984883325
+mnist,fashion,knn_combo,4,0.986426485
+mnist,fashion,knn_combo,5,0.9876851899999999
+mnist,fashion,knn_combo,6,0.985412875
+mnist,fashion,hadiya,2,0.98373804
+mnist,fashion,hadiya,3,0.9864620799999999
+mnist,fashion,hadiya,4,0.98645908
+mnist,fashion,hadiya,5,0.9880645299999998
+mnist,fashion,hadiya,6,0.9866608350000001
+mnist,uniform noise,msp,2,0.944026475
+mnist,uniform noise,msp,3,0.8796371
+mnist,uniform noise,msp,4,0.96164375
+mnist,uniform noise,msp,5,0.967175925
+mnist,uniform noise,msp,6,0.956812325
+mnist,uniform noise,energy,2,0.8842218749999999
+mnist,uniform noise,energy,3,0.9500977500000001
+mnist,uniform noise,energy,4,0.9160839000000001
+mnist,uniform noise,energy,5,0.9602008999999999
+mnist,uniform noise,energy,6,0.968546375
+mnist,uniform noise,mahalanobis,2,0.9997161
+mnist,uniform noise,mahalanobis,3,0.9999989
+mnist,uniform noise,mahalanobis,4,1.0
+mnist,uniform noise,mahalanobis,5,0.9999949
+mnist,uniform noise,mahalanobis,6,0.9998622500000001
+mnist,uniform noise,ensemble,2,0.9778410000000001
+mnist,uniform noise,ensemble,3,0.9905831999999999
+mnist,uniform noise,ensemble,4,0.9924540000000002
+mnist,uniform noise,ensemble,5,0.99205915
+mnist,uniform noise,ensemble,6,0.9957108000000001
+mnist,uniform noise,knn,2,0.9988388000000001
+mnist,uniform noise,knn,3,0.9999108999999999
+mnist,uniform noise,knn,4,0.9999477999999999
+mnist,uniform noise,knn,5,0.9991843
+mnist,uniform noise,knn,6,0.9986480999999999
+mnist,uniform noise,knn_pixels,2,0.9999995
+mnist,uniform noise,knn_pixels,3,1.0
+mnist,uniform noise,knn_pixels,4,0.9999895
+mnist,uniform noise,knn_pixels,5,1.0
+mnist,uniform noise,knn_pixels,6,1.0
+mnist,uniform noise,knn_combo,2,0.9999985499999999
+mnist,uniform noise,knn_combo,3,1.0
+mnist,uniform noise,knn_combo,4,1.0
+mnist,uniform noise,knn_combo,5,0.9999917500000001
+mnist,uniform noise,knn_combo,6,0.9999542
+mnist,uniform noise,hadiya,2,0.9999549499999999
+mnist,uniform noise,hadiya,3,1.0
+mnist,uniform noise,hadiya,4,1.0
+mnist,uniform noise,hadiya,5,0.99999975
+mnist,uniform noise,hadiya,6,0.9999998999999999
+fashion,mnist,msp,2,0.8371214499999999
+fashion,mnist,msp,3,0.8141460699999999
+fashion,mnist,msp,4,0.784889845
+fashion,mnist,msp,5,0.832990905
+fashion,mnist,msp,6,0.8070612100000001
+fashion,mnist,energy,2,0.9581628400000002
+fashion,mnist,energy,3,0.9349934049999999
+fashion,mnist,energy,4,0.9316684000000001
+fashion,mnist,energy,5,0.94835901
+fashion,mnist,energy,6,0.8864594
+fashion,mnist,mahalanobis,2,0.9464114400000001
+fashion,mnist,mahalanobis,3,0.9344344499999999
+fashion,mnist,mahalanobis,4,0.9338150700000001
+fashion,mnist,mahalanobis,5,0.9196312900000001
+fashion,mnist,mahalanobis,6,0.93046118
+fashion,mnist,ensemble,2,0.8497665149999999
+fashion,mnist,ensemble,3,0.83739166
+fashion,mnist,ensemble,4,0.83457456
+fashion,mnist,ensemble,5,0.84757545
+fashion,mnist,ensemble,6,0.850438035
+fashion,mnist,knn,2,0.9980260899999999
+fashion,mnist,knn,3,0.9976156799999999
+fashion,mnist,knn,4,0.9976622150000001
+fashion,mnist,knn,5,0.9975069
+fashion,mnist,knn,6,0.99682803
+fashion,mnist,knn_pixels,2,0.99511139
+fashion,mnist,knn_pixels,3,0.9946541999999999
+fashion,mnist,knn_pixels,4,0.9948891099999999
+fashion,mnist,knn_pixels,5,0.9948883800000002
+fashion,mnist,knn_pixels,6,0.994391425
+fashion,mnist,knn_combo,2,0.9990258700000001
+fashion,mnist,knn_combo,3,0.99883431
+fashion,mnist,knn_combo,4,0.998861365
+fashion,mnist,knn_combo,5,0.99883921
+fashion,mnist,knn_combo,6,0.99828262
+fashion,mnist,hadiya,2,0.9991282499999999
+fashion,mnist,hadiya,3,0.99914473
+fashion,mnist,hadiya,4,0.99914374
+fashion,mnist,hadiya,5,0.998987425
+fashion,mnist,hadiya,6,0.9989553400000001
+fashion,uniform noise,msp,2,0.209279425
+fashion,uniform noise,msp,3,0.359312525
+fashion,uniform noise,msp,4,0.436650175
+fashion,uniform noise,msp,5,0.3188145
+fashion,uniform noise,msp,6,0.376067625
+fashion,uniform noise,energy,2,0.517964275
+fashion,uniform noise,energy,3,0.38330382500000004
+fashion,uniform noise,energy,4,0.432126575
+fashion,uniform noise,energy,5,0.2749684
+fashion,uniform noise,energy,6,0.4172218
+fashion,uniform noise,mahalanobis,2,0.9973471999999999
+fashion,uniform noise,mahalanobis,3,0.9992454
+fashion,uniform noise,mahalanobis,4,0.99719335
+fashion,uniform noise,mahalanobis,5,0.9979797499999998
+fashion,uniform noise,mahalanobis,6,0.9984408499999999
+fashion,uniform noise,ensemble,2,0.522639375
+fashion,uniform noise,ensemble,3,0.39274137499999995
+fashion,uniform noise,ensemble,4,0.40411647500000003
+fashion,uniform noise,ensemble,5,0.356944775
+fashion,uniform noise,ensemble,6,0.40431455
+fashion,uniform noise,knn,2,0.936020725
+fashion,uniform noise,knn,3,0.974492025
+fashion,uniform noise,knn,4,0.909855225
+fashion,uniform noise,knn,5,0.9212412
+fashion,uniform noise,knn,6,0.920747925
+fashion,uniform noise,knn_pixels,2,0.95017675
+fashion,uniform noise,knn_pixels,3,0.9521549999999999
+fashion,uniform noise,knn_pixels,4,0.944689525
+fashion,uniform noise,knn_pixels,5,0.9566143500000001
+fashion,uniform noise,knn_pixels,6,0.940472575
+fashion,uniform noise,knn_combo,2,0.9584331
+fashion,uniform noise,knn_combo,3,0.9714243
+fashion,uniform noise,knn_combo,4,0.9479735499999999
+fashion,uniform noise,knn_combo,5,0.9595573499999999
+fashion,uniform noise,knn_combo,6,0.9463036250000001
+fashion,uniform noise,hadiya,2,0.960305975
+fashion,uniform noise,hadiya,3,0.967919
+fashion,uniform noise,hadiya,4,0.9690734249999999
+fashion,uniform noise,hadiya,5,0.9634121
+fashion,uniform noise,hadiya,6,0.9539413999999999

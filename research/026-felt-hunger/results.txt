@@ -1,0 +1,29 @@
+026: felt hunger (600 random joint settings each from widened ranges; tuned on seeds 0-9, scored on 10-39)
+sanity: seed 0 sun = 541 Wh a day on average; body alone needs 192 Wh awake all day
+
+tuned cable     train    9159  edges []  {'lam': 0.1, 'S': 2, 'b': 0.6, 'mk': 0.5, 'rq': 1000000000.0, 'cap': 600.0}
+tuned saver     train   11037  edges []  {'lam': 0.1, 'S': 6, 'b': 0.6, 'mk': 0.25, 'rq': 0.2, 'a': 0.9, 'r': 0.4, 'm': 200, 'cap': 600.0}
+tuned hunger    train   10957  edges []  {'lam': 0.07, 'S': 2, 'b': 0.4, 'mk': 0.5, 'rq': 0.2, 'a': 0.8, 'k': 2, 'cap': 600.0}
+tuned forecast  train   11248  edges []  {'lam': 0.02, 'S': 8, 'b': 0.8, 'mk': 0.25, 'rq': 0.8, 'a': 0.95, 'k': 5, 'cap': 600.0}
+
+Worker                         held-out value   vs cable mind       vs power-saver
+cable mind (ignores battery)           9309   
+power-saver switch                    11367      +2058 (se 96)
+felt hunger                           11323      +2014 (se 98)        -45 (se 59)
+hunger + forecast                     11631      +2322 (se 88)       +264 (se 39)
+cable mind, steady supply (same yearly energy)        19844     +10535 (se 198)   {'lam': 0.07, 'S': 6, 'b': 0.9, 'mk': 0.1, 'rq': 0.2, 'cap': 600.0}
+cable mind, unlimited cable           20627     +11318 (se 206)   {'lam': 0.04, 'S': 6, 'b': 0.8, 'mk': 0.1, 'rq': 0.05, 'cap': 600.0}
+
+Bigger reserves (battery size, 300 random joint settings each; held-out value):
+battery   300 Wh   cable mind    5177   hunger + forecast    8245   gain  +3067 (se 104)
+battery   600 Wh   cable mind    9309   hunger + forecast   11631   gain  +2322 (se 88)
+battery  1200 Wh   cable mind   13525   hunger + forecast   14858   gain  +1333 (se 61)
+battery  2400 Wh   cable mind   16312   hunger + forecast   17002   gain   +690 (se 51)
+battery  4800 Wh   cable mind   17857   hunger + forecast   18459   gain   +603 (se 67)
+
+Blackouts a year and behaviour, held-out seeds 10-39 (daytime hours only; hungry: battery under 40% full; fed: over 70%):
+worker     blackouts |  hungry: asleep  depth  kept |  fed: asleep  depth  kept
+cable          120.8 |            0.65   1.41  1.00 |            0.35   1.40  1.00
+saver           24.9 |            0.93   0.00  0.00 |            0.34   1.39  1.00
+hunger          20.5 |            0.93   1.14  1.00 |            0.37   1.50  1.00
+forecast        25.0 |            0.83   1.39  1.00 |            0.42   1.90  1.00

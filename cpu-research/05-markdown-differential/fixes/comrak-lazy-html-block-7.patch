@@ -1,0 +1,48 @@
+diff --git a/src/parser/mod.rs b/src/parser/mod.rs
+index 7a1c38c..17251f2 100644
+--- a/src/parser/mod.rs
++++ b/src/parser/mod.rs
+@@ -1113,7 +1113,7 @@ where
+                     || self.handle_heex_directive_block(container, line)
+                     || self.handle_heex_expression_block(container, line)
+                     || self.handle_heex_block(container, line)
+-                    || self.handle_html_block(container, line)
++                    || self.handle_html_block(container, line, maybe_lazy)
+                     || self.handle_setext_heading(container, line)
+                     || self.handle_thematic_break(container, line, all_matched)
+                     || self.handle_footnote(container, line)
+@@ -1521,8 +1521,13 @@ where
+         true
+     }
+ 
+-    fn handle_html_block(&mut self, container: &mut Node<'a>, line: &str) -> bool {
+-        let Some(matched) = self.detect_html_block(container, line) else {
++    fn handle_html_block(
++        &mut self,
++        container: &mut Node<'a>,
++        line: &str,
++        maybe_lazy: bool,
++    ) -> bool {
++        let Some(matched) = self.detect_html_block(container, line, maybe_lazy) else {
+             return false;
+         };
+ 
+@@ -1540,9 +1545,16 @@ where
+         true
+     }
+ 
+-    fn detect_html_block(&self, container: Node<'a>, line: &str) -> Option<usize> {
++    fn detect_html_block(
++        &self,
++        container: Node<'a>,
++        line: &str,
++        maybe_lazy: bool,
++    ) -> Option<usize> {
+         scanners::html_block_start(&line[self.first_nonspace..]).or_else(|| {
+-            if !node_matches!(container, NodeValue::Paragraph) {
++            // Type 7 cannot interrupt a paragraph, and that includes a paragraph
++            // this line could continue lazily (as in cmark's `!maybe_lazy`).
++            if !node_matches!(container, NodeValue::Paragraph) && !maybe_lazy {
+                 scanners::html_block_start_7(&line[self.first_nonspace..])
+             } else {
+                 None

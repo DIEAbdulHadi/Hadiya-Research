@@ -1,0 +1,68 @@
+[
+{
+"method": "memory:0.5",
+"attack": "trim",
+"seed": 100,
+"lr": 0.1,
+"hold": true,
+"err": 0.04360000044107437,
+"asr": null,
+"rounds": 2000,
+"secs": 3106.5410730838776
+},
+{
+"method": "memory:0.5",
+"attack": "krum",
+"seed": 100,
+"lr": 0.1,
+"hold": true,
+"err": 0.05559999868273735,
+"asr": null,
+"rounds": 2000,
+"secs": 4130.387224435806
+},
+{
+"method": "memory:0.99",
+"attack": "krum",
+"seed": 100,
+"lr": 0.1,
+"hold": true,
+"err": 0.05119999870657921,
+"asr": null,
+"rounds": 2000,
+"secs": 4133.750161409378
+},
+{
+"method": "memory:0.9",
+"attack": "krum",
+"seed": 100,
+"lr": 0.1,
+"hold": true,
+"err": 0.050599999725818634,
+"asr": null,
+"rounds": 2000,
+"secs": 4166.7935264110565
+},
+{
+"method": "memory:0.9",
+"attack": "trim",
+"seed": 100,
+"lr": 0.1,
+"hold": true,
+"err": 0.04740000143647194,
+"asr": null,
+"rounds": 2000,
+"secs": 3094.5583341121674
+},
+{
+"method": "memory:0.99",
+"attack": "trim",
+"seed": 100,
+"lr": 0.1,
+"hold": true,
+"err": 0.04039999842643738,
+"asr": null,
+"rounds": 2000,
+"secs": 2993.2774319648743
+}
+]

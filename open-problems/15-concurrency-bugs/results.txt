@@ -1,0 +1,14 @@
+bug: plain check-then-act (starting balance 60; 4 threads x 20,000 transfers)
+  end 0 0: 0/50 caught, mean 11.2 ms per run
+  end 0 10: 0/50 caught, mean 12.0 ms per run
+  immune 100 0: 29/50 caught, mean 7.7 ms per run
+  immune 10 0: 50/50 caught, mean 2.0 ms per run
+  immune 1 0: 50/50 caught, mean 0.5 ms per run
+  threadsanitizer: 10/10 flagged a race, mean 718.5 ms per run
+bug: locked check-then-act (starting balance 60; 4 threads x 20,000 transfers)
+  end 0 0: 0/50 caught, mean 12.2 ms per run
+  end 0 10: 0/50 caught, mean 14.1 ms per run
+  immune 100 0: 21/50 caught, mean 9.8 ms per run
+  immune 10 0: 50/50 caught, mean 2.6 ms per run
+  immune 1 0: 50/50 caught, mean 0.8 ms per run
+  threadsanitizer: 0/10 flagged a race, mean 79.6 ms per run

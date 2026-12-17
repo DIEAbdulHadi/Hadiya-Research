@@ -1,0 +1,19 @@
+tuned on rotated digits only: msp {} AUROC 0.3391
+tuned on rotated digits only: energy {'T': 5} AUROC 0.2730
+tuned on rotated digits only: mahalanobis {} AUROC 0.9861
+tuned on rotated digits only: knn {'k': 1} AUROC 0.9031
+tuned on rotated digits only: ensemble {} AUROC 0.4276
+tuned on rotated digits only: hadiya {'k': 1, 'g': 0, 'r': 2} AUROC 1.0000
+
+Held-out seeds 10-39. AUROC (higher is better) | FPR at 95% TPR (lower is better). Rotated digits were the only set seen in tuning; the other five were never seen before scoring.
+method       rotated (tuning only)                 noise            near (5-9)          blend of two              inverted             scrambled  mean AUROC  mean FPR
+msp                0.323 |  0.963       0.953 |  0.216       0.937 |  0.339       0.858 |  0.368       0.486 |  0.797       0.884 |  0.447       0.824     0.433
+energy             0.319 |  0.975       0.930 |  0.312       0.916 |  0.382       0.802 |  0.614       0.330 |  0.936       0.843 |  0.610       0.764     0.571
+mahalanobis        0.984 |  0.071       0.998 |  0.002       0.947 |  0.284       0.678 |  0.824       1.000 |  0.000       0.998 |  0.007       0.924     0.223
+knn                0.904 |  0.453       0.998 |  0.005       0.977 |  0.124       0.845 |  0.382       0.992 |  0.043       0.992 |  0.043       0.961     0.119
+ensemble           0.375 |  0.960       0.974 |  0.132       0.949 |  0.287       0.859 |  0.351       0.672 |  0.613       0.932 |  0.305       0.877     0.338
+hadiya             1.000 |  0.000       1.000 |  0.000       0.994 |  0.022       0.834 |  0.471       1.000 |  0.000       1.000 |  0.000       0.966     0.099
+AUROC hadiya minus knn: rotated (tuning only) +0.096 (se 0.013), noise +0.002 (se 0.000), near (5-9) +0.017 (se 0.001), blend of two -0.011 (se 0.002), inverted +0.008 (se 0.002), scrambled +0.008 (se 0.002)
+AUROC hadiya minus mahalanobis: rotated (tuning only) +0.016 (se 0.003), noise +0.002 (se 0.000), near (5-9) +0.047 (se 0.002), blend of two +0.156 (se 0.004), inverted +0.000 (se 0.000), scrambled +0.002 (se 0.001)
+AUROC hadiya minus ensemble: rotated (tuning only) +0.625 (se 0.016), noise +0.026 (se 0.003), near (5-9) +0.044 (se 0.002), blend of two -0.025 (se 0.002), inverted +0.328 (se 0.022), scrambled +0.068 (se 0.012)
+AUROC hadiya minus energy: rotated (tuning only) +0.681 (se 0.030), noise +0.070 (se 0.013), near (5-9) +0.078 (se 0.009), blend of two +0.032 (se 0.005), inverted +0.670 (se 0.036), scrambled +0.157 (se 0.021)

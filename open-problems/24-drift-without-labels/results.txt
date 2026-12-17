@@ -1,0 +1,11 @@
+24: noticing change when answers come 500 samples late (real digits; change at sample 1,000)
+alarm levels set on 60 separate unchanged streams (5% false alarms there), scored on seeds 10-39
+
+detector  false alarms                rotate                  blur                 prior                  swap
+labels            0.00   caught 1.00, delay   668   caught 1.00, delay  1014   caught 0.10, delay   997   caught 1.00, delay   568
+bbsd              0.07   caught 1.00, delay   110   caught 1.00, delay   320   caught 0.30, delay   960   caught 0.03, delay  1180
+hadiya            0.10   caught 1.00, delay   171   caught 1.00, delay   538   caught 0.20, delay   398   caught 0.03, delay   404
+both              0.07   caught 1.00, delay   179   caught 1.00, delay   548   caught 0.27, delay   684   caught 1.00, delay   568
+bbsd+labels          0.00   caught 1.00, delay   120   caught 1.00, delay   320   caught 0.17, delay   877   caught 1.00, delay   581
+
+(caught: share of the 30 streams with an alarm within 1,500 samples after the change; delay: median samples to the alarm)

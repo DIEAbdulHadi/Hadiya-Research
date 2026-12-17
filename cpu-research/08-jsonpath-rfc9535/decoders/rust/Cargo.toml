@@ -1,0 +1,9 @@
+[package]
+name = "jpdec"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde_json_path = "0.7.2"
+jsonpath-rust = "1.0.13"
+serde_json = { version = "1", features = ["preserve_order", "arbitrary_precision"] }

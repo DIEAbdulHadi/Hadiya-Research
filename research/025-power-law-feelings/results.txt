@@ -1,0 +1,13 @@
+025: power-law feelings (cost = 1 per check + 20 per missed mistake; tuned on seeds 0-9, scored on 10-39)
+
+one timescale (bad stretches about 500 minutes)
+worker                mean cost      vs power law   settings
+forming timers            13606    -1190 (se 130)   {'n': 10, 'base': 0.2, 'T': 200, 'a': 0.5}
+half-life feeling         13927      -870 (se 71)   {'hl': 160, 'k': 0.06, 'base': 0.15, 'T': 50, 'a': 0.25}
+power-law feeling         14797                     {'t0': 20, 'nu': 0.5, 'k': 0.25, 'base': 0.15, 'T': 50, 'a': 0.5}
+
+many timescales (stretches about 50, 500 or 5,000 minutes)
+worker                mean cost      vs power law   settings
+forming timers            13042    -1593 (se 164)   {'n': 5, 'base': 0.15, 'T': 50, 'a': 0.25}
+half-life feeling         13148    -1487 (se 151)   {'hl': 80, 'k': 0.03, 'base': 0.15, 'T': 10, 'a': 0.25}
+power-law feeling         14635                     {'t0': 20, 'nu': 0.5, 'k': 0.25, 'base': 0.1, 'T': 10, 'a': 0.25}

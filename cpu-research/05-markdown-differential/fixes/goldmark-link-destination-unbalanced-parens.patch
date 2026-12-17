@@ -1,0 +1,19 @@
+diff --git a/parser/link.go b/parser/link.go
+index 4edd166..f7cf24c 100644
+--- a/parser/link.go
++++ b/parser/link.go
+@@ -500,10 +500,12 @@ func parseLinkDestination(block text.Reader) (text.SingleLineValue, bool) {
+ 		}
+ 		i++
+ 	}
+-	block.Advance(i)
+-	if i == 0 {
++	if i == 0 || opened > 0 {
++		// Parentheses must be balanced (CommonMark 0.31.2, 6.3): a destination
++		// such as "(a" or "a(" is not a link destination at all.
+ 		return text.SingleLineValue{}, false
+ 	}
++	block.Advance(i)
+ 	return text.NewSingleLineValueFromIndex(text.NewIndex(segment.Start, segment.Start+i), block.Decoder()), true
+ }
+ 

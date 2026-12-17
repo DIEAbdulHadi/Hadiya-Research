@@ -1,0 +1,9 @@
+020b: interference that hits nearby places (q = 0.05 per awake write; 30 days; 20 runs)
+separation = how many memories apart the two forms of one memory are kept
+
+ burst width      sep 0      sep 1      sep 5     sep 25    sep 100   sep 1000
+           1    100.00%    100.00%    100.00%    100.00%    100.00%    100.00%
+          10     89.60%     91.78%     99.92%     99.93%     99.92%     99.92%
+          50     57.67%     58.84%     63.84%     97.95%     97.95%     97.54%
+
+for comparison (020): write in sleep, fast store loses 1% an hour, sleep every 24 h: 92.77% (one form) to 92.82% (two forms)

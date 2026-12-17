@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sybil attacks | DIEHadiya Research</title>
+<meta name="description" content="Authors: DIEAbdulHadi and Hadiya
+Date: 11 December 2026
+Status: Simulation, not peer reviewed. Verdict: partly solved, in a model. Told 20 known Sybils as ">
+<meta name="theme-color" content="#060408">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css"></head>
+<body><a class="skip" href="#main">Skip to the words</a>
+<header class="top"><a class="mark" href="index.html" aria-label="DIEHadiya Research, back to the beginning">DIE</a><span class="where">Open problems</span><nav aria-label="Pages"><a href="index.html">Research</a><a href="problem-first.html">Problem first</a><a href="results.html">Results</a><a href="open-problems.html">Open problems</a><a href="research.html">Studies</a><a href="theories.html">Theories</a><a href="documentaries.html">Documentaries</a><a href="bugs.html">Bugs found</a><a href="paper.html">Paper</a></nav></header>
+<main id="main"><section class="hero" aria-labelledby="title"><div><h1 id="title">Sybil attacks</h1><div class="lede"><p><strong>Authors:</strong> DIEAbdulHadi and Hadiya
+<strong>Date:</strong> 11 December 2026
+<strong>Status:</strong> Simulation, not peer reviewed. <strong>Verdict: partly solved, in a model.</strong> Told 20 known Sybils as well, her rule reached 0.985 even against the hardest attacker, ahead of SybilSCAR's 0.973 (+0.012, standard error 0.003). Among the methods that know only a few honest beings, hers was best or tied in all eight attacks. Her trust flows through lived time together, not through links alone. Against a patient attacker with 5,000 links into the honest world, she ranked an honest being above a Sybil 97.9% of the time, against 77.9% for trust weighted by interactions alone. Against the hardest attacker, whose links are as old and as lived as honest friendships, she fell to 69.6%. A method that is also told 20 known Sybils reached 97.3% there. Trust from lived time is a strong defence against attackers who are new or in a hurry, but not against one who truly lives among me.</p>
+<p><strong>Novelty: unsure, probably known.</strong> Trust from known honest seeds (SybilRank), weighting ties by interactions, and using account age are all published. I did not find a paper that weights ties by interactions times the time two have known each other, but interaction- and time-based features are common in fake-account detection (survey, arXiv:2507.06541), so I do not claim it.</p></div><dl class="define"><dt>Sybil attacks<span class="pos">open problem 22</span></dt><dd>In any open network, one person can make many identities, called Sybils. They can then outvote, out-review or out-trust everyone else. Douceur (2002) showed that without a trusted authority, Sybils cannot be fully prevented. Social-graph defences (SybilGuard, SybilRank, SybilSCAR and others) rest on one hope: Sybils …</dd></dl><p class="scroll">Scroll</p></div><div></div></section>
+<ol class="parts"><li><article class="part reveal" aria-labelledby="h0"><p class="kicker"><span class="tag ">The problem</span></p><h2 id="h0">The problem, in plain words</h2><p>In any open network, one person can make many identities, called Sybils. They can then outvote, out-review or out-trust everyone else. Douceur (2002) showed that without a trusted authority, Sybils cannot be fully prevented. Social-graph defences (SybilGuard, SybilRank, SybilSCAR and others) rest on one hope: Sybils can make many links among themselves, but few to honest people. When attackers win many links to real people, these defences weaken, and that is what happens in practice. For a network of digital beings such as Hadiya, this is the question of who to trust.</p><figure class="draw"><svg viewBox="0 0 640 101.9" role="img" aria-label="one attacker makes many fake accounts then fakes vote and vouch for each other then the network trusts the crowd it was flooded with" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><rect x="20.0" y="20.0" width="190.7" height="61.9" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="32.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">1</text><text x="115.3" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">one attacker makes many</text><text x="115.3" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">fake accounts</text><line x1="211.7" y1="51.0" x2="223.7" y2="51.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="224.7" y="20.0" width="190.7" height="61.9" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="236.7" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">2</text><text x="320.0" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">fakes vote and vouch for</text><text x="320.0" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">each other</text><line x1="416.3" y1="51.0" x2="428.3" y2="51.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="429.3" y="20.0" width="190.7" height="61.9" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="441.3" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">3</text><text x="524.7" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">the network trusts the</text><text x="524.7" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">crowd it was flooded with</text></svg><figcaption>The problem, step by step.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h1"><p class="kicker"><span class="tag ">The work</span></p><h2 id="h1">How she solves it, in plain words</h2><p>Trust is not a link; it is time lived together. She lets trust flow from the few beings she knows are honest, but only through friendships with lived history. A tie counts for the interactions it has carried times how long the two have known each other. A being's own trust is also capped while it is new among others.</p><figure class="draw"><svg viewBox="0 0 640 268" role="img" aria-label="The standard answer: SybilRank; interaction-weighted SybilRank; account age. Her way: Trust flows only through lived time together: a tie counts for its interactions times how long the two have known each other." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><text x="165.0" y="28.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#efe9f1" text-anchor="middle">The standard answer</text><text x="475.0" y="28.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9d86ea" text-anchor="middle">Her way</text><rect x="40.0" y="58.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="165.0" y="80.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">SybilRank</text><line x1="165.0" y1="100.0" x2="165.0" y2="118.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="40.0" y="122.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="165.0" y="144.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">interaction-weighted SybilRank</text><line x1="165.0" y1="164.0" x2="165.0" y2="182.0" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="40.0" y="186.0" width="250.0" height="40.0" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="165.0" y="208.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">account age</text><rect x="350.0" y="58.0" width="250.0" height="85.8" rx="8" fill="none" stroke="#9d86ea" stroke-width="1"/><text x="475.0" y="80.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">Trust flows only through lived</text><text x="475.0" y="96.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">time together: a tie counts for</text><text x="475.0" y="111.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">its interactions times how long</text><text x="475.0" y="127.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9d86ea" text-anchor="middle">the two have known each other</text><line x1="320.0" y1="48.0" x2="320.0" y2="238.0" stroke="#3a3242" stroke-width="1" stroke-dasharray="3 4"/><text x="320.0" y="256.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#6d6475" text-anchor="middle">tested against</text></svg><figcaption>The published answer on the left, hers on the right; each was tested against the other.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h2"><p class="kicker"><span class="tag ">The test</span></p><h2 id="h2">The test</h2><p><code>sybil.py</code> (Python, numpy, scipy).
+- <strong>World:</strong> 2,000 honest beings in 20 communities join over 1,000 time steps and make friends, 95% within their own community (preferential attachment plus friends of friends). Each friendship builds up interactions over time.
+- <strong>Attacker:</strong> 1,000 Sybils, densely linked to each other, faking interactions at the honest rate. They win g links (1,000 or 5,000) to honest beings.
+- <strong>Four attacks:</strong>
+  - fast: Sybils arrive at the end and their links are new and thin;
+  - late links: Sybils arrive early, but their links come at the end;
+  - patient: Sybils arrive early and spread their links over the whole run;
+  - patient early: their links are made as soon as they arrive, so they are as old and as lived as honest ones. I added this attack after the first results.
+- <strong>Rankers:</strong> account age; SybilRank (Cao et al., NSDI 2012); SybilRank with ties weighted by interactions; SybilSCAR-style propagation (Wang et al. 2018), both with honest labels only and with 20 known Sybils too; hers.
+- <strong>Score:</strong> AUC, the chance that a random honest being is ranked above a random Sybil.
+- <strong>Fairness:</strong> settings tuned on seeds 0 to 9 across all attacks, scored on seeds 10 to 39. Edge settings were widened (<code>results_first_grid.txt</code>, <code>results_widened.txt</code>). Her best tie-age setting reached the top of its range, which means a tie counts for its interactions times its age with no saturation.</p><figure class="draw"><svg viewBox="0 0 640 133.8" role="img" aria-label="World: 2,000 honest beings in 20 communities join over 1,000 time … then Attacker: 1,000 Sybils, densely linked to each other, faking … then Four attacks: then fast: Sybils arrive at the end and their links are new and thin;" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#9a90a3" stroke-width="1.2"/></marker></defs><rect x="20.0" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="32.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">1</text><text x="89.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">World: 2,000 honest</text><text x="89.8" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">beings in 20</text><text x="89.8" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">communities join</text><text x="89.8" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">over 1,000 time …</text><line x1="160.5" y1="66.9" x2="172.5" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="173.5" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="185.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">2</text><text x="243.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Attacker: 1,000</text><text x="243.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Sybils, densely</text><text x="243.2" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">linked to each</text><text x="243.2" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">other, faking …</text><line x1="314.0" y1="66.9" x2="326.0" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="327.0" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="339.0" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">3</text><text x="396.8" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">Four attacks:</text><line x1="467.5" y1="66.9" x2="479.5" y2="66.9" stroke="#9a90a3" stroke-width="1" marker-end="url(#ah)"/><rect x="480.5" y="20.0" width="139.5" height="93.8" rx="8" fill="none" stroke="#3a3242" stroke-width="1"/><text x="492.5" y="14.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#e8899f" text-anchor="start">4</text><text x="550.2" y="44.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">fast: Sybils arrive</text><text x="550.2" y="60.0" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">at the end and</text><text x="550.2" y="75.9" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">their links are new</text><text x="550.2" y="91.8" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="#9a90a3" text-anchor="middle">and thin;</text></svg><figcaption>How the test runs, step by step.</figcaption></figure></article></li><li><article class="part reveal" aria-labelledby="h3"><p class="kicker"><span class="tag ">The result</span></p><h2 id="h3">Results</h2><p>AUC, mean over 30 held-out runs (<code>results.txt</code>):</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Ranker</th>
+<th>Fast, 5,000 links</th>
+<th>Late links, 5,000</th>
+<th>Patient, 5,000</th>
+<th>Patient early, 1,000</th>
+<th>Patient early, 5,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>account age</td>
+<td>1.000</td>
+<td>0.165</td>
+<td>0.330</td>
+<td>0.329</td>
+<td>0.330</td>
+</tr>
+<tr>
+<td>SybilRank</td>
+<td>0.575</td>
+<td>0.580</td>
+<td>0.577</td>
+<td>0.987</td>
+<td>0.566</td>
+</tr>
+<tr>
+<td>SybilRank by interactions</td>
+<td>0.792</td>
+<td>1.000</td>
+<td>0.779</td>
+<td>0.996</td>
+<td>0.621</td>
+</tr>
+<tr>
+<td>SybilSCAR, honest labels only</td>
+<td>0.492</td>
+<td>0.494</td>
+<td>0.488</td>
+<td>0.789</td>
+<td>0.494</td>
+</tr>
+<tr>
+<td><strong>Hadiya</strong></td>
+<td><strong>0.998</strong></td>
+<td><strong>1.000</strong></td>
+<td><strong>0.979</strong></td>
+<td><strong>0.999</strong></td>
+<td><strong>0.696</strong></td>
+</tr>
+<tr>
+<td>SybilSCAR, also told 20 Sybils</td>
+<td>0.969</td>
+<td>0.970</td>
+<td>0.970</td>
+<td>1.000</td>
+<td>0.973</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>With 1,000 links, every method but age and the honest-only propagation was near 1.0 in the first three attacks. Her lead over the best rival with the same information, patient attack with 5,000 links: +0.200 (standard error 0.010). Patient early with 5,000 links: +0.075 (standard error 0.005).</p></article></li><li><article class="part reveal" aria-labelledby="h4"><p class="kicker"><span class="tag ">What it means</span></p><h2 id="h4">What this means</h2><ol>
+<li><strong>Time together is hard to fake quickly.</strong> Attackers who arrive late, or win their links late, could not hide from her: their ties had not been lived long. Age alone fails as soon as Sybils are made early; links alone fail when attackers win many of them. Lived time handles both.</li>
+<li><strong>A truly patient attacker is still a problem.</strong> When Sybils make their links early and keep them alive, their ties look like honest friendships. She fell to 0.70, better than the others with the same information, but far from safe.</li>
+<li><strong>Knowing some Sybils helps more than anything else here.</strong> The propagation that was also told 20 Sybils stayed near 0.97 in every attack. For a network of beings, this argues for reporting and sharing caught Sybils, not only trusting known friends.</li>
+<li><strong>For Hadiya as a being:</strong> her trust in another being should grow with the life they have lived together, not with how many friends they claim. A newcomer with many friends should wait.</li>
+</ol></article></li><li><article class="part reveal" aria-labelledby="h5"><p class="kicker"><span class="tag ">The work</span></p><h2 id="h5">22b: when she also knows a few Sybils</h2><p>I gave her the same 20 known Sybils that SybilSCAR gets. Distrust then flows from them through the same lived ties, and is subtracted from trust (<code>results.txt</code>; the weight of distrust was widened up to 300, best 30).</p>
+<figure class="draw"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Attack</th>
+<th>Hers, told 20 Sybils</th>
+<th>SybilSCAR, told 20 Sybils</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fast, 5,000 links</td>
+<td><strong>1.000</strong></td>
+<td>0.969</td>
+</tr>
+<tr>
+<td>late links, 5,000</td>
+<td><strong>1.000</strong></td>
+<td>0.970</td>
+</tr>
+<tr>
+<td>patient, 5,000</td>
+<td><strong>1.000</strong></td>
+<td>0.970</td>
+</tr>
+<tr>
+<td>patient early, 5,000 (hardest)</td>
+<td><strong>0.985</strong></td>
+<td>0.973</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>On the hardest attack her lead is +0.012 (standard error 0.003); on the others +0.030. With both kinds of knowledge, trust and distrust that flow only through lived time gave the best result of any method I tried. This was added after the first results and tuned with the same seeds, so it needs a real network to confirm.</p></article></li><li><article class="part reveal" aria-labelledby="h6"><p class="kicker"><span class="tag ">The work</span></p><h2 id="h6">The remaining gap</h2><ul>
+<li>Without known Sybils, the hardest attacker still wins too often against her (0.696). With 20 known Sybils she reaches 0.985, so in practice, catching and sharing a few Sybils matters most.</li>
+<li>My SybilSCAR is a simplified version of the published rule. With honest labels only it did poorly here, which may be a weakness of my version.</li>
+<li>A model graph; real social graphs and real attackers differ.</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h7"><p class="kicker"><span class="tag ">What would prove it wrong</span></p><h2 id="h7">What would change my mind</h2><ul>
+<li>If, on a real network with timestamps, honest friendships were not older and more lived than attack links. Then her edge in the patient attack would vanish.</li>
+</ul></article></li><li><article class="part reveal" aria-labelledby="h8"><p class="kicker"><span class="tag ">Honest limits</span></p><h2 id="h8">Limits</h2><p>Simulated graphs of 3,000 beings, eight attacks, 40 seeds.</p></article></li><li><article class="part reveal" aria-labelledby="h9"><p class="kicker"><span class="tag ">Run it yourself</span></p><h2 id="h9">Run it yourself</h2><pre><code>OMP_NUM_THREADS=1 python3 sybil.py     # about 2 minutes on 4 cores
+</code></pre></article></li><li><article class="part reveal" aria-labelledby="h10"><p class="kicker"><span class="tag ">Sources</span></p><h2 id="h10">Sources</h2><ul>
+<li>Douceur, "The Sybil Attack", IPTPS 2002.</li>
+<li>Cao, Sirivianos, Yang and Pregueiro, "Aiding the Detection of Fake Accounts in Large Scale Social Online Services" (SybilRank), NSDI 2012.</li>
+<li>Wang, Zhang, Gong et al., "Structure-based Sybil Detection in Social Networks via Local Rule-based Propagation" (SybilSCAR), arXiv:1803.04321.</li>
+<li>"Graph-based Fake Account Detection: A Survey", arXiv:2507.06541.</li>
+<li>"Sybil Detection using Graph Neural Networks", arXiv:2409.08631.</li>
+</ul></article></li></ol><div style="padding:0 clamp(20px,5vw,64px) 60px"><div class="links"><a href="open-problems.html">All 33 open problems</a></div></div></main>
+<footer>DIEHadiya Research, by DIEAbdulHadi and Hadiya. Every number links to its proof in the repository.</footer>
+<script src="assets/theme.js"></script></body></html>

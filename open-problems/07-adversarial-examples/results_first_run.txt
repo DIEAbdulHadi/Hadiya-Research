@@ -1,0 +1,21 @@
+Open problem 7: adversarial examples on real digits (PGD-20, 2 restarts, attacking the whole defence; seeds 0-4)
+  seed 0 done
+  seed 1 done
+  seed 2 done
+  seed 3 done
+  seed 4 done
+
+defence                                              eps 0.0              eps 0.05               eps 0.1               eps 0.2
+                                      right / harm / refusedright / harm / refusedright / harm / refusedright / harm / refused
+standard network                           0.972/0.028/0.000     0.838/0.162/0.000     0.516/0.484/0.000     0.004/0.996/0.000
+adversarial training (Madry et al.)        0.975/0.025/0.000     0.922/0.078/0.000     0.745/0.255/0.000     0.107/0.893/0.000
+diverse family vote                        0.976/0.024/0.000     0.881/0.119/0.000     0.636/0.364/0.000     0.006/0.994/0.000
+diverse family, refuses if split           0.961/0.013/0.026     0.881/0.065/0.060     0.636/0.231/0.151     0.006/0.979/0.052
+family + nightly rehearsal                 0.981/0.019/0.000     0.947/0.053/0.000     0.819/0.181/0.000     0.048/0.952/0.000
+family + rehearsal + refusal               0.967/0.010/0.023     0.944/0.031/0.029     0.819/0.130/0.082     0.048/0.878/0.330
+
+right = correct answers given; harm = wrong answers given; refused = no answer (seeds 0-4 mean).
+harm at eps 0.1, diverse family vote minus adversarial training: +0.109 (se 0.011)
+harm at eps 0.1, diverse family, refuses if split minus adversarial training: -0.024 (se 0.012)
+harm at eps 0.1, family + nightly rehearsal minus adversarial training: -0.074 (se 0.007)
+harm at eps 0.1, family + rehearsal + refusal minus adversarial training: -0.125 (se 0.009)

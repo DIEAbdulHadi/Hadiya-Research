@@ -1,0 +1,9 @@
+{
+  "name": "kdl-decoders",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@bgotink/kdl": "0.4.2",
+    "kdljs": "0.3.1"
+  }
+}

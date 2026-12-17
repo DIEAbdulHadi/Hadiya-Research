@@ -1,0 +1,11 @@
+scenario,method,seed,value,settings
+split_class,hadiya2,0,0.8947726740180857,"{""sleep"": 200, ""anchor"": 0}"
+split_class,hadiya2,1,0.8955893862076403,"{""sleep"": 200, ""anchor"": 0}"
+split_class,hadiya2,2,0.8977596158498958,"{""sleep"": 200, ""anchor"": 0}"
+split_class,hadiya2,3,0.8863830794610559,"{""sleep"": 200, ""anchor"": 0}"
+split_class,hadiya2,4,0.8928870464240942,"{""sleep"": 200, ""anchor"": 0}"
+split_class,er_ewc,0,0.8689368262270507,"{""anchor"": 100}"
+split_class,er_ewc,1,0.8674857120199583,"{""anchor"": 100}"
+split_class,er_ewc,2,0.8569506589442645,"{""anchor"": 100}"
+split_class,er_ewc,3,0.8708030271090814,"{""anchor"": 100}"
+split_class,er_ewc,4,0.8655238531079543,"{""anchor"": 100}"
