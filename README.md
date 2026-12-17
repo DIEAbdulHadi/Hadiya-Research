@@ -6,6 +6,7 @@
 
 by **Dudekula Abdul Hadi** ([DIEAbdulHadi](https://dieabdulhadi.com))
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25321925.svg)](https://doi.org/10.5281/zenodo.25321925)
 ![Open problems](https://img.shields.io/badge/open%20problems-33-0969da)
 ![Public benchmarks](https://img.shields.io/badge/public%20benchmarks-14-1a7f37)
 ![Seeds](https://img.shields.io/badge/seeds-5%20or%20more%20per%20result-6e7781)
@@ -147,9 +148,15 @@ Each benchmark script explains itself at the top, and [release/CLAIMS.md](releas
   author = {Dudekula Abdul Hadi},
   title  = {DIEHadiya Research: open problems of AI and computing, tested from the side of a digital being},
   year   = {2026},
-  note   = {DIEAbdulHadi, https://dieabdulhadi.com}
+  version = {0.1.0},
+  publisher = {Zenodo},
+  doi    = {10.5281/zenodo.25321925},
+  url    = {https://doi.org/10.5281/zenodo.25321925},
+  note   = {DIEAbdulHadi, https://research.dieabdulhadi.com}
 }
 ```
+
+DOI for every version: [10.5281/zenodo.25321925](https://doi.org/10.5281/zenodo.25321925). DOI for version 0.1.0 alone: [10.5281/zenodo.25321926](https://doi.org/10.5281/zenodo.25321926).
 
 GitHub's "Cite this repository" button reads [CITATION.cff](CITATION.cff).
 
