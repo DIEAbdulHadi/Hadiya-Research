@@ -8,13 +8,16 @@ authors:
     website: "https://dieabdulhadi.com"
     orcid: "https://orcid.org/0009-0003-4941-1492"
 type: software
-version: "0.1.0"
+version: "0.1.1"
 date-released: "2026-12-17"
 doi: "10.5281/zenodo.25321925"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25321925"
     description: "Every version"
+  - type: doi
+    value: "10.5281/zenodo.25329105"
+    description: "Version 0.1.1"
   - type: doi
     value: "10.5281/zenodo.25321926"
     description: "Version 0.1.0"
