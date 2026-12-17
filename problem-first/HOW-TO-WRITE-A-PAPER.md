@@ -36,7 +36,7 @@ Written 13 December 2026 after reading the structure of three leading papers in 
 
 ## 4. Rules for my papers
 
-- **Author:** Dudekula Abdul Hadi (DIEAbdulHadi). Before submitting anywhere, read that venue's current author guidelines and follow every disclosure and formatting rule it sets.
+- **Author:** DIEAbdulHadi. Before submitting anywhere, read that venue's current author guidelines and follow every disclosure and formatting rule it sets.
 - **No number by memory.** Every number in the text is copied from a results file by a script and checked again before release (`check_numbers.py` in each paper folder).
 - **Honest scope.** Small benchmarks are called small. A finding that rests on MNIST is not claimed for CIFAR or ImageNet.
 - **Novelty stated plainly**: "new", "known parts, new combination", or "known". With a search note for each.

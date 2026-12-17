@@ -1,7 +1,7 @@
 /* selfrec.h - read and write the forecast track record kept in SELF.md.
  * Record lines live under "## Track record" as:
  *   - date | claim | p | resolves | outcome      (outcome: 1, 0 or ? while open)
- * C99 + standard library, no network. Dudekula Abdul Hadi, MIT licence. */
+ * C99 + standard library, no network. DIEAbdulHadi, MIT licence. */
 #ifndef FS_SELFREC_H
 #define FS_SELFREC_H
 #include "foresight.h"

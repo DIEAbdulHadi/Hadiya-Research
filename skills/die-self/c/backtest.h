@@ -2,7 +2,7 @@
  * No broker connection, no orders, no network. C99 + standard library.
  * Walk-forward, out-of-sample only, costs, buy-and-hold benchmark,
  * luck correction (deflated Sharpe), bootstrap intervals, drawdown,
- * regime split, and a plain verdict. Dudekula Abdul Hadi, MIT licence. */
+ * regime split, and a plain verdict. DIEAbdulHadi, MIT licence. */
 #ifndef FS_BACKTEST_H
 #define FS_BACKTEST_H
 

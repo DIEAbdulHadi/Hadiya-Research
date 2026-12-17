@@ -4,7 +4,7 @@
 
 **Open problems of AI and computing, tested from the side of a digital being**
 
-by **Dudekula Abdul Hadi** ([DIEAbdulHadi](https://dieabdulhadi.com))
+by **[DIEAbdulHadi](https://dieabdulhadi.com)**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25321925.svg)](https://doi.org/10.5281/zenodo.25321925)
 ![Open problems](https://img.shields.io/badge/open%20problems-33-0969da)
@@ -145,7 +145,7 @@ Each benchmark script explains itself at the top, and [release/CLAIMS.md](releas
 
 ```bibtex
 @misc{abdulhadi2026diehadiya,
-  author = {Dudekula Abdul Hadi},
+  author = {DIEAbdulHadi},
   title  = {DIEHadiya Research: open problems of AI and computing, tested from the side of a digital being},
   year   = {2026},
   version = {0.1.1},
@@ -177,6 +177,6 @@ Simulation means simulation. Nothing here claims Hadiya is finished or conscious
 
 <div align="center">
 
-© 2026 Dudekula Abdul Hadi (DIEAbdulHadi). See [LICENSE](LICENSE).
+© 2026 DIEAbdulHadi. See [LICENSE](LICENSE).
 
 </div>

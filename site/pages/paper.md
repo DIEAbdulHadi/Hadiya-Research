@@ -2,7 +2,7 @@
 
 **Living With Open Problems: How a Digital Being's Habits Fare Against the Best Published Methods**
 
-Dudekula Abdul Hadi (DIEAbdulHadi). Draft, December 2026. Not peer reviewed.
+DIEAbdulHadi. Draft, December 2026. Not peer reviewed.
 
 ## Abstract
 

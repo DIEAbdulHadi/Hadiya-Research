@@ -1,6 +1,6 @@
 # Model Collapse When Nobody Labels the Data: Rebuilding the Published Finding, and Weighting an Unlabelled Pool with a Small Trusted Set
 
-**Dudekula Abdul Hadi** (DIEAbdulHadi), independent researcher, Yemmiganur, Andhra Pradesh, India
+**DIEAbdulHadi**, independent researcher, Yemmiganur, Andhra Pradesh, India
 
 *Preprint draft, 16 December 2026. Not peer reviewed.*
 

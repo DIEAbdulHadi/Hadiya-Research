@@ -1,6 +1,6 @@
 # Adversarial Training on a Short Budget: PGD and TRADES Rebuilt on MNIST, and a Ramped Attack Budget Chosen on Held-Out Data
 
-**Dudekula Abdul Hadi** (DIEAbdulHadi), independent researcher, Yemmiganur, Andhra Pradesh, India
+**DIEAbdulHadi**, independent researcher, Yemmiganur, Andhra Pradesh, India
 
 *Preprint draft, 13 December 2026. Not peer reviewed.*
 

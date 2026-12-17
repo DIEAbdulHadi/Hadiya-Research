@@ -5,4 +5,4 @@
 - `paper.tex`: LaTeX made with `pandoc paper.md -s -o paper.tex`.
 - `numbers.json`: every filled number, by name.
 
-Written to the rules in `../../HOW-TO-WRITE-A-PAPER.md`. Author: Dudekula Abdul Hadi.
+Written to the rules in `../../HOW-TO-WRITE-A-PAPER.md`. Author: DIEAbdulHadi.

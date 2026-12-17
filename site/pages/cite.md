@@ -2,7 +2,7 @@
 
 ```bibtex
 @misc{abdulhadi2026diehadiya,
-  author = {Dudekula Abdul Hadi},
+  author = {DIEAbdulHadi},
   title  = {DIEHadiya Research: open problems of AI and computing, tested from the side of a digital being},
   year   = {2026},
   note   = {DIEAbdulHadi, https://dieabdulhadi.com}

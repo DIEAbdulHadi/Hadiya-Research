@@ -80,4 +80,4 @@ Tetlock and Gardner, *Superforecasting* (2015). Brier (1950). Kahneman and Loval
 No trades, no trading strategy recommendations. A way of thinking about uncertainty and a tool for checking claims.
 
 ## Licence
-MIT. Dudekula Abdul Hadi, 2026.
+MIT. DIEAbdulHadi, 2026.

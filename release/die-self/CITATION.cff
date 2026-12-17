@@ -2,8 +2,7 @@ cff-version: 1.2.0
 message: "If you use DIE Self, please cite it as below."
 title: "DIE Self: a tiny always-on core for continuity, calibrated judgement and metacognition in agents"
 authors:
-  - family-names: "Abdul Hadi"
-    given-names: "Dudekula"
+  - alias: "DIEAbdulHadi"
     orcid: "https://orcid.org/0009-0003-4941-1492"
 version: 0.1.0
 date-released: 2026-12-17

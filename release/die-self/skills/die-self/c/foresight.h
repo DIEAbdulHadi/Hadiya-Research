@@ -2,7 +2,7 @@
  * Bayesian belief counters, log-odds updates, a scalar Kalman filter,
  * proper scoring rules (Brier, log), Kelly sizing, and a check for
  * how good the best of N tried strategies should look by luck alone.
- * Dudekula Abdul Hadi, MIT licence. */
+ * DIEAbdulHadi, MIT licence. */
 #ifndef FORESIGHT_H
 #define FORESIGHT_H
 

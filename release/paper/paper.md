@@ -1,6 +1,6 @@
 # Living With Open Problems: How a Digital Being's Habits Fare Against the Best Published Methods
 
-**Dudekula Abdul Hadi (DIEAbdulHadi)**
+**DIEAbdulHadi**
 Independent researcher, Yemmiganur, India. dieabdulhadi.com
 
 *Draft of December 2026, not peer reviewed. Every number in this paper links to a script and a results file in `CLAIMS.md`.*

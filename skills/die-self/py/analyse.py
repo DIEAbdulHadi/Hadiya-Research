@@ -3,7 +3,7 @@
 
 usage: python3 analyse.py prices.csv [cost_bps] [bars_per_year] [train_bars] [test_bars]
 Same rules, walk-forward, costs, luck correction, bootstrap and verdict as the C engine,
-so results match it number for number. Dudekula Abdul Hadi, MIT licence.
+so results match it number for number. DIEAbdulHadi, MIT licence.
 """
 import math
 import sys

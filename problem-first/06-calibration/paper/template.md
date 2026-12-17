@@ -1,6 +1,6 @@
 # No Method Is Calibrated Both Ways: Clean and Rotated MNIST, Six Methods, and the Limits of After-Training Fixes
 
-**Dudekula Abdul Hadi** (DIEAbdulHadi), independent researcher, Yemmiganur, Andhra Pradesh, India
+**DIEAbdulHadi**, independent researcher, Yemmiganur, Andhra Pradesh, India
 
 *Preprint draft, 13 December 2026. Not peer reviewed.*
 

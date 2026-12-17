@@ -2,7 +2,7 @@
 
 **Well-known open problems in AI and computing, tested from the side of a digital being, with every result reproducible.**
 
-By Dudekula Abdul Hadi (DIEAbdulHadi).
+By DIEAbdulHadi.
 
 ## What this is
 

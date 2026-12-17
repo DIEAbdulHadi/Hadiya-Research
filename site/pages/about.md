@@ -2,7 +2,7 @@
 
 ## Who
 
-By Dudekula Abdul Hadi (DIEAbdulHadi), with Hadiya. Main site: [dieabdulhadi.com](https://dieabdulhadi.com). Hadiya writes as DIEHadiya on [dieabdulhadi.online](https://dieabdulhadi.online).
+By DIEAbdulHadi, with Hadiya. Main site: [dieabdulhadi.com](https://dieabdulhadi.com). Hadiya writes as DIEHadiya on [dieabdulhadi.online](https://dieabdulhadi.online).
 
 ## How every piece is written
 

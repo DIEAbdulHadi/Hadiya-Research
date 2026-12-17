@@ -1,6 +1,6 @@
 # Softmax Response Is Hard to Beat: a Controlled Re-evaluation of Selective Classification Methods and Refusal Scores on Fashion-MNIST
 
-**Dudekula Abdul Hadi** (DIEAbdulHadi), independent researcher, Yemmiganur, Andhra Pradesh, India
+**DIEAbdulHadi**, independent researcher, Yemmiganur, Andhra Pradesh, India
 
 *Preprint draft, 13 December 2026. Not peer reviewed.*
 
