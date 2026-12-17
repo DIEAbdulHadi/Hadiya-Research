@@ -59,7 +59,7 @@ a = """x\\""""""
 
 ### 3. smol-toml accepts an offset without a colon at the end of a file, then writes back a wrong value
 
-**Sent upstream:** [squirrelchat/smol-toml#77](https://github.com/squirrelchat/smol-toml/pull/77) (17 December 2026), with a regression test; smol-toml's own suite passes (152 tests).
+**Sent upstream:** [squirrelchat/smol-toml#77](https://github.com/squirrelchat/smol-toml/pull/77) (17 December 2026), with a regression test; smol-toml's own suite passes (152 tests). **Closed, not merged** the same day: the maintainer treats it as a quirk of the legacy `Date` mode and will not fix it. Our own check after that: in the newer Temporal mode (`useLegacyDate: false`, smol-toml 1.9.1) the colon-less offset is also accepted at the very end of a document and rejected anywhere else, but Temporal writes it back correctly, so the wrong round-trip happens in the legacy mode only.
 
 ```toml
 a = 2000-01-01T00:00:00+0530
