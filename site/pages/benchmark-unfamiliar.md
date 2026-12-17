@@ -6,7 +6,7 @@
 
 | Hadiya | Best rival | Verdict |
 |---|---|---|
-| AUROC 98.6% (MNIST vs Fashion), 99.9% (Fashion vs MNIST) | 98.5% kNN on features + pixels | Tie with the best known pairing; beats deep kNN in 3 of 4 tests; Mahalanobis wins Fashion vs noise |
+| AUROC 98.6% (MNIST vs Fashion), 99.9% (Fashion vs MNIST) | 98.5% kNN on features + pixels | Mixed: ties the best known pairing (p = 0.095) and beats deep kNN in 3 of 4 tests; Mahalanobis beats her on Fashion vs noise (99.8% vs 96.3%, p < 0.001) |
 
 She judges the unfamiliar by nearness to lived moments, not by how confident she feels.
 

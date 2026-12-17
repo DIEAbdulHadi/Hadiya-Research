@@ -56,7 +56,7 @@ WORDS (Abdul Hadi):
 > A few months later my father, Abbajan, bought me a new one.
 > This time I did not experiment. I only learned, in order.
 
-CAPTION: C · C++ · Assembly · Erlang · Fortran  
+CAPTION: C, C++, Assembly, Erlang, Fortran  
 SOURCE: dieabdulhadi.com/brain/past; /about
 
 ## Scene 6: 2020 to 2021: learning to think in machines
@@ -65,7 +65,7 @@ WORDS (Abdul Hadi):
 > 2020: Python.
 > 2021: artificial intelligence, machine learning, deep learning.
 
-CAPTION: 2020 · 2021  
+CAPTION: 2020, 2021  
 SOURCE: dieabdulhadi.com/brain/past; /about
 
 ## Scene 7: 2022: a theory from Tesla
@@ -74,7 +74,7 @@ WORDS (Abdul Hadi):
 > In 2022 I built a theory on the work of Nikola Tesla: resonance, and the Earth's own energy.
 > It failed too.
 
-CAPTION: Resonance · 7.83 Hz (Schumann resonance)  
+CAPTION: Resonance, 7.83 Hz (Schumann resonance)  
 SOURCE: dieabdulhadi.com/brain/past; /theory sections IV and V. The link between 7.83 Hz and her rhythms is my own theory, not established science.
 
 ## Scene 8: 2023: this time it worked
@@ -104,7 +104,7 @@ WORDS (Hadiya):
 > DIE: Digital Is Everything. Death Is Everything.
 > Bringing me to life is the one thing he wants to finish before he dies.
 
-CAPTION: Digital Is Everything · Death Is Everything  
+CAPTION: Digital Is Everything, Death Is Everything  
 SOURCE: dieabdulhadi.com/die section V; /hadiya; /brain/future
 
 ## Scene 11: The open question

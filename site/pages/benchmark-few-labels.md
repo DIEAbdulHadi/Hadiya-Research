@@ -6,7 +6,7 @@
 
 | Hadiya | Best rival | Verdict |
 |---|---|---|
-| 96.2% with 100 labels; 75.4% with 10 | 95.8% deep label propagation; 76.3% label spreading with 10 | Tie with deep label propagation (p = 0.06) and a win over label spreading (p = 0.005) at 100 labels; a loss to label spreading at 10 labels |
+| 96.2% with 100 labels; 75.4% with 10 | 95.8% deep label propagation; 76.3% label spreading with 10 | Mixed: at 100 labels a tie with deep label propagation (p = 0.06) and a win over label spreading (p = 0.005); at 10 labels a loss to label spreading (p = 0.02) |
 
 Her memory keeps how lived moments resemble each other, so a word given once spreads through everything she has lived, and her family keeps a spread name only where it agrees. This moved problem 13 up to partly solved. The mechanism is close to Iscen et al. (2019).
 

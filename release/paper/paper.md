@@ -18,7 +18,7 @@ I tested her habits against published methods in the same code, on public benchm
 
 Results so far:
 
-- **Forgetting.** Her rule was the best of seven methods on Split-MNIST in both the task- and class-incremental scenarios, 88.0% against 86.6% for experience replay in the harder one, though that margin was not significant. With a light anchor on past weights and random memory, it became best on all three scenarios, including Permuted-MNIST (95.2% against 94.5% for EWC).
+- **Forgetting.** Her rule was the best of seven methods on Split-MNIST in both the task- and class-incremental scenarios, 88.0% against 86.6% for experience replay in the harder one, though that margin was not significant. With a light anchor on past weights and random memory, it had the highest mean in all three scenarios, but against the known combination of replay and EWC it wins only the class-incremental one (89.4% against 86.6%, p = 0.002) and ties the other two (Permuted-MNIST: 95.2% against 95.0%).
 - **Poisoned peers.** In federated learning with 20% attackers, she tied FLTrust and led against sign flipping, but centered clipping had the best worst case once every method's settings were widened.
 - **Out-of-distribution detection.** On MNIST against Fashion-MNIST she was best of eight scores (AUROC 98.6%), tying the known pairing of kNN on features and pixels; Mahalanobis beat her on one of four tests.
 - **Backdoors.** On BadNets poisoning of MNIST, she cut attack success from 99% to under 1% while keeping 93.9% accuracy, against 2.4 to 3.7% and 91.1% for the best rival.
@@ -84,7 +84,7 @@ Mean test accuracy over all tasks after the last one, 5 seeds:
 | **Hadiya, fixed (random memory + light anchor)** | 99.5 | **89.4** | **95.2** |
 | Replay + EWC (known combination) | 99.5 | 86.6 | 95.0 |
 
-The fix keeps her memory random within each class, adds a few remembered anchors of past weights, and picks sleep length and anchor strength on validation data. It is best in all three scenarios. Against replay plus EWC, the closest known method, it wins clearly in the class-incremental case (89.4 against 86.6) and ties in the other two. Paired tests across all nine methods are in `benchmarks/b01_continual/results_proof.md`: the fix beats replay + EWC in the class-incremental case (+2.8 points, p = 0.002) and beats EWC on Permuted-MNIST (+0.6 points, p = 0.016).
+The fix keeps her memory random within each class, adds a few remembered anchors of past weights, and picks sleep length and anchor strength on validation data. It has the highest mean in all three scenarios. Against replay plus EWC, the closest known method, it wins clearly in the class-incremental case (89.4 against 86.6) and ties in the other two. Paired tests across all nine methods are in `benchmarks/b01_continual/results_proof.md`: the fix beats replay + EWC in the class-incremental case (+2.8 points, p = 0.002) and beats EWC on Permuted-MNIST (+0.6 points, p = 0.016).
 
 **At GPU scale.** On Split-CIFAR-100 (10 tasks, reduced ResNet-18, 2,000-image memory, 3 seeds on a Colab T4), plain replay beats her: 10.8% against 9.7% class-incremental (p = 0.034) and 52.9% against 44.6% task-incremental (p = 0.046). She is second of five, ahead of A-GEM, fine-tuning and EWC (all p < 0.025). The MNIST result therefore does not yet transfer to larger images; I report it as a loss. Table: `release/gpu/results/gpu01_split_cifar100/results_proof.md`.
 

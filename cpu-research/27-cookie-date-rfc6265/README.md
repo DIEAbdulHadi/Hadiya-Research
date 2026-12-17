@@ -11,7 +11,7 @@ section 5.1.1 exactly: on 20,000 generated date strings it matches the reference
 6,437 and parsing each to the same instant. Python and Go do not use this algorithm and never mis-parse a date to a
 wrong instant in a way that is their fault: Go's `net/http` accepts only a few fixed layouts, and Python's
 `http.cookiejar` uses its older Netscape-era parser. The one divergence worth recording is that Python reads a
-two-digit year like `73` as **2073**, where RFC 6265 (and browsers) read it as **1973** — a real difference in when
+two-digit year like `73` as **2073**, where RFC 6265 (and browsers) read it as **1973**: a real difference in when
 a cookie expires, but Python's documented heuristic, not a bug.
 
 ## What I ran

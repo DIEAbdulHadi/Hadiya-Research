@@ -116,8 +116,10 @@ Results so far:
   Split-MNIST in both the task- and class-incremental scenarios, 88.0\%
   against 86.6\% for experience replay in the harder one, though that
   margin was not significant. With a light anchor on past weights and
-  random memory, it became best on all three scenarios, including
-  Permuted-MNIST (95.2\% against 94.5\% for EWC).
+  random memory, it had the highest mean in all three scenarios, but
+  against the known combination of replay and EWC it wins only the
+  class-incremental one (89.4\% against 86.6\%, p = 0.002) and ties the
+  other two (Permuted-MNIST: 95.2\% against 95.0\%).
 \item
   \textbf{Poisoned peers.} In federated learning with 20\% attackers,
   she tied FLTrust and led against sign flipping, but centered clipping
@@ -319,7 +321,7 @@ Replay + EWC (known combination) & 99.5 & 86.6 & 95.0 \\
 
 The fix keeps her memory random within each class, adds a few remembered
 anchors of past weights, and picks sleep length and anchor strength on
-validation data. It is best in all three scenarios. Against replay plus
+validation data. It has the highest mean in all three scenarios. Against replay plus
 EWC, the closest known method, it wins clearly in the class-incremental
 case (89.4 against 86.6) and ties in the other two. Paired tests across
 all nine methods are in

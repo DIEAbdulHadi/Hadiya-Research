@@ -25,12 +25,12 @@ library that cannot tell "absent" from "the value is JSON `null`" (Ruby `hana`
 returns `nil` for both) is counted correct when the real value is `null`.
 
 Implementations tested (latest at the time):
-- **serde_json 1.0.157** — Rust, `Value::pointer` (built in; used everywhere)
-- **python jsonpointer 3.12** — Python (stefankoegl)
-- **jsonpointer 5.0.1** — JS (janl/node-jsonpointer)
-- **json-pointer 0.6.2** — JS (manuelstofer)
-- **go-openapi/jsonpointer 1.0.4** — Go
-- **hana (latest gem)** — Ruby, the pointer used by Ruby json-patch
+- **serde_json 1.0.157**: Rust, `Value::pointer` (built in; used everywhere)
+- **python jsonpointer 3.12**: Python (stefankoegl)
+- **jsonpointer 5.0.1**: JS (janl/node-jsonpointer)
+- **json-pointer 0.6.2**: JS (manuelstofer)
+- **go-openapi/jsonpointer 1.0.4**: Go
+- **hana (latest gem)**: Ruby, the pointer used by Ruby json-patch
 
 ## Result: 1 new bug, found and fixed
 
@@ -74,8 +74,8 @@ scalar roots. Needs python3, node+npm, go, cargo, ruby+gem.
 | **wrong-value: 0 across all six libraries** | No library ever resolves a valid pointer to the wrong value: escape order (`~01` -> key `~1`, not `/`), array-index parsing, and empty-token (`""`) object keys are correct everywhere. This was the main thing I was hunting; it is clean. |
 | python jsonpointer 3.12 | 20,000/20,000 exact match with the strict reference. The only fully RFC-strict implementation here (it rejects a bare `~`). |
 | serde_json, go-openapi, manuelstofer json-pointer, **patched** janl | Identical: 19,997 match, 0 wrong-value, 0 over-reject, 3 over-accept (the bare-`~` leniency below). |
-| bare `~` (a `~` not followed by `0`/`1`), e.g. `/~` | Strict RFC = format error; serde_json, go-openapi, manuelstofer, and janl all treat the `~` literally as a key character and resolve it. This leniency is shared across almost every mainstream implementation and is by design (they special-case only `~0`/`~1`). **Not a new bug** — documented latitude; python is the strict outlier. |
-| Ruby `hana`: scalar-root over-acceptance (40/20,000) | Descending a pointer into a scalar root returns the scalar (or `""`) instead of erroring, e.g. `eval("🙂", "/🙂") -> "🙂"`, `eval("s", "/") -> ""`. Only on malformed input (a pointer into a scalar); it never returns a wrong value for a valid pointer. **Recorded, not fixed** — niche gem, malformed-input latitude. Plus the same bare-`~` leniency. |
+| bare `~` (a `~` not followed by `0`/`1`), e.g. `/~` | Strict RFC = format error; serde_json, go-openapi, manuelstofer, and janl all treat the `~` literally as a key character and resolve it. This leniency is shared across almost every mainstream implementation and is by design (they special-case only `~0`/`~1`). **Not a new bug**: documented latitude; python is the strict outlier. |
+| Ruby `hana`: scalar-root over-acceptance (40/20,000) | Descending a pointer into a scalar root returns the scalar (or `""`) instead of erroring, e.g. `eval("🙂", "/🙂") -> "🙂"`, `eval("s", "/") -> ""`. Only on malformed input (a pointer into a scalar); it never returns a wrong value for a valid pointer. **Recorded, not fixed**: niche gem, malformed-input latitude. Plus the same bare-`~` leniency. |
 | leading-zero array index (`/01`), signed (`/+1`), dash on retrieval (`/-`) | Every library rejects these, matching the RFC. Clean. |
 | missing leading slash (`foo`) | Every library rejects it (serde_json returns None, the rest error). Clean. |
 

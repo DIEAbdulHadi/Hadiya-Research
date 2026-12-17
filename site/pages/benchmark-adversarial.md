@@ -6,7 +6,7 @@
 
 | Hadiya | Best rival | Verdict |
 |---|---|---|
-| 12.1% wrong answers at eps 0.1 | 18.0% (adversarial training, abstaining at equal coverage) | Win at eps 0.1 (p = 0.002), surviving the masking checks; firmer check with every strong attack together: 13.1% vs 18.4% (1,000 images, 5 seeds, p = 0.002); tie at eps 0.2 |
+| 12.1% wrong answers at eps 0.1 | 18.0% (adversarial training, abstaining at equal coverage) | Win at eps 0.1 (p = 0.002), surviving the masking checks; firmer check with every strong attack together: 13.1% vs 18.4% (1,000 images, 5 seeds, p = 0.002); tie at eps 0.2; plain adversarial training answers more images correctly, because it never abstains |
 
 Three networks that see differently must all agree before she answers. Under attack she gives the fewest wrong answers, at the price of refusing more often than a same-kind trio.
 

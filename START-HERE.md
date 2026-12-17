@@ -8,7 +8,7 @@ This is the map of the repository. Start with the section that matches what you 
 2. `problem-first/README.md`: each open problem solved on its own terms first: the real-world best rebuilt and checked, then my own improvement, with papers for problems 1, 6 and 8.
 3. `open-problems/README.md`: every open problem I took on from Hadiya's side, with its verdict.
 4. `NOVELTY.md`: for each idea, whether it is new or already known, and who found it first.
-5. `site/html/index.html`: the research website, every page with its drawing; open it in a browser.
+5. `site/pages/`: the words of every page of the research website, [research.dieabdulhadi.com](https://research.dieabdulhadi.com).
 
 ## I want to check the proof
 
@@ -39,4 +39,4 @@ Python 3 with NumPy and PyTorch is enough for everything on a CPU (`release/requ
 | `articles/` | Long-form articles |
 | `theories/` | One page per theory, with what would prove it wrong |
 | `documentaries/` | Animated documentaries with no sound; open any `index.html` in a browser |
-| `site/` | The website's pages, figures and the script that builds them |
+| `site/` | The words of every page of the research website, and its figures |

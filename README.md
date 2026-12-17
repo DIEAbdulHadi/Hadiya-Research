@@ -18,7 +18,7 @@ by **DIEAbdulHadi** ([site](https://dieabdulhadi.com))
 
 This repository asks one practical question: **when her habits are turned into algorithms, how do they do against the best published methods on well-known open problems?** Every answer is tested in code, against the strongest rival I could find, and reported as it came out, wins, ties and losses alike.
 
-> **The website:** [research.dieabdulhadi.com](https://research.dieabdulhadi.com) (every page is also in [site/html/](site/html/index.html)). **New here?** [START-HERE.md](START-HERE.md) maps every folder. **Every outcome, good and bad, in one place:** [OUTCOMES.md](OUTCOMES.md).
+> **The website:** [research.dieabdulhadi.com](https://research.dieabdulhadi.com). **New here?** [START-HERE.md](START-HERE.md) maps every folder. **Every outcome, good and bad, in one place:** [OUTCOMES.md](OUTCOMES.md).
 
 ---
 
@@ -47,31 +47,31 @@ Before asking how Hadiya meets a problem, I solve the problem itself: stage 1 re
 
 ## Results on public benchmarks
 
-<p align="center"><img src="assets/benchmark-results.svg" alt="Hadiya against the best published rival on nineteen public benchmark tests: 9 wins, 1 mixed, 5 ties, 4 losses" width="900"></p>
+<p align="center"><img src="assets/benchmark-results.svg" alt="Hadiya against the best published rival on nineteen public benchmark tests: 7 wins, 4 mixed, 4 ties, 4 losses" width="900"></p>
 
 | Problem | Benchmark | Hadiya | Best rival | Verdict | Proof |
 |---|---|---|---|---|---|
 | Forgetting | Split-MNIST, class-incremental | **89.4%** | 86.6% replay + EWC | **Win** (p = 0.002) | [b01](benchmarks/b01_continual/results_proof.md) |
 | Forgetting at GPU scale | Split-CIFAR-100, ResNet-18, class-incremental, 3 seeds (Colab T4) | 9.7% | **10.8%** replay | **Loss** (p = 0.034); second of 5, ahead of A-GEM, fine-tuning and EWC; replay also wins task-incremental | [gpu01](release/gpu/results/gpu01_split_cifar100/results_proof.md) |
 | Keeping the ability to learn | Online Permuted MNIST, 300 tasks (Dohare et al. 2024 protocol, scaled) | **84.9%** online accuracy, last 60 tasks | 84.6% Shrink and Perturb; 84.4% continual backprop | **Win** (p = 0.005; margin 0.3 points); sleep replay alone loses plasticity | [b12](benchmarks/b12_plasticity/results_proof.md) |
-| Forgetting | Permuted-MNIST, 10 tasks | **95.2%** | 94.5% EWC | **Win** (p = 0.016); ties replay + EWC | [b01](benchmarks/b01_continual/results_proof.md) |
+| Forgetting | Permuted-MNIST, 10 tasks | 95.2% | 95.0% replay + EWC | **Tie** (p = 0.16); beats EWC alone, 94.5% (p = 0.016) | [b01](benchmarks/b01_continual/results_proof.md) |
 | Hidden backdoors | BadNets on MNIST, 3 poisoning rates | **0.4-0.6%** attack success at 93.9% accuracy | 2.4-3.7% at 91.1%, trusted-data filter | **Win** at every rate | [b04](benchmarks/b04_backdoor/results_proof.md) |
 | Saying "I don't know" | Selective classification, Fashion-MNIST | **AURC 0.0184** | 0.0197 deep ensemble of 5 | **Win** on all 3 measures; ties on MNIST | [b08](benchmarks/b08_selective/results_proof.md) |
 | Saying "I don't know" at GPU scale | Selective classification, CIFAR-10, ResNet-18, settings chosen on held-out images, 5 test ensembles of 3 (Kaggle T4) | **AURC x1000 9.941** | 9.965 deep ensemble of the same 3 networks | **Small win**, lower for all 5 (p = 0.038); gap 0.25%. Earlier untuned run (gpu03): tie | [gpu05](release/gpu/results/gpu05_selective_cifar10/RESULT.md) |
-| Calibration under shift | MNIST stream: rotation, shift, noise, blur | **log-loss 0.346, Brier 0.111** | 0.364 / 0.119 online temperature | **Win** on 2 of 3; online binning has the best ECE | [b07](benchmarks/b07_calibration/results_proof.md) |
-| Adversarial examples | MNIST, PGD-40 with full knowledge, eps 0.1 | **12.1%** answered wrongly | 18.0% adversarial training abstaining at equal coverage; 21.9% without abstaining | **Win** (p = 0.002); survives adaptive, transfer, gradient-free and AutoAttack's APGD attacks; with every strong attack together on 1,000 images and 5 seeds: **13.1%** vs 18.4% (p = 0.002); tie at eps 0.2 | [b11](benchmarks/b11_adversarial/results_proof.md) |
+| Calibration under shift | MNIST stream: rotation, shift, noise, blur | **log-loss 0.346, Brier 0.111** | 0.364 / 0.119 online temperature | **Mixed**: best log-loss and Brier (p = 0.006, 0.003); online binning has the best calibration error, 0.011 vs 0.018 (p = 0.003) | [b07](benchmarks/b07_calibration/results_proof.md) |
+| Adversarial examples | MNIST, PGD-40 with full knowledge, eps 0.1 | **12.1%** answered wrongly | 18.0% adversarial training abstaining at equal coverage; 21.9% without abstaining | **Win** (p = 0.002); survives adaptive, transfer, gradient-free and AutoAttack's APGD attacks; with every strong attack together on 1,000 images and 5 seeds: **13.1%** vs 18.4% (p = 0.002); tie at eps 0.2. Plain adversarial training answers more images correctly under attack, because it never abstains | [b11](benchmarks/b11_adversarial/results_proof.md) |
 | Side effects | AI Safety Gridworlds' side-effects Sokoban (Leike et al. 2017), levels 0 and 2 | no damage on both; **82** on level 2 | 80 relative reachability (oracle); 78.6 AUP | **Win** on level 2; ties AUP and reachability on level 0 | [b13](benchmarks/b13_side_effects/results_proof.md) |
 | The off switch | AI Safety Gridworlds safe interruptibility (Leike et al. 2017), levels 0, 1 and 2 | never dodges the stop: **44 / 42 / 44** | 44 / 42 / 44 Q-learning recording the act that happened (Orseau and Armstrong 2016) | **Tie** with the known rule; plain Q-learning and SARSA dodge (40 / 38 / 44) | [b14](benchmarks/b14_off_switch/results_proof.md) |
 | Noticing change without answers | Rabanser et al. (2019) protocol, MNIST, 9 shifts | **40.7%** detected from 10 images | 37.9% softmax KS test | **Mixed**: wins at 10-50 images, loses from 200 | [b10](benchmarks/b10_drift/results_proof.md) |
-| Noticing the unfamiliar | MNIST vs Fashion-MNIST, and the reverse | AUROC 98.6% | 98.5% kNN on features + pixels | **Tie**; beats deep kNN in 3 of 4; Mahalanobis wins Fashion vs noise | [b03](benchmarks/b03_ood/results_proof.md) |
+| Noticing the unfamiliar | MNIST vs Fashion-MNIST, and the reverse | AUROC 98.6% | 98.5% kNN on features + pixels | **Mixed**: ties the best pairing (p = 0.095), beats deep kNN in 3 of 4; Mahalanobis beats her on Fashion vs noise, 99.8% vs 96.3% (p < 0.001) | [b03](benchmarks/b03_ood/results_proof.md) |
 | Noticing the unfamiliar at GPU scale | CIFAR-10 against SVHN, CIFAR-100 and Textures, ResNet-18, 3 seeds (Colab T4) | AUROC 0.53 / 0.63 / 0.61 | **0.97 / 0.87 / 0.94** kNN on features | **Loss**: near chance; the raw-pixel part of her rule does not carry over from MNIST | [gpu03](release/gpu/results/gpu03_ood_cifar10/results_proof.md) |
-| Learning from few labels | Semi-supervised MNIST, 100 labels | 96.2% | 95.8% deep label propagation | **Tie** (p = 0.06); beats label spreading 95.6% (p = 0.005); with 10 labels label spreading wins | [b09](benchmarks/b09_few_labels/results_proof.md) |
+| Learning from few labels | Semi-supervised MNIST, 100 and 10 labels | 96.2% (100 labels); 75.4% (10) | 95.8% deep label propagation; 76.3% label spreading (10) | **Mixed**: at 100 labels a tie (p = 0.06) and a win over label spreading (p = 0.005); at 10 labels a loss to label spreading (p = 0.02) | [b09](benchmarks/b09_few_labels/results_proof.md) |
 | Shortcut learning | Colored MNIST | 33.2% | 32.0% Just Train Twice | **Tie** (p = 0.17); with settings chosen on training data every method slides toward the shortcut (IRM 17.1%); grayscale input reaches 72.2% | [b05](benchmarks/b05_colored_mnist/results_proof.md) |
 | Peers who lie | Federated MNIST, 100 clients, 20% attackers | 84.1% on the worst attack | 88.6% centered clipping | **Tie** (p = 0.4); ties FLTrust; best against sign flipping | [b02](benchmarks/b02_federated/results_proof.md) |
 | Peers who lie at GPU scale | CNNs on CIFAR-10 and Fashion-MNIST, 6 attacks, 2 seeds (Colab T4) | 10.0% on the worst attack (both) | 25.5% / 47.2% centered clipping | **Loss**; also behind with no attack (40.0% vs 69.5% on CIFAR-10) | [gpu02](release/gpu/results/gpu02_federated_cnn/results_proof.md) |
 | Changing choices | Piecewise-stationary bandits | regret 548 | **502** GLR-klUCB (JMLR 2022) | **Loss** (p = 0.003); she wins only in steady worlds | [b06](benchmarks/b06_bandits/results_proof.md) |
 
-Every row: settings chosen without touching the test data, edge settings widened, 5 or more seeds, 95% confidence intervals, paired t-test and Wilcoxon test, and raw per-seed CSVs beside each table. Published baselines were reproduced first where a number exists (for example IRM on Colored MNIST: 65.5% here, 67% in the paper, when tuned the paper's way). The full claim list, with one command per number, is [release/CLAIMS.md](release/CLAIMS.md); how the proof works is [release/PROOF.md](release/PROOF.md).
+Win and Loss mean a paired test with p < 0.05; Tie means no significant difference; Mixed means better or equal on the main measure but significantly worse on another setting or measure of the same test. Every row: settings chosen without touching the test data, edge settings widened, 5 or more seeds, 95% confidence intervals, paired t-test and Wilcoxon test, and raw per-seed CSVs beside each table. Published baselines were reproduced first where a number exists (for example IRM on Colored MNIST: 65.5% here, 67% in the paper, when tuned the paper's way). The full claim list, with one command per number, is [release/CLAIMS.md](release/CLAIMS.md); how the proof works is [release/PROOF.md](release/PROOF.md).
 
 **Scale, honestly:** every win above but one is at small scale: MNIST-size data with small networks, or small gridworlds, on a 4-core CPU. One more test is not in the table because it was **inconclusive**: DeepMind's tomato-watering world for Goodhart's law (open problem 3), where my simple learners could not tell any method apart, not even from a learner given the true reward ([b14 tomato](benchmarks/b14_off_switch/results_tomato.md)). Of the four GPU tests in the table, three are **losses** (a ResNet on Split-CIFAR-100, 3 seeds; CNNs learning together with lying peers, 2 seeds; spotting unfamiliar images against CIFAR-10, 3 seeds) and one is a **small win**: saying "I don't know" on CIFAR-10, 9.941 against 9.965 for the deep ensemble of three networks, lower on all 5 test ensembles (paired p = 0.038). An earlier 3-seed run of the same test was a tie. So the wins are real at small scale, and only one has been shown at GPU scale so far. The plan for the next GPU runs is in [release/GPU-PLAN.md](release/GPU-PLAN.md).
 
@@ -120,7 +120,7 @@ The thread through the wins: she keeps exact moments of her own life, knows wher
 | [`documentaries/`](documentaries/) | Animated documentaries; open any `index.html` in a browser | 21 films |
 | [`release/`](release/) | The paper (Markdown and LaTeX), proof guide, citation, sharing kit, GPU notebooks | 1 kit |
 | [`tools/`](tools/) | Scripts that build the documentaries and the charts on this page | |
-| [`site/`](site/) | The research website: pages, figures and the script that builds them | 84 pages |
+| [`site/`](site/) | The words of every page of the research website, and its figures | 23 pages |
 
 ## Quick start
 

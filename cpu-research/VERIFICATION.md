@@ -8,7 +8,7 @@ the handoff, rather than being taken on trust.
 - Every study folder ships a `README.md` and a one-command `run.sh`.
 - 48 fix patches across the studies, none zero-byte. Spot of the ones that live in
   subfolders rather than a flat `fixes/`:
-  - `01-fuzzing/fixes/tomlc99/` — `FIXES.md`, the 20 KB conformance patch, `check.sh`.
+  - `01-fuzzing/fixes/tomlc99/`: `FIXES.md`, the 20 KB conformance patch, `check.sh`.
   - `20-ip-address-parsers/private/fixes/node-ip-keep-every-ipv6-group.patch`.
   - `21-uri-template-rfc6570/private/fixes/url-template-encoding-fixes.patch`
     (plus `fixes/iri-string-...patch` in the open folder).
@@ -19,7 +19,7 @@ the handoff, rather than being taken on trust.
 
 ## Functional re-runs done in THIS pass (from a clean clone / install)
 
-- **01-fuzzing — tomlc99 conformance (the headline claim).** `fixes/tomlc99/check.sh`
+- **01-fuzzing: tomlc99 conformance (the headline claim).** `fixes/tomlc99/check.sh`
   re-run from scratch (fresh clone at commit 62ce93c, patch applied, official
   `toml-test` 1.0.0 suite): **before 471/556, after 553/556** (valid 178->182,
   invalid 293->371), tomlc99's own unit test passes, 61/62 example files match (the
@@ -41,6 +41,6 @@ the handoff, rather than being taken on trust.
 The other 26 studies were each tested end to end at the time they were written, and
 each ships its `run.sh` plus the before/after evidence a maintainer would need; they
 were **not** re-executed in this pass (re-running all of them reinstalls many
-language toolchains). To re-verify any one, run its `run.sh` — each README lists the
+language toolchains). To re-verify any one, run its `run.sh`: each README lists the
 toolchain it needs. The two re-runs above were chosen as the highest-value checks:
 the largest single claim (tomlc99) and the newest fix (study 28).
