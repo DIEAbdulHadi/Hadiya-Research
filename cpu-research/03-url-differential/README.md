@@ -46,7 +46,10 @@ All of these are already fixed in current Ada, so they are not new bugs. They do
 - backslashes are treated as path separators in non-special URLs
 - Windows drive letters written `C|`, already fixed on `main` but not yet released
 
-## New bug: rust-url accepts an empty host after an `@` at the end of the input
+## Bug found independently: rust-url accepts an empty host after an `@` at the end of the input
+
+**Correction, 17 December 2026:** someone else got here first. An open pull request in rust-url, [#1194](https://github.com/servo/rust-url/pull/1194) (7 December 2026, by another contributor), already reports and fixes this same bug. My 16 December check searched the issue tracker but not open pull requests, so it missed it. The finding and fix below stand as an independent confirmation, not a new bug, and it is no longer counted as one.
+
 
 ```
 sc://@        -> rust-url: sc://      Standard: failure
@@ -54,7 +57,7 @@ sc://:@       -> rust-url: sc://      Standard: failure
 foo://@\0     -> rust-url: foo://     Standard: failure
 ```
 
-The Standard says that if an `@` was seen and the host after it is empty, parsing fails. That holds when the host ends at `/`, `?`, `#` or the end of the input. rust-url handles the first three but not the end of the input, so it accepts these URLs and silently throws the `@` part away. The official tests only have `sc://@/`, which rust-url gets right, so they never catch it. No issue in rust-url's tracker (checked 16 Dec 2026) covers it.
+The Standard says that if an `@` was seen and the host after it is empty, parsing fails. That holds when the host ends at `/`, `?`, `#` or the end of the input. rust-url handles the first three but not the end of the input, so it accepts these URLs and silently throws the `@` part away. The official tests only have `sc://@/`, which rust-url gets right, so they never catch it. No issue in rust-url's tracker covered it on 16 Dec 2026, but an open pull request did (see the correction above).
 
 **Root cause** (`url/src/parser.rs`, `parse_userinfo`): the code quotes the Standard ("c is the EOF code point, U+002F ...") but only tests `/`, `?`, `#` and `\` when a character exists. It skips the EOF case. It also checks only when the userinfo is empty, so `sc://:@` slips through by another path.
 

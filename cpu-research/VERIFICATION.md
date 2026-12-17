@@ -12,7 +12,7 @@ the handoff, rather than being taken on trust.
   - `20-ip-address-parsers/private/fixes/node-ip-keep-every-ipv6-group.patch`.
   - `21-uri-template-rfc6570/private/fixes/url-template-encoding-fixes.patch`
     (plus `fixes/iri-string-...patch` in the open folder).
-- Totals cross-check: 83 new bugs found with a tested fix; 17 more new bugs recorded
+- Totals cross-check: 81 new bugs found with a tested fix (83 before the 17 Dec correction: rust-url and one BurntSushi/toml bug were already reported by others); 17 more new bugs recorded
   without a fix; 9 clean-negative studies (06 SemVer, 07 RFC 3339, 09 .gitignore,
   17 cron, 18 form-urlencoded, 23 media-type, 25 Accept, 26 base64, 27 cookie-date).
   Nothing sent upstream (his decision).

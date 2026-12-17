@@ -30,7 +30,10 @@ Inputs: the 560 official toml-test cases (v1.6.0), the 2,103 inputs my tomlc99 f
 
 ## New bugs (not in any issue tracker on 16 Dec 2026)
 
-### 1. BurntSushi/toml silently drops values from an array under an empty key
+### 1. BurntSushi/toml silently drops values from an array under an empty key (already reported)
+
+**Correction, 17 December 2026:** this one was already reported. An open pull request in BurntSushi/toml, [#492](https://github.com/BurntSushi/toml/pull/492) (29 June 2026, by another contributor), fixes the same root cause in `setType`. My 16 December check missed it because it searched for the symptom, not the cause. It is no longer counted as a new bug.
+
 
 ```toml
 x."" = [{a = 1}, 2, 3]
