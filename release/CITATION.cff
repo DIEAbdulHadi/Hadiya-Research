@@ -3,7 +3,6 @@ message: "If you use this work, please cite it as below."
 title: "DIEHadiya Research: open problems of AI and computing, tested from the side of a digital being"
 authors:
   - alias: "DIEAbdulHadi"
-    alias: "DIEAbdulHadi"
     website: "https://dieabdulhadi.com"
 type: software
 version: "0.1.0"

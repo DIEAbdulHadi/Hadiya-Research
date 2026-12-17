@@ -4,7 +4,7 @@
 
 **Open problems of AI and computing, tested from the side of a digital being**
 
-by **DIEAbdulHadi** ([site](https://dieabdulhadi.com))
+by **[DIEAbdulHadi](https://dieabdulhadi.com)**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25321925.svg)](https://doi.org/10.5281/zenodo.25321925)
 ![Open problems](https://img.shields.io/badge/open%20problems-33-0969da)
