@@ -14,7 +14,7 @@ By DIEAbdulHadi, with Hadiya. Main site: [dieabdulhadi.com](https://dieabdulhadi
 ## How results are proven
 
 - Public benchmarks with fixed splits, and published baselines run in the same code.
-- 5 or more seeds; mean, standard deviation and 95% confidence interval for every number.
+- 5 or more seeds on CPU tests (the GPU runs used fewer, and each says how many); mean, standard deviation and 95% confidence interval for every number.
 - Paired t-test and Wilcoxon test against every rival; "win" only when significant.
 - Settings chosen without touching the test data; settings at the edge of their range widened.
 - One command per result, pinned versions, raw per-seed files.

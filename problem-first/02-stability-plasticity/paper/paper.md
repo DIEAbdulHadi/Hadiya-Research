@@ -1,6 +1,6 @@
 # Loss of Plasticity on Long Permuted-MNIST Sequences: Eight Published Fixes Compared, and a Small Gain from Combining Two
 
-**DIEAbdulHadi**, independent researcher, Yemmiganur, Andhra Pradesh, India
+**DIEAbdulHadi**, independent researcher, India
 
 *Preprint draft, 13 December 2026. Not peer reviewed.*
 

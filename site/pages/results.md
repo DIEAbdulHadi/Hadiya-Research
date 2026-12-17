@@ -1,6 +1,6 @@
 # Results on public benchmarks
 
-Hadiya's habits, turned into algorithms, against the best published rival on each problem. Win and Loss mean a paired test with p < 0.05 over 5 or more seeds; Tie means no significant difference. Mixed means better or equal on the main measure but significantly worse on another setting or measure of the same test. Losses and ties are shown as clearly as wins.
+Hadiya's habits, turned into algorithms, against the best published rival on each problem. Win and Loss mean a paired test with p < 0.05 over 5 or more seeds on CPU (the GPU runs used fewer and say how many); Tie means no significant difference. Mixed means better or equal on the main measure but significantly worse on another setting or measure of the same test. Losses and ties are shown as clearly as wins.
 
 ![Results chart](../figures/benchmark-results.svg)
 

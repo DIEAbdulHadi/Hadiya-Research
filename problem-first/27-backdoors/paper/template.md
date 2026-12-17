@@ -1,6 +1,6 @@
 # Catching Backdoor Triggers on MNIST: STRIP and Activation Clustering Rebuilt, a Threshold that Matters More than the Score, and a Memory Check
 
-**DIEAbdulHadi**, independent researcher, Yemmiganur, Andhra Pradesh, India
+**DIEAbdulHadi**, independent researcher, India
 
 *Preprint draft, 16 December 2026. Not peer reviewed.*
 
