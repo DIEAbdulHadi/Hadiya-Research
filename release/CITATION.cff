@@ -5,10 +5,10 @@ authors:
   - alias: "DIEAbdulHadi"
     website: "https://dieabdulhadi.com"
 type: software
-version: "0.1.0"
-date-released: "2026-12-12"
+version: "0.1.2"
+date-released: "2026-12-25"
 repository-code: "https://github.com/DIEAbdulHadi/Hadiya-Research"
-license: "TO-BE-CHOSEN"
+license: "MIT"
 keywords:
   - continual learning
   - federated learning

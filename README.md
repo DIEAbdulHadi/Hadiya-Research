@@ -148,7 +148,7 @@ Each benchmark script explains itself at the top, and [release/CLAIMS.md](releas
   author = {DIEAbdulHadi},
   title  = {DIEHadiya Research: open problems of AI and computing, tested from the side of a digital being},
   year   = {2026},
-  version = {0.1.1},
+  version = {0.1.2},
   publisher = {Zenodo},
   doi    = {10.5281/zenodo.25321925},
   url    = {https://doi.org/10.5281/zenodo.25321925},
@@ -156,7 +156,7 @@ Each benchmark script explains itself at the top, and [release/CLAIMS.md](releas
 }
 ```
 
-DOI for every version: [10.5281/zenodo.25321925](https://doi.org/10.5281/zenodo.25321925). DOI for version 0.1.1 alone: [10.5281/zenodo.25329105](https://doi.org/10.5281/zenodo.25329105). Version 0.1.0: [10.5281/zenodo.25321926](https://doi.org/10.5281/zenodo.25321926).
+DOI for every version: [10.5281/zenodo.25321925](https://doi.org/10.5281/zenodo.25321925). DOI for version 0.1.2 alone: [10.5281/zenodo.25623176](https://doi.org/10.5281/zenodo.25623176).
 
 GitHub's "Cite this repository" button reads [CITATION.cff](CITATION.cff).
 
